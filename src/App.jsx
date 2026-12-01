@@ -80,8 +80,8 @@ export function App({ initialPath }) {
     setMeta("robots", seo.robots);
     setMeta("og:site_name", "The SozoRock Foundation", "property");
     setMeta("og:locale", "en_US", "property");
-    setMeta("og:title", seo.title, "property");
-    setMeta("og:description", seo.description, "property");
+    setMeta("og:title", seo.socialTitle || seo.title, "property");
+    setMeta("og:description", seo.socialDescription || seo.description, "property");
     setMeta("og:url", seo.canonicalUrl, "property");
     setMeta("og:type", seo.ogType, "property");
     setMeta("og:image", seo.image, "property");
@@ -94,8 +94,8 @@ export function App({ initialPath }) {
     setMeta("twitter:domain", "sozorockfoundation.org");
     setMeta("twitter:site", "@srockfoundation");
     setMeta("twitter:creator", "@srockfoundation");
-    setMeta("twitter:title", seo.title);
-    setMeta("twitter:description", seo.description);
+    setMeta("twitter:title", seo.socialTitle || seo.title);
+    setMeta("twitter:description", seo.socialDescription || seo.description);
     setMeta("twitter:image", seo.image);
     setMeta("twitter:image:alt", seo.imageAlt);
     setMeta("article:published_time", seo.publication?.dateMachine || seo.publication?.date, "property");

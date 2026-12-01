@@ -30,9 +30,24 @@ const columnLabels = {
   use: "Uses AI at least occasionally (%)", plan: "Reports a clear organizational AI plan (%)",
 };
 
+const numberWords = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+// US style: words for one through nine, numerals from 10.
+const pageLabel = outlook => { const n = Number(outlook.pages) || 9; return `${n < 10 ? numberWords[n] : n}-page`; };
+
+// One table per data group: a list of rows, or each list inside a grouped exhibit.
+function exhibitTables(exhibit) {
+  const groups = Array.isArray(exhibit.data) ? [[null, exhibit.data]] : Object.entries(exhibit.data).filter(([, rows]) => Array.isArray(rows) && rows.length);
+  return groups.map(([key, rows]) => ({
+    key: key || "data",
+    caption: key ? `${exhibit.metric}: ${exhibit.groupLabels?.[key] || key}` : exhibit.metric,
+    labels: (key ? exhibit.columns?.[key] : exhibit.columns) || {},
+    cols: Object.keys(rows[0]).filter(col => typeof rows[0][col] !== "boolean"),
+    rows,
+  }));
+}
+
 function Exhibit({ outlook, number, label }) {
   const exhibit = outlook.exhibits[number];
-  const cols = Object.keys(exhibit.data[0]);
   return <figure className="outlook-exhibit" aria-labelledby={`exhibit-${number}-title`}>
     <figcaption><p className="outlook-label">Exhibit {label}</p><h3 id={`exhibit-${number}-title`}>{exhibit.headline}</h3><p>{exhibit.metric}</p></figcaption>
     <div className="outlook-chart" tabIndex={0} role="region" aria-label={`Exhibit ${label} chart; scroll horizontally on a small screen`}>
@@ -41,8 +56,15 @@ function Exhibit({ outlook, number, label }) {
     <p className="outlook-source">{exhibit.note}</p>
     <Sources outlook={outlook} ids={exhibit.sources} />
     <p className="outlook-exhibit-mark"><span>The SozoRock Foundation</span><span>Exhibit {exhibit.reportNumber || number} in the full report</span></p>
-    <details><summary>View exhibit data</summary><div className="outlook-table" role="region" tabIndex={0} aria-label={`Exhibit ${label} data`}><table><caption>{exhibit.metric}</caption><thead><tr>{cols.map(col => <th scope="col" key={col}>{columnLabels[col] || col}</th>)}</tr></thead><tbody>{exhibit.data.map((row, i) => <tr key={i}>{cols.map((col, j) => j === 0 ? <th scope="row" key={col}>{row[col]}</th> : <td key={col}>{typeof row[col] === "number" ? row[col].toLocaleString("en-US") : row[col]}</td>)}</tr>)}</tbody></table></div></details>
+    <details><summary>View exhibit data</summary>{exhibitTables(exhibit).map(table => <div key={table.key} className="outlook-table" role="region" tabIndex={0} aria-label={`Exhibit ${label} data`}><table><caption>{table.caption}</caption><thead><tr>{table.cols.map(col => <th scope="col" key={col}>{table.labels[col] || columnLabels[col] || col}</th>)}</tr></thead><tbody>{table.rows.map((row, i) => <tr key={i}>{table.cols.map((col, j) => j === 0 ? <th scope="row" key={col}>{row[col]}</th> : <td key={col}>{typeof row[col] === "number" ? row[col].toLocaleString("en-US") : row[col]}</td>)}</tr>)}</tbody></table></div>)}</details>
   </figure>;
+}
+
+function AuthorProfile({ outlook }) {
+  if (!outlook.authorProfile) return <p><Link href="/leadership">{outlook.author}</Link> is {outlook.role} at The SozoRock Foundation, where he leads the Foundation's research and its Workforce Capacity and AI & Society programs.</p>;
+  return outlook.authorProfile.split(/\n\s*\n/).map((paragraph, i) => i === 0 && paragraph.startsWith(outlook.author)
+    ? <p key={i}><Link href="/leadership">{outlook.author}</Link>{paragraph.slice(outlook.author.length)}</p>
+    : <p key={i}>{paragraph}</p>);
 }
 
 const icons = {
@@ -61,7 +83,7 @@ function ShareTools({ outlook, variant = "row" }) {
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState("");
   const wrap = useRef(null), button = useRef(null), menu = useRef(null);
-  const url = outlook.canonicalUrl, enc = encodeURIComponent(url), title = encodeURIComponent(outlook.title);
+  const url = outlook.canonicalUrl, enc = encodeURIComponent(url), title = encodeURIComponent(outlook.shareTitle || outlook.title);
   const targets = [
     ["linkedin", "LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?url=${enc}`],
     ["x", "X", `https://x.com/intent/post?text=${title}&url=${enc}`],
@@ -114,7 +136,7 @@ function ShareRail({ outlook }) {
 
 export function OutlookFeature({ outlook, compact = false, cover = true, primary = true }) {
   return <article className={`outlook-feature ${compact ? "is-compact" : ""}`}>
-    <div><p className="ns-eyebrow">{outlook.series} · {outlook.date}</p><h2 className="ns-stmt s40"><Link href={outlook.path}>{outlook.displayTitle}</Link></h2><p className="ns-body">{outlook.promo}</p>{cover && outlook.keyFinding && <div className="outlook-feature-stat is-inline"><p className="outlook-stat-value">{outlook.keyFinding.value}</p><div><p className="outlook-stat-text">{outlook.keyFinding.text}</p><p className="ns-src">Source: {outlook.keyFinding.source}</p></div></div>}<div className="ns-actions">{primary ? <><Btn href={outlook.path}>Read the outlook</Btn><a className="outlook-textlink" href={outlook.accessPath}>Download the report</a></> : <a className="outlook-textlink" href={outlook.accessPath}>Download the free report</a>}</div><p className="ns-src outlook-feature-by">By {outlook.author} · 9-page report</p></div>
+    <div><p className="ns-eyebrow">{outlook.series} · {outlook.date}</p><h2 className="ns-stmt s40"><Link href={outlook.path}>{outlook.displayTitle}</Link></h2><p className="ns-body">{outlook.promo}</p>{cover && outlook.keyFinding && <div className="outlook-feature-stat is-inline"><p className="outlook-stat-value">{outlook.keyFinding.value}</p><div><p className="outlook-stat-text">{outlook.keyFinding.text}</p><p className="ns-src">Source: {outlook.keyFinding.source}</p></div></div>}<div className="ns-actions">{primary ? <><Btn href={outlook.path}>Read the outlook</Btn><a className="outlook-textlink" href={outlook.accessPath}>Download the report</a></> : <a className="outlook-textlink" href={outlook.accessPath}>Download the free report</a>}</div><p className="ns-src outlook-feature-by">{`By ${outlook.author} · ${pageLabel(outlook)} report`}</p></div>
     {cover ? <Link className="outlook-feature-cover" href={outlook.path}><img src={outlook.coverVector || outlook.cover} alt={`${outlook.title} cover`} width="612" height="792" loading="lazy" decoding="async" /></Link>
       : outlook.keyFinding && <div className="outlook-feature-stat"><p className="outlook-stat-value">{outlook.keyFinding.value}</p><p className="outlook-stat-text">{outlook.keyFinding.text}</p><p className="ns-src">Source: {outlook.keyFinding.source}</p></div>}
   </article>;
@@ -124,19 +146,19 @@ export function OutlookPage({ outlook }) {
   const article = outlook.article;
   return <article className="ns outlook-page">
     <header className="outlook-hero ns-shell">
-      <div><Link className="outlook-breadcrumb" href="/publications">Research</Link><p className="outlook-label">{outlook.series} · {outlook.date}</p><h1>{outlook.displayTitle}</h1><p className="outlook-deck">{outlook.abstract}</p><p className="outlook-byline">By <Link href="/leadership">{outlook.author}</Link> · Analysis · 5-minute read</p><div className="ns-actions"><Btn href={outlook.accessPath}>Download the nine-page report</Btn><a className="outlook-textlink" href="#outlook-analysis">Read the analysis</a></div><p className="outlook-source">Free PDF with email verification.</p><ShareTools outlook={outlook} /></div>
-      <div className="outlook-cover"><img src={outlook.coverVector || outlook.cover} alt={`${outlook.title}, nine-page report cover`} width="612" height="792" fetchPriority="high" decoding="async" /></div>
+      <div><Link className="outlook-breadcrumb" href="/publications">Research</Link><p className="outlook-label">{outlook.series} · {outlook.date}</p><h1>{outlook.displayTitle}</h1><p className="outlook-deck">{outlook.abstract}</p><p className="outlook-byline">By <Link href="/leadership">{outlook.author}</Link> {` · Analysis · ${outlook.readMinutes || 5}-minute read`}</p><div className="ns-actions"><Btn href={outlook.accessPath}>{`Download the ${pageLabel(outlook)} report`}</Btn><a className="outlook-textlink" href="#outlook-analysis">Read the analysis</a></div><p className="outlook-source">Free PDF with email verification.</p><ShareTools outlook={outlook} /></div>
+      <div className="outlook-cover"><img src={outlook.coverVector || outlook.cover} alt={`${outlook.title}, ${pageLabel(outlook)} report cover`} width="612" height="792" fetchPriority="high" decoding="async" /></div>
     </header>
     <div className="outlook-reading" id="outlook-analysis">
       <ShareRail outlook={outlook} />
       <p>{article.intro}</p><Sources outlook={outlook} ids={article.intro_sources} />
       {article.sections.map((section, i) => <section key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map(p => <p key={p}>{p}</p>)}<Sources outlook={outlook} ids={section.sources} /><Exhibit outlook={outlook} number={section.exhibit} label={i + 1} /></section>)}
-      <section><h2>The outlook through October 2027</h2><p>{article.outlook}</p>{article.watch && <div className="outlook-watch"><p className="outlook-label">{article.watch_intro}</p><ul>{article.watch.map(w => <li key={w.what}><span>{w.what}</span><span>{w.when} · <a href={outlook.sources[w.source].url}>{outlook.sources[w.source].organization}</a></span></li>)}</ul></div>}<div className="outlook-download"><div><p className="outlook-label">The full outlook</p><h3>Nine pages. Six exhibits. Three institutional choices.</h3><p>Read the national data, interpretation, and conditions to watch over the next year.</p><Btn href={outlook.accessPath}>Download the free report</Btn></div><img src={outlook.coverVector || outlook.cover} alt="" width="612" height="792" loading="lazy" decoding="async" /></div></section>
-      <section className="outlook-about"><h2>About this analysis</h2><p>{article.methods}</p><h3>About the author</h3><p><Link href="/leadership">{outlook.author}</Link> is {outlook.role} at The SozoRock Foundation, where he leads the Foundation's research and its Workforce Capacity and AI & Society programs.</p><h3>Cite this outlook</h3><p>{outlook.citation}</p><div className="outlook-citation-links"><CopyText text={`${outlook.citation} ${outlook.canonicalUrl}`}>Copy citation</CopyText><a href={`${outlook.assetBase}/citation.ris`} download>RIS</a><a href={`${outlook.assetBase}/citation.bib`} download>BibTeX</a></div></section>
+      <section><h2>{article.outlook_heading || "The outlook through October 2027"}</h2><p>{article.outlook}</p>{article.watch && <div className="outlook-watch"><p className="outlook-label">{article.watch_intro}</p><ul>{article.watch.map(w => <li key={w.what}><span>{w.what}</span><span>{w.when} · <a href={outlook.sources[w.source].url}>{outlook.sources[w.source].organization}</a></span></li>)}</ul></div>}<div className="outlook-download"><div><p className="outlook-label">The full outlook</p><h3>{outlook.downloadSummary || "Nine pages. Six exhibits. Three institutional choices."}</h3><p>Read the national data, interpretation, and conditions to watch over the next year.</p><Btn href={outlook.accessPath}>Download the free report</Btn></div><img src={outlook.coverVector || outlook.cover} alt="" width="612" height="792" loading="lazy" decoding="async" /></div></section>
+      <section className="outlook-about"><h2>About this analysis</h2><p>{article.methods}</p><h3>About the author</h3><AuthorProfile outlook={outlook} /><h3>Cite this outlook</h3><p>{outlook.citation}</p><div className="outlook-citation-links"><CopyText text={`${outlook.citation} ${outlook.canonicalUrl}`}>Copy citation</CopyText><a href={`${outlook.assetBase}/citation.ris`} download>RIS</a><a href={`${outlook.assetBase}/citation.bib`} download>BibTeX</a></div></section>
     </div>
   </article>;
 }
 
 export function OutlookAccessPage({ outlook }) {
-  return <div className="ns outlook-page"><div className="outlook-access-heading ns-shell"><Link href={outlook.path}>Return to the analysis</Link><p className="outlook-label">Free nine-page report</p><h1>{outlook.title}</h1><p className="outlook-deck">Enter your name and email to receive a verification link. Publication updates are optional.</p></div><Sec><div className="outlook-access-form"><PublicationAccessPage publication={outlook} embedded /></div></Sec></div>;
+  return <div className="ns outlook-page"><div className="outlook-access-heading ns-shell"><Link href={outlook.path}>Return to the analysis</Link><p className="outlook-label">{`Free ${pageLabel(outlook)} report`}</p><h1>{outlook.title}</h1><p className="outlook-deck">Enter your name and email to receive a verification link. Publication updates are optional.</p></div><Sec><div className="outlook-access-form"><PublicationAccessPage publication={outlook} embedded /></div></Sec></div>;
 }
