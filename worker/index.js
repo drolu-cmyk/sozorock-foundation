@@ -3,7 +3,6 @@ const APEX_HOSTNAME = "sozorockfoundation.org";
 const CANONICAL_HOSTNAME = "www.sozorockfoundation.org";
 const MAX_REQUEST_BYTES = 16_384;
 const ACCESS_ROUTES = new Map([
-  ["economic-outlook-december-2026", "economic-outlook-december-2026"],
   ["economic-outlook-october-2026", "economic-outlook-october-2026"],
   ["rrg-v1-2025", "rethinking-rural-governance-volume-1"],
   ["rebs-v1-2025", "rural-equity-blueprint-volume-1"],
