@@ -2,6 +2,8 @@
 
 Approved reference: SozoRock Outlook: Access, Capacity and Trust, October 2026, the nine-page edition approved by Dr. Oluwabiyi Adeyemo. The series name is SozoRock Outlook; each edition is titled "SozoRock Outlook: Access, Capacity and Trust, [Month Year]" unless he renames it. Do not reuse another publisher's series title. Use this as the standing template for subsequent outlooks unless he requests a change. Do not restart the design or ask him to repeat these preferences.
 
+December 2026 edition: Dr. Oluwabiyi Adeyemo approved "Health care costs in 2027: What higher premiums and AI threats mean for families, jobs, and care," an 18-page edition with 11 exhibits, an author profile with portrait, and a five-slide share set (1080 × 1350) plus a 1600 × 900 chart for X. It keeps this palette, the exhibit publisher mark, and Title, Author and Creator as the only PDF metadata, and sets the report in Source Serif 4 and Inter. The web article reads its page count, outlook heading, download summary, author profile, share title and share description from the edition JSON, so later editions can change length without code edits.
+
 ## Editorial approach
 
 National scope across health access, workforce capacity, and AI and society. Local examples, including New York State, may support the analysis without limiting its scope. Write an original, concise assessment: a finding, the explanation, the decision it informs, and the result to monitor. Use precise institutional language. Avoid generic consulting language, internal workflow terms, decorative claims, and unsupported certainty.

@@ -32,6 +32,8 @@ export const APP_ROUTES = new Set([
   "/accessibility",
   "/nondiscrimination",
   "/terms",
+  "/publication/economic-outlook-december-2026",
+  "/publication/economic-outlook-december-2026/access",
   "/publication/economic-outlook-october-2026",
   "/publication/economic-outlook-october-2026/access",
   "/publication/hsa-v1-2026",

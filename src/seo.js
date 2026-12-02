@@ -376,6 +376,8 @@ export function getSeoForPath(inputPathname = "/") {
     image,
     imageWidth: 1200,
     imageHeight: 630,
+    socialTitle: publication?.shareTitle,
+    socialDescription: publication?.shareDescription ? conciseDescription(publication.shareDescription) : undefined,
     imageAlt: publication ? publication.imageAlt || `${publication.title}${publication.volume ? `, ${publication.volume}` : ""} publication preview` : "The SozoRock Foundation. Healthier communities. Stronger systems. A say in what’s next.",
     schema: { "@context": "https://schema.org", "@graph": graph },
     publication,

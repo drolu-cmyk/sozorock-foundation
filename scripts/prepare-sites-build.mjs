@@ -30,6 +30,8 @@ const permanentRoutes = [
   "/accessibility",
   "/nondiscrimination",
   "/terms",
+  "/publication/economic-outlook-december-2026",
+  "/publication/economic-outlook-december-2026/access",
   "/publication/economic-outlook-october-2026",
   "/publication/economic-outlook-october-2026/access",
   "/publication/hsa-v1-2026",
@@ -89,8 +91,8 @@ function routeHtml(route) {
   html = upsertMeta(html, "name", "robots", seo.robots);
   html = upsertMeta(html, "property", "og:site_name", "The SozoRock Foundation");
   html = upsertMeta(html, "property", "og:locale", "en_US");
-  html = upsertMeta(html, "property", "og:title", seo.title);
-  html = upsertMeta(html, "property", "og:description", seo.description);
+  html = upsertMeta(html, "property", "og:title", seo.socialTitle || seo.title);
+  html = upsertMeta(html, "property", "og:description", seo.socialDescription || seo.description);
   html = upsertMeta(html, "property", "og:url", seo.canonicalUrl);
   html = upsertMeta(html, "property", "og:type", seo.ogType);
   html = upsertMeta(html, "property", "og:image", seo.image);
@@ -103,8 +105,8 @@ function routeHtml(route) {
   html = upsertMeta(html, "name", "twitter:domain", "sozorockfoundation.org");
   html = upsertMeta(html, "name", "twitter:site", "@srockfoundation");
   html = upsertMeta(html, "name", "twitter:creator", "@srockfoundation");
-  html = upsertMeta(html, "name", "twitter:title", seo.title);
-  html = upsertMeta(html, "name", "twitter:description", seo.description);
+  html = upsertMeta(html, "name", "twitter:title", seo.socialTitle || seo.title);
+  html = upsertMeta(html, "name", "twitter:description", seo.socialDescription || seo.description);
   html = upsertMeta(html, "name", "twitter:image", seo.image);
   html = upsertMeta(html, "name", "twitter:image:alt", seo.imageAlt);
   if (seo.publication) {

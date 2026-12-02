@@ -1,0 +1,813 @@
+{
+  "slug": "economic-outlook-december-2026",
+  "path": "/publication/economic-outlook-december-2026",
+  "downloadAvailable": false,
+  "accessPath": "/publication/economic-outlook-december-2026/access",
+  "kind": "economic-outlook",
+  "minimalMetadata": true,
+  "title": "Health care costs in 2027: What higher premiums and AI threats mean for families, jobs, and care",
+  "bibliographicTitle": "Health care costs in 2027: What higher premiums and AI threats mean for families, jobs, and care",
+  "author": "Dr. Oluwabiyi Adeyemo",
+  "citationAuthor": "Adeyemo, Oluwabiyi",
+  "orcid": "https://orcid.org/0009-0008-5215-5609",
+  "role": "Director of Strategic Initiatives",
+  "publisher": "The SozoRock Foundation, Inc.",
+  "authorProfile": "Dr. Oluwabiyi Adeyemo is director of strategic initiatives at The SozoRock Foundation, where he leads research, policy, and programs on health access, workforce capacity, and trusted AI, and he directs technology and learning at SozoRock Tech. He is the author of the Foundation’s Rethinking Rural Governance, Health Systems Assurance, and Rural Equity Blueprint series and of UnReady to Lead: How America’s Leaders Are Built (2025). He also mentors graduate and final-year students at universities in the United States and Canada, designing and evaluating hands-on projects in cloud security, identity and access management, and governance, risk, and compliance.\n\nBefore SozoRock, he spent 11 years as managing partner and CEO of Leeds Bryan International, an advisory firm in Nigeria. He advised financial institutions and regulators on digital and mobile payments and on using mobile technology to extend insurance and agricultural services to people outside the formal system. He convened the firm’s mobile money conferences on payments, insurance, and agriculture, and led executive advisory and training in strategy, leadership, and people development for more than 7,000 participants a year.\n\nHe holds a Doctor of Business Administration in strategic management, with distinction, from Liberty University; an MBA from the University of Roehampton in London; and a bachelor’s degree in business and technology management, summa cum laude, from the State University of New York at Delhi.",
+  "downloadSummary": "Eighteen pages. Eleven exhibits. Five areas to act on in 2027.",
+  "date": "December 2026",
+  "dateMachine": "2026-12-01",
+  "theme": "Economic outlook",
+  "pages": "18",
+  "readMinutes": 6,
+  "cover": "/media/outlooks/december-2026/cover.webp",
+  "socialImage": "/media/outlooks/december-2026/social-card-dec-2026.png",
+  "imageAlt": "SozoRock Outlook, December 2026: Health care costs in 2027, by Dr. Oluwabiyi Adeyemo, The SozoRock Foundation.",
+  "shareTitle": "Health care costs in 2027: What leaders should do now",
+  "shareDescription": "Premiums rise in January, health care carries US hiring, and AI speeds up attacks on the sector. Five moves SozoRock recommends for 2027.",
+  "description": "Every major pressure on US health care in 2027 is visible now. The January 2027 coverage changes move more of the cost of insurance to households, health care supplied 43 percent of US job gains over the past year, and one in three adults has used AI for health advice. Health care also filed more ransomware complaints with the FBI than any other critical sector, and Canada disclosed a suspected AI-enabled intrusion into its federal networks on November 30. This outlook weighs the evidence and sets out how institutions can act on early warnings in 2027.",
+  "abstract": "Every major pressure on US health care in 2027 is visible now. The January 2027 coverage changes move more of the cost of insurance to households, health care supplied 43 percent of US job gains over the past year, and one in three adults has used AI for health advice. Health care also filed more ransomware complaints with the FBI than any other critical sector, and Canada disclosed a suspected AI-enabled intrusion into its federal networks on November 30. This outlook weighs the evidence and sets out how institutions can act on early warnings in 2027.",
+  "metaDescription": "What 2027 coverage changes cost families, why health care carries US hiring, and how AI is changing cyberattacks. Free outlook by Dr. Oluwabiyi Adeyemo.",
+  "metadataKeywords": [
+    "SozoRock Outlook",
+    "US economic outlook December 2026",
+    "ACA marketplace premiums 2027",
+    "Medicaid work requirements 2027",
+    "uninsured rate projections",
+    "health care jobs",
+    "health care employment growth",
+    "workforce capacity",
+    "AI for health information",
+    "AI in health care trust",
+    "human oversight of AI",
+    "health care ransomware 2026",
+    "AI cybersecurity 2027",
+    "health data breaches",
+    "AI-enabled cyberattacks",
+    "state government AI readiness",
+    "systems intelligence",
+    "rural health workforce shortage",
+    "Canada AI-enabled cyber intrusion",
+    "Modernization and Resilience Program",
+    "Dr. Oluwabiyi Adeyemo",
+    "The SozoRock Foundation"
+  ],
+  "citation": "Adeyemo, O. (2026). Health care costs in 2027: What higher premiums and AI threats mean for families, jobs, and care (SozoRock Outlook, December 2026). The SozoRock Foundation, Inc.",
+  "article": {
+    "abstract": "Every major pressure on US health care in 2027 is visible now. The January 2027 coverage changes move more of the cost of insurance to households, health care supplied 43 percent of US job gains over the past year, and one in three adults has used AI for health advice. Health care also filed more ransomware complaints with the FBI than any other critical sector, and Canada disclosed a suspected AI-enabled intrusion into its federal networks on November 30. This outlook weighs the evidence and sets out how institutions can act on early warnings in 2027.",
+    "intro": "The pressures that will shape 2027 are already in the data. The Bureau of Economic Analysis now puts third-quarter growth at a 4.3 percent annual rate, 0.9 percentage point above its first estimate, and income data confirm the strength. Employers added 165,000 jobs in October, and the Federal Reserve held its range at 3.75 to 4 percent. Strength at the top line, however, sits beside three pressures that institutions can see coming: coverage costs shifting to households, hiring concentrated in health care, and AI-enabled attacks moving faster than the institutions meant to stop them.",
+    "intro_sources": [
+      "bea",
+      "bls-jobs",
+      "bls-cpi",
+      "fomc"
+    ],
+    "sections": [
+      {
+        "heading": "Coverage costs rise as January 2027 rules take effect",
+        "paragraphs": [
+          "KFF puts the average benchmark marketplace premium for a 40-year-old at $703 a month in 2027, up from $497 in 2025, after enhanced premium tax credits expired at the end of 2025. In New York State the benchmark rises from $817 to $1,041 a month in 2027. Buyers above the subsidy limit pay the full increase.",
+          "Medicaid adds a reporting test. From January 1, 2027, expansion adults aged 19 to 64 in 43 states and the District of Columbia must show 80 hours a month of work, education, work programs, or community service, or qualify for an exemption. KFF’s analysis of federal survey data found that most adults the rule would cover already work, study, or likely qualify for an exemption, so the binding risk is paperwork. The Congressional Budget Office projects 34.1 million uninsured people in 2027, up from 26.6 million in 2025."
+        ],
+        "sources": [
+          "kff-bench",
+          "cms",
+          "kff-work",
+          "cbo"
+        ],
+        "exhibit": 2
+      },
+      {
+        "heading": "Health care is carrying job growth",
+        "paragraphs": [
+          "Health care employment rose by 376,600 from October 2025 to October 2026, 43 percent of the 885,000 payroll jobs added across the economy, while the sector employs about 12 percent of workers. The Federal Reserve Bank of Atlanta finds that payroll employment outside health care fell by about 23,000 jobs a month in 2025.",
+          "The concentration cuts both ways. Medicare, Medicaid, and private insurance paid 70 percent of national health spending in 2024, so the sector’s hiring rests on coverage that is projected to contract in 2027. Workforce investment should favor ambulatory and community-based care, and the security staff who protect health records, measured by placement and retention rather than course enrollment."
+        ],
+        "sources": [
+          "bls-b1",
+          "atlanta",
+          "nhe"
+        ],
+        "exhibit": 4
+      },
+      {
+        "heading": "People turn to AI for health advice but want a person in charge",
+        "paragraphs": [
+          "In KFF’s March 2026 poll, 32 percent of adults had used AI chatbots for health information or advice in the past year. Speed was the main draw, but 19 percent of users said they could not afford a provider and 18 percent lacked a regular provider or appointment. Uninsured adults were twice as likely as insured adults to use AI for mental health advice.",
+          "Acceptance depends on oversight. When Pew Research Center asked in June 2026, 60 percent were uncomfortable with AI in their own care for tasks such as diagnosis and treatment, and only 3 percent would accept AI making a diagnosis alone. Disclosure, a named reviewer for consequential decisions, and a fast route to appeal set the practical standard."
+        ],
+        "sources": [
+          "kff-ai",
+          "pew"
+        ],
+        "exhibit": 5
+      },
+      {
+        "heading": "Health care is the top ransomware target, and AI is changing the attack",
+        "paragraphs": [
+          "Health care and public health organizations filed 460 ransomware complaints with the FBI in 2025, more than any of the 16 critical infrastructure sectors and 30 percent more than critical manufacturing. From January through September 2026, organizations reported 603 breaches of 500 or more health records to HHS, and 7.7 percent more people were affected than a year earlier. Vendors are a common way in: in September, 23 of 65 large breaches were reported by, or involved, a vendor that handles patient data, and a January attack on the health care AI vendor Xsolis exposed records of about 1.4 million people.",
+          "AI now works for attackers and defenders alike. In May 2026, Google reported the first zero-day exploit it believes was built with AI, a tool to bypass two-factor sign-in that Google moved to disrupt before its planned mass use. In IBM’s 2026 study, one in four malicious breaches was AI-enabled, at an average cost of $6 million, and more than 20 percent of organizations reported a breach of their own AI models or applications. The FBI logged 22,364 AI-related complaints in 2025, with $893 million in reported losses.",
+          "Three moves cut the most risk in 2027: treat every vendor connection as part of the network, with multifactor sign-in, logged access, and prompt breach notice in contracts; govern AI before scaling it; and use AI on defense, where organizations using AI and automation in security cut breach costs by almost $2 million. HHS does not expect a final update to the HIPAA Security Rule before July 2027, so contracts and boards set the standard until then."
+        ],
+        "sources": [
+          "ic3",
+          "hipaa-sep",
+          "xsolis",
+          "gtig",
+          "ibm",
+          "hipaa-rule"
+        ],
+        "exhibit": 7
+      },
+      {
+        "heading": "Canada saw AI-enabled attacks coming but could not keep pace",
+        "paragraphs": [
+          "Canada is the clearest recent test of how a government responds once AI-enabled attacks arrive. On November 30, 2026, its federal chief information officer reported unauthorized activity in government networks over several weeks that, by the government’s early assessment, came from attackers using AI-enabled tools. Global Affairs Canada learned on November 25 that its export permit system had been breached; full service returned on November 28.",
+          "Canada did not lack warning. Its Cyber Centre judged in October 2024 that AI was almost certainly lowering the barrier to attack, and in September 2026 warned that AI was being used against industrial controls, including water systems. A Treasury Board directive took effect on October 1, yet its first deliverable, each department’s ranked list of critical services, was due on November 30, the day the intrusion was disclosed. The critical cyber systems framework, funded in Budget 2019, became law only in June 2026, takes effect in phases, and covers four federally regulated sectors, not water systems, food producers, or hospitals. Canada reacted quickly to each event but did not forecast the next one."
+        ],
+        "sources": [
+          "tbs-statement",
+          "gac-breach",
+          "cccs-ncta",
+          "tbs-spin",
+          "ps-c8",
+          "cccs-ai"
+        ],
+        "exhibit": 9
+      },
+      {
+        "heading": "Systems intelligence turns early warnings into action before the breach",
+        "paragraphs": [
+          "The same gap runs through US states: 98 percent have an enterprise AI policy, yet only 28 percent fund AI directly and 37 percent have planned for its effect on the workforce. Government agencies, incident responders, industry skeptics, and small hospitals all agree that AI speeds attacks; they differ on who can absorb them. SozoRock’s view is that AI has changed the speed of attacks more than their methods, so the binding constraint is the time an institution needs to find, fix, and recover.",
+          "SozoRock’s Rethinking Rural Governance series, which anchors its Modernization and Resilience Program, calls the answer systems intelligence: connecting financial, workforce, and program data so that leaders see needs coming, place resources ahead of them, and track results as they happen. Readiness behaves like fitness; it compounds with routine and cannot be built on the day it is needed. The series’ three phases translate into three moves for 2027: stabilize the data with one inventory of critical services, systems, vendors, and staff; integrate and forecast coverage, workforce, and cyber risk three to five years out; and publish an annual modernization index while tying funding to verified readiness milestones."
+        ],
+        "sources": [
+          "nascio",
+          "reuters-cyber",
+          "blackbook",
+          "rrg",
+          "hsa",
+          "hrsa"
+        ],
+        "exhibit": 11
+      }
+    ],
+    "outlook_heading": "2027 will reward institutions that act on the warnings they already have",
+    "outlook": "Each pressure in this report gave warning, so the difference between institutions in 2027 will come from when they act. Programs that help people compare net costs and log work hours before renewal will keep eligible people covered; employers and governments that forecast clinical and security staffing will hire ahead of shortages; and organizations that inventory critical services, lock down vendor access, and use AI on defense will contain breaches faster. Those that wait will pay more for the same pressures later.",
+    "methods": "This edition draws on US and Canadian government statistics, laws, and official statements; independent surveys; and incident reporting available through December 1, 2026. SozoRock fielded no survey of its own. Figures from different sources are compared rather than combined, and projections and scenarios are labeled as such.",
+    "watch_intro": "Release dates that will test this outlook, as each source has announced or projected them:",
+    "watch": [
+      {
+        "what": "Employment and unemployment, November",
+        "when": "December 4, 2026",
+        "source": "bls-schedule"
+      },
+      {
+        "what": "Federal Reserve policy decision and projections",
+        "when": "December 8 to 9, 2026",
+        "source": "fomc-calendar"
+      },
+      {
+        "what": "Consumer prices, November",
+        "when": "December 10, 2026",
+        "source": "bls-schedule"
+      },
+      {
+        "what": "Marketplace enrollment for coverage from January 1, 2027",
+        "when": "By December 15, 2026",
+        "source": "healthcare-gov"
+      },
+      {
+        "what": "Third-quarter GDP, third estimate",
+        "when": "December 23, 2026",
+        "source": "bea"
+      },
+      {
+        "what": "Medicaid community engagement requirement",
+        "when": "No later than January 1, 2027",
+        "source": "cms"
+      },
+      {
+        "what": "Final HIPAA Security Rule",
+        "when": "HHS target July 2027",
+        "source": "hipaa-new"
+      },
+      {
+        "what": "Uninsured rate for 2026",
+        "when": "Expected September 2027",
+        "source": "census"
+      }
+    ]
+  },
+  "sources": {
+    "bea": {
+      "title": "GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
+      "organization": "US Bureau of Economic Analysis",
+      "date": "2026-11-25",
+      "label": "Bureau of Economic Analysis, GDP second estimate, November 25, 2026",
+      "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026"
+    },
+    "bea-adv": {
+      "title": "GDP (Advance Estimate), 3rd Quarter 2026",
+      "organization": "US Bureau of Economic Analysis",
+      "date": "2026-10-29",
+      "label": "Bureau of Economic Analysis, GDP advance estimate, October 29, 2026",
+      "url": "https://www.bea.gov/news/2026/gdp-advance-estimate-3rd-quarter-2026"
+    },
+    "bls-jobs": {
+      "title": "The Employment Situation, October 2026",
+      "organization": "US Bureau of Labor Statistics",
+      "date": "2026-11-06",
+      "label": "Bureau of Labor Statistics, The Employment Situation, October 2026, November 6, 2026",
+      "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    },
+    "bls-b1": {
+      "title": "The Employment Situation, October 2026, Table B-1",
+      "organization": "US Bureau of Labor Statistics",
+      "date": "2026-11-06",
+      "label": "Bureau of Labor Statistics, The Employment Situation, October 2026, Table B-1",
+      "url": "https://www.bls.gov/news.release/empsit.t17.htm"
+    },
+    "bls-cpi": {
+      "title": "Consumer Price Index, October 2026",
+      "organization": "US Bureau of Labor Statistics",
+      "date": "2026-11-10",
+      "label": "Bureau of Labor Statistics, Consumer Price Index, October 2026, November 10, 2026",
+      "url": "https://www.bls.gov/news.release/cpi.htm"
+    },
+    "bls-schedule": {
+      "title": "Release calendar, December 2026",
+      "organization": "US Bureau of Labor Statistics",
+      "date": "2026-12",
+      "label": "Bureau of Labor Statistics, release calendar, December 2026",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    "fomc": {
+      "title": "FOMC statement, October 28, 2026",
+      "organization": "Board of Governors of the Federal Reserve System",
+      "date": "2026-10-28",
+      "label": "Federal Reserve, FOMC statement, October 28, 2026",
+      "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261028a1.pdf"
+    },
+    "fomc-calendar": {
+      "title": "Meeting calendars, statements, and minutes",
+      "organization": "Board of Governors of the Federal Reserve System",
+      "date": "2026",
+      "label": "Federal Reserve, FOMC meeting calendar",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    },
+    "kff-bench": {
+      "title": "Marketplace Average Monthly Benchmark Premiums",
+      "organization": "KFF",
+      "date": "2026-11-06",
+      "label": "KFF, Marketplace Average Monthly Benchmark Premiums, November 6, 2026",
+      "url": "https://www.kff.org/affordable-care-act/state-indicator/marketplace-average-benchmark-premiums/"
+    },
+    "kff-oe": {
+      "title": "9 Things to Watch for the 2027 ACA Open Enrollment Period",
+      "organization": "KFF",
+      "date": "2026-11-06",
+      "label": "KFF, 9 Things to Watch for the 2027 ACA Open Enrollment Period, November 6, 2026",
+      "url": "https://www.kff.org/affordable-care-act/9-things-to-watch-for-the-2027-aca-open-enrollment-period/"
+    },
+    "aspe": {
+      "title": "ACA Exchange Enrollment in 2026",
+      "organization": "US Department of Health and Human Services",
+      "date": "2026-06-26",
+      "label": "HHS, ACA Exchange Enrollment in 2026, June 26, 2026",
+      "url": "https://www.aspe.hhs.gov/sites/default/files/documents/f5f29954221d5b5713070ac2541fda8e/aca-enrollment-report-2026-final-version.pdf"
+    },
+    "cbo": {
+      "title": "Federal Subsidies for Health Insurance, 2026 to 2036",
+      "organization": "Congressional Budget Office",
+      "date": "2026-07",
+      "label": "Congressional Budget Office, Federal Subsidies for Health Insurance, 2026 to 2036, July 2026",
+      "url": "https://www.cbo.gov/system/files/2026-07/62539-Health-Insurance.pdf"
+    },
+    "census": {
+      "title": "Health Insurance Coverage in the United States: 2025",
+      "organization": "US Census Bureau",
+      "date": "2026-09-15",
+      "label": "Census Bureau, Health Insurance Coverage in the United States: 2025, September 15, 2026",
+      "url": "https://www.census.gov/library/publications/2026/demo/p60-291.html"
+    },
+    "cms": {
+      "title": "Medicaid Community Engagement Requirement interim final rule",
+      "organization": "Centers for Medicare & Medicaid Services",
+      "date": "2026-06-01",
+      "label": "CMS, Medicaid community engagement interim final rule, June 1, 2026",
+      "url": "https://www.cms.gov/newsroom/fact-sheets/medicaid-community-engagement-requirement-certain-individuals-interim-final-rule-comment-period-cms"
+    },
+    "kff-work": {
+      "title": "Most Adults Subject to Medicaid Work Requirements Are Working or Face Barriers to Work",
+      "organization": "KFF",
+      "date": "2025-06-25",
+      "label": "KFF, analysis of Medicaid work requirements, June 2025",
+      "url": "https://www.kff.org/medicaid/different-data-source-but-same-results-most-adults-subject-to-medicaid-work-requirements-are-working-or-face-barriers-to-work/"
+    },
+    "atlanta": {
+      "title": "Beyond Health Care: Has Labor Market Improvement Broadened in 2026?",
+      "organization": "Federal Reserve Bank of Atlanta",
+      "date": "2026-10-13",
+      "label": "Federal Reserve Bank of Atlanta, Macroblog, October 13, 2026",
+      "url": "https://www.atlantafed.org/research-and-data/publications/policy-hub-macroblog/2026/10/13/beyond-health-care-has-labor-market-improvement-broadened-in-2026"
+    },
+    "kff-ai": {
+      "title": "KFF Tracking Poll on Health Information and Trust: Use of AI for Health Information and Advice",
+      "organization": "KFF",
+      "date": "2026-03-25",
+      "label": "KFF, Tracking Poll on Health Information and Trust, March 25, 2026",
+      "url": "https://www.kff.org/public-opinion/kff-tracking-poll-on-health-information-and-trust-use-of-ai-for-health-information-and-advice/"
+    },
+    "kff-ai-monthly": {
+      "title": "KFF Tracking Poll on Health Information and Trust: Use of Social Media and AI",
+      "organization": "KFF",
+      "date": "2026-06-17",
+      "label": "KFF, Tracking Poll on Health Information and Trust, June 17, 2026",
+      "url": "https://www.kff.org/public-opinion/kff-tracking-poll-on-health-information-and-trust-use-of-social-media-and-ai-for-health-information-and-advice/"
+    },
+    "pew": {
+      "title": "Americans Are Open to AI in Healthcare, but Want Humans Making Final Calls",
+      "organization": "Pew Research Center",
+      "date": "2026-10-29",
+      "label": "Pew Research Center, Americans Are Open to AI in Healthcare, but Want Humans Making Final Calls, October 29, 2026",
+      "url": "https://www.pewresearch.org/science/2026/10/29/americans-are-open-to-ai-in-healthcare-but-want-humans-making-final-calls/"
+    },
+    "nhe": {
+      "title": "National Health Expenditure Fact Sheet",
+      "organization": "Centers for Medicare & Medicaid Services",
+      "date": "2026",
+      "label": "CMS, National Health Expenditure Fact Sheet, 2024 data",
+      "url": "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet"
+    },
+    "healthcare-gov": {
+      "title": "The Health Insurance Marketplace",
+      "organization": "HealthCare.gov",
+      "date": "2026",
+      "label": "HealthCare.gov",
+      "url": "https://www.healthcare.gov/health-insurance-marketplace/"
+    },
+    "ic3": {
+      "title": "Internet Crime Report 2025",
+      "organization": "Federal Bureau of Investigation",
+      "date": "2026-04-06",
+      "label": "Federal Bureau of Investigation, Internet Crime Report 2025, April 6, 2026",
+      "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf"
+    },
+    "hipaa-sep": {
+      "title": "September 2026 Healthcare Data Breach Report",
+      "organization": "HIPAA Journal",
+      "date": "2026-11-27",
+      "label": "HIPAA Journal, September 2026 Healthcare Data Breach Report, November 27, 2026",
+      "url": "https://www.hipaajournal.com/september-2026-healthcare-data-breach-report/"
+    },
+    "xsolis": {
+      "title": "Healthcare AI platform Xsolis suffers data breach impacting 1.4M individuals",
+      "organization": "TechTarget",
+      "date": "2026-06-24",
+      "label": "TechTarget, Healthcare AI platform Xsolis suffers data breach, June 24, 2026",
+      "url": "https://www.techtarget.com/healthtechsecurity/news/366645116/Healthcare-AI-platform-Xsolis-suffers-data-breach-impacting-14M-individuals"
+    },
+    "gtig": {
+      "title": "Adversaries Leverage AI for Vulnerability Exploitation",
+      "organization": "Google Threat Intelligence Group",
+      "date": "2026-05-11",
+      "label": "Google Threat Intelligence Group, AI vulnerability exploitation report, May 11, 2026",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access"
+    },
+    "ibm": {
+      "title": "Cost of a Data Breach Report 2026",
+      "organization": "IBM",
+      "date": "2026-07-29",
+      "label": "IBM, Cost of a Data Breach Report 2026, July 29, 2026",
+      "url": "https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average"
+    },
+    "isc2": {
+      "title": "Aligning Skills, People and Hiring in Cybersecurity",
+      "organization": "ISC2",
+      "date": "2026-04",
+      "label": "ISC2, Aligning Skills, People and Hiring in Cybersecurity, April 2026",
+      "url": "https://www.isc2.org/Insights/2026/04/aligning-skills-people-and-hiring-in-cybersecurity"
+    },
+    "hipaa-rule": {
+      "title": "HIPAA Security Rule to Strengthen the Cybersecurity of Electronic Protected Health Information",
+      "organization": "US Department of Health and Human Services",
+      "date": "2025-01-06",
+      "label": "HHS, HIPAA Security Rule proposed rule, Federal Register, January 6, 2025",
+      "url": "https://www.federalregister.gov/documents/2025/01/06/2024-30983/hipaa-security-rule-to-strengthen-the-cybersecurity-of-electronic-protected-health-information"
+    },
+    "hipaa-new": {
+      "title": "New HIPAA Regulations in 2026",
+      "organization": "HIPAA Journal",
+      "date": "2026",
+      "label": "HIPAA Journal, New HIPAA Regulations in 2026",
+      "url": "https://www.hipaajournal.com/new-hipaa-regulations/"
+    },
+    "nascio": {
+      "title": "The 2026 NASCIO State CIO Survey: The State CIO in Motion",
+      "organization": "NASCIO",
+      "date": "2026",
+      "label": "NASCIO, The 2026 NASCIO State CIO Survey",
+      "url": "https://www.nascio.org/resource/the-2026-nascio-state-cio-survey-the-state-cio-in-motion-priorities-pressures-and-progress/"
+    },
+    "nascio-top": {
+      "title": "State CIO Top Ten Policy and Technology Priorities for 2026",
+      "organization": "NASCIO",
+      "date": "2026",
+      "label": "NASCIO, State CIO Top Ten Policy and Technology Priorities for 2026",
+      "url": "https://www.nascio.org/resource/state-cio-top-ten-policy-and-technology-priorities-for-2026/"
+    },
+    "hrsa": {
+      "title": "Health Workforce Projections, 2023 to 2038",
+      "organization": "Health Resources and Services Administration",
+      "date": "2025-12",
+      "label": "HRSA, Health Workforce Projections, 2023 to 2038, December 2025",
+      "url": "https://bhw.hrsa.gov/data-research/projecting-health-workforce-supply-demand"
+    },
+    "rrg": {
+      "title": "Rethinking Rural Governance, Volume 1: From Compliance to Systems Intelligence",
+      "organization": "The SozoRock Foundation",
+      "date": "2025-11",
+      "label": "Adeyemo, O., Rethinking Rural Governance, Volume 1: From Compliance to Systems Intelligence, 2025",
+      "url": "https://www.sozorockfoundation.org/publication/rrg-v1-2025"
+    },
+    "hsa": {
+      "title": "Health Systems Assurance, Volume 1: From compliance to evidence-based digital assurance",
+      "organization": "The SozoRock Foundation",
+      "date": "2026-08",
+      "label": "Adeyemo, O., Health Systems Assurance, Volume 1: From compliance to evidence-based digital assurance, 2026",
+      "url": "https://www.sozorockfoundation.org/publication/hsa-v1-2026"
+    },
+    "tbs-statement": {
+      "title": "Statement from the Office of the Chief Information Officer of the Government of Canada on cyber threat activity",
+      "organization": "Treasury Board of Canada Secretariat",
+      "date": "2026-11-30",
+      "label": "Treasury Board of Canada Secretariat, statement on cyber threat activity, November 30, 2026",
+      "url": "https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html"
+    },
+    "gac-breach": {
+      "title": "Statement by Minister of Foreign Affairs on cyber security breach",
+      "organization": "Global Affairs Canada",
+      "date": "2026-11-30",
+      "label": "Global Affairs Canada, Minister of Foreign Affairs statement on cyber breach, November 30, 2026",
+      "url": "https://www.canada.ca/en/global-affairs/news/2026/11/statement-by-minister-of-foreign-affairs-on-cyber-security-breach.html"
+    },
+    "tbs-spin": {
+      "title": "Direction on Government of Canada Cyber Security Readiness in the Frontier Artificial Intelligence Era",
+      "organization": "Treasury Board of Canada Secretariat",
+      "date": "2026-10-01",
+      "label": "Treasury Board of Canada Secretariat, cyber readiness direction for the frontier AI era, October 1, 2026",
+      "url": "https://www.canada.ca/en/government/system/digital-government/policies-standards/spin/direction-government-canada-cyber-security-readiness-frontier-artificial-intelligence-era.html"
+    },
+    "cccs-ai": {
+      "title": "Cyber threat actors increasingly use automated and AI-enabled tools in cyber attacks",
+      "organization": "Canadian Centre for Cyber Security",
+      "date": "2026-11-21",
+      "label": "Canadian Centre for Cyber Security, advisory on AI-enabled attack tools, November 21, 2026",
+      "url": "https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks"
+    },
+    "cccs-ncta": {
+      "title": "National Cyber Threat Assessment 2025-2026",
+      "organization": "Canadian Centre for Cyber Security",
+      "date": "2024-10",
+      "label": "Canadian Centre for Cyber Security, National Cyber Threat Assessment 2025-2026",
+      "url": "https://www.cyber.gc.ca/en/guidance/national-cyber-threat-assessment-2025-2026"
+    },
+    "ps-c8": {
+      "title": "Royal Assent of Bill C-8, An Act respecting cyber security",
+      "organization": "Public Safety Canada",
+      "date": "2026-06-16",
+      "label": "Public Safety Canada, Royal Assent of Bill C-8, June 16, 2026",
+      "url": "https://www.canada.ca/en/public-safety-canada/news/2026/06/government-of-canada-strengthens-cyber-security-and-critical-infrastructure-with-royal-assent-of-bill-c8.html"
+    },
+    "reuters-cyber": {
+      "title": "Overwhelmed cyber firms turn away hack victims as AI-powered attacks surge",
+      "organization": "Reuters",
+      "date": "2026-11-30",
+      "label": "Reuters, cyber firms turn away hack victims as AI-powered attacks surge, November 30, 2026",
+      "url": "https://www.reuters.com/world/overwhelmed-cyber-firms-turn-away-hack-victims-ai-powered-attacks-surge-2026-11-30/"
+    },
+    "blackbook": {
+      "title": "Cybersecurity takes back seat at rural hospitals facing Medicaid cuts",
+      "organization": "Becker's Hospital Review",
+      "date": "2025-06-30",
+      "label": "Becker's Hospital Review, Black Book Research survey of hospitals under 150 beds, June 30, 2025",
+      "url": "https://www.beckershospitalreview.com/healthcare-information-technology/cybersecurity/cybersecurity-takes-back-seat-at-rural-hospitals-facing-medicaid-cuts-report/"
+    }
+  },
+  "exhibits": {
+    "2": {
+      "number": 2,
+      "headline": "Premiums held below $500 for seven years, then rose 41 percent in two.",
+      "metric": "Average monthly benchmark silver premium for a 40-year-old, marketplace plans, US dollars",
+      "chart": "premiums",
+      "data": [
+        {
+          "year": 2019,
+          "premium": 478
+        },
+        {
+          "year": 2020,
+          "premium": 462
+        },
+        {
+          "year": 2021,
+          "premium": 452
+        },
+        {
+          "year": 2022,
+          "premium": 438
+        },
+        {
+          "year": 2023,
+          "premium": 456
+        },
+        {
+          "year": 2024,
+          "premium": 477
+        },
+        {
+          "year": 2025,
+          "premium": 497
+        },
+        {
+          "year": 2026,
+          "premium": 625
+        },
+        {
+          "year": 2027,
+          "premium": 703
+        }
+      ],
+      "note": "Benchmark: the second-lowest-cost silver plan in each county, averaged nationally; premiums before tax credits. 2027 values updated by KFF on November 6, 2026.",
+      "sources": [
+        "kff-bench"
+      ],
+      "reportNumber": 2,
+      "columns": {
+        "year": "Year",
+        "premium": "Monthly premium ($)"
+      }
+    },
+    "4": {
+      "number": 4,
+      "headline": "Health care’s share of job gains is more than three times its share of jobs.",
+      "metric": "Health care share of US payroll employment, October 2026, and of the change from October 2025 to October 2026, %",
+      "chart": "jobs",
+      "data": [
+        {
+          "label": "Share of jobs",
+          "detail": "October 2026",
+          "health": 11.7,
+          "other": 88.3
+        },
+        {
+          "label": "Share of job gains",
+          "detail": "Past 12 months",
+          "health": 42.6,
+          "other": 57.4
+        }
+      ],
+      "note": "Seasonally adjusted payroll employment; October 2026 values are preliminary and subject to revision. Shares are SozoRock calculations.",
+      "sources": [
+        "bls-b1"
+      ],
+      "reportNumber": 4,
+      "columns": {
+        "label": "Measure",
+        "detail": "Period",
+        "health": "Health care (%)",
+        "other": "All other industries (%)"
+      }
+    },
+    "5": {
+      "number": 5,
+      "headline": "Speed leads, but about one in five users cite cost or access to care.",
+      "metric": "Major reasons for using AI chatbots for health information or advice, % of past-year users, 2026",
+      "chart": "reasons",
+      "data": [
+        {
+          "label": "Get quick or immediate information",
+          "value": 65
+        },
+        {
+          "label": "Check before deciding to see a provider",
+          "value": 41
+        },
+        {
+          "label": "Prefer to look up topics privately",
+          "value": 36
+        },
+        {
+          "label": "Had test results before discussing them",
+          "value": 28
+        },
+        {
+          "label": "Could not afford a provider",
+          "value": 19
+        },
+        {
+          "label": "No regular provider or appointment",
+          "value": 18
+        },
+        {
+          "label": "Felt AI was as reliable as a provider",
+          "value": 18
+        }
+      ],
+      "note": "Users could give more than one reason; shares do not sum to 100. Survey fielded February 24 to March 2, 2026; 1,343 US adults; margin of sampling error plus or minus 3 points for the full sample, higher for users.",
+      "sources": [
+        "kff-ai"
+      ],
+      "reportNumber": 5,
+      "columns": {
+        "label": "Reason",
+        "value": "Share of past-year users (%)"
+      }
+    },
+    "7": {
+      "number": 7,
+      "headline": "Health care filed the most ransomware complaints of any critical sector.",
+      "metric": "Ransomware complaints to the FBI by critical infrastructure sector, 2025, top 6 of 16 sectors",
+      "chart": "bars",
+      "data": [
+        {
+          "label": "Health care and public health",
+          "value": 460,
+          "highlight": true
+        },
+        {
+          "label": "Critical manufacturing",
+          "value": 355,
+          "highlight": false
+        },
+        {
+          "label": "Financial services",
+          "value": 258,
+          "highlight": false
+        },
+        {
+          "label": "Government facilities",
+          "value": 233,
+          "highlight": false
+        },
+        {
+          "label": "Information technology",
+          "value": 232,
+          "highlight": false
+        },
+        {
+          "label": "Commercial facilities",
+          "value": 164,
+          "highlight": false
+        }
+      ],
+      "note": "Complaints filed with the FBI Internet Crime Complaint Center; many attacks go unreported, so counts understate incidence.",
+      "sources": [
+        "ic3"
+      ],
+      "reportNumber": 7,
+      "columns": {
+        "label": "Sector",
+        "value": "Ransomware complaints"
+      }
+    },
+    "9": {
+      "number": 9,
+      "headline": "Canada’s warnings came early; its rules arrived late and covered few sectors.",
+      "metric": "Selected Government of Canada warnings, policy actions, and breaches, 2019 to November 30, 2026",
+      "chart": "timeline",
+      "data": [
+        {
+          "date": "2019",
+          "kind": "Policy",
+          "event": "Federal budget funds a framework to protect critical cyber systems"
+        },
+        {
+          "date": "October 2024",
+          "kind": "Warning",
+          "event": "Cyber Centre: AI is almost certainly lowering the barrier to attack"
+        },
+        {
+          "date": "June 2026",
+          "kind": "Policy",
+          "event": "Bill C-8 becomes law for finance, telecom, energy, and transport"
+        },
+        {
+          "date": "Sept. 8, 2026",
+          "kind": "Warning",
+          "event": "AI used to attack industrial controls, including water systems"
+        },
+        {
+          "date": "Oct. 1, 2026",
+          "kind": "Policy",
+          "event": "Treasury Board directs federal departments to prepare for AI-era attacks"
+        },
+        {
+          "date": "Oct. 25, 2026",
+          "kind": "Warning",
+          "event": "Agentic AI reached privileged cloud access in under three hours"
+        },
+        {
+          "date": "Nov. 25, 2026",
+          "kind": "Breach",
+          "event": "Export permit system breached; offline until November 28"
+        },
+        {
+          "date": "Nov. 30, 2026",
+          "kind": "Breach",
+          "event": "Suspected AI-enabled intrusion disclosed; critical services lists due"
+        }
+      ],
+      "note": "Publication or effective dates. The 2019 entry is Budget 2019 funding of $144.9 million.",
+      "sources": [
+        "ps-c8",
+        "cccs-ncta",
+        "cccs-ai",
+        "tbs-spin",
+        "gac-breach",
+        "tbs-statement"
+      ],
+      "reportNumber": 9,
+      "columns": {
+        "date": "Date",
+        "kind": "Type",
+        "event": "Event"
+      }
+    },
+    "11": {
+      "number": 11,
+      "headline": "The series sets out a four-year path from scattered data to foresight.",
+      "metric": "SozoRock governance intelligence maturity pathway and operating phases, from Rethinking Rural Governance",
+      "chart": "pathway",
+      "data": {
+        "stages": [
+          {
+            "name": "Data capture",
+            "description": "Program data collected separately by each agency"
+          },
+          {
+            "name": "Operational execution",
+            "description": "Strong delivery, little data shared across programs"
+          },
+          {
+            "name": "Structured integration",
+            "description": "Shared dashboards and standard reporting across domains"
+          },
+          {
+            "name": "Systems intelligence",
+            "description": "Forecasts and scenarios inform budgets and staffing"
+          },
+          {
+            "name": "Institutional intelligence",
+            "description": "Foresight built into every decision cycle"
+          }
+        ],
+        "phases": [
+          {
+            "name": "Phase I, years 1 to 2",
+            "action": "Data stabilization"
+          },
+          {
+            "name": "Phase II, years 2 to 3",
+            "action": "Integration and analytics"
+          },
+          {
+            "name": "Phase III, year 4 on",
+            "action": "Learning governance"
+          }
+        ]
+      },
+      "note": "Stage and phase names follow the source framework; stage descriptions are summarized. The reference case is Delaware County, New York.",
+      "sources": [
+        "rrg"
+      ],
+      "reportNumber": 11,
+      "columns": {
+        "stages": {
+          "name": "Stage",
+          "description": "What it looks like"
+        },
+        "phases": {
+          "name": "Phase",
+          "action": "Focus"
+        }
+      },
+      "groupLabels": {
+        "stages": "Maturity stages",
+        "phases": "Operating phases"
+      }
+    }
+  },
+  "assetBase": "/media/outlooks/december-2026",
+  "canonicalUrl": "https://www.sozorockfoundation.org/publication/economic-outlook-december-2026",
+  "displayTitle": "Health care costs in 2027",
+  "series": "SozoRock Outlook",
+  "keyFinding": {
+    "value": "43%",
+    "text": "Health care’s share of US payroll job gains from October 2025 to October 2026, while the sector employs about 12 percent of workers.",
+    "source": "Bureau of Labor Statistics, The Employment Situation, October 2026; SozoRock calculation"
+  },
+  "promo": "In this edition: what the January 2027 coverage changes cost families, why health care is carrying US hiring, why one in three adults now asks AI for health advice, how AI is changing attacks on health care, what Canada’s November breach teaches governments, and the five moves SozoRock recommends for 2027.",
+  "coverVector": "/media/outlooks/december-2026/cover.svg",
+  "dateModified": "2026-12-01"
+}
