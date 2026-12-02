@@ -87,3 +87,10 @@
 .outlook-feature-by{margin-top:14px}
 .outlook-feature-cover img{max-width:270px}
 @media(max-width:650px){.outlook-feature-stat.is-inline{flex-direction:column;align-items:flex-start;gap:8px}}
+
+.ns .outlook-home-lead { padding-block: clamp(24px, 4vw, 56px); }
+.outlook-home-lead .outlook-feature { margin-block: 0; }
+.outlook-archive { margin-block: 0 2rem; }
+.outlook-archive summary { cursor: pointer; width: fit-content; padding-block: .75rem; font-weight: 600; }
+.outlook-archive ul { margin: .25rem 0 1rem; padding-left: 1.25rem; }
+.outlook-archive li { margin-block: .5rem; }

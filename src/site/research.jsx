@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { economicOutlooks } from "../outlooks";
-import { OutlookFeature } from "./outlook";
+import { latestOutlook, previousOutlooks } from "../outlooks";
 import { PublicationAccessPage } from "../PublicationAccessPage";
 import { Link } from "../router";
 import { Band, Btn, FormSection, Go, Head, Hero, More, Sec } from "./ui";
@@ -36,13 +35,22 @@ export function ResearchPage({ publications }) {
   return <div className="ns ns-research">
     <Hero
       id="research-title"
-      title="Findings institutions can use."
-      lede="The SozoRock Outlook and three research series on health access, workforce capacity, governance and accountable services. Free to read."
-      actions={<><Btn href={economicOutlooks[0].path}>Read the latest outlook</Btn><More href="#briefing">Get the Briefing</More></>}
+      eyebrow={`Latest outlook · ${latestOutlook.date}`}
+      title={latestOutlook.displayTitle}
+      lede={latestOutlook.shareDescription || latestOutlook.promo}
+      actions={<><Btn href={latestOutlook.path}>Read the latest outlook</Btn><More href="#briefing">Get the Briefing</More></>}
+      decorative={false}
       panelTone="ice"
-      panel={<div className="ns-panel-covers"><Link href={economicOutlooks[0].path} aria-label={`${economicOutlooks[0].title}, report cover`} style={{ width: "46%", display: "block" }}><img src={economicOutlooks[0].coverVector || economicOutlooks[0].cover} alt="" width="612" height="792" decoding="async" fetchPriority="high" style={{ width: "100%", height: "auto", boxShadow: "0 18px 40px rgba(7,29,59,.2)" }} /></Link></div>}
+      panel={<div className="ns-panel-covers"><Link href={latestOutlook.path} aria-label={`${latestOutlook.title}, report cover`} style={{ width: "46%", display: "block" }}><img src={latestOutlook.coverVector || latestOutlook.cover} alt="" width="612" height="792" decoding="async" fetchPriority="high" style={{ width: "100%", height: "auto", boxShadow: "0 18px 40px rgba(7,29,59,.2)" }} /></Link></div>}
     />
-    <Sec labelledBy="latest-outlook"><div id="latest-outlook"><OutlookFeature outlook={economicOutlooks[0]} cover={false} primary={false} /></div></Sec>
+    {previousOutlooks.length > 0 && <div className="ns-shell">
+      <details className="outlook-archive">
+        <summary>Previous outlooks</summary>
+        <ul>{previousOutlooks.map(issue => <li key={issue.slug}>
+          <Link href={issue.path}>{issue.date} · {issue.displayTitle}</Link>
+        </li>)}</ul>
+      </details>
+    </div>}
     <Sec labelledBy="series-title">
       <Head id="series-title" eyebrow="The series" title="Three questions. Each series answers one, volume by volume." />
       <div style={{ marginTop: 72 }}>

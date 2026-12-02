@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { economicOutlooks } from "../outlooks";
+import { latestOutlook } from "../outlooks";
 import { OutlookFeature } from "./outlook";
 import { Link } from "../router";
 import { AI_LAB, HEALTH, Btn, Fig, Go, Head, Hero, Meter, More, Sec, Segs, Tile } from "./ui";
@@ -129,6 +129,9 @@ export function HomePage() {
       panelClass="ns-film"
       decorative={false}
     />
+    <Sec className="outlook-home-lead" labelledBy="latest-outlook-title">
+      <OutlookFeature outlook={latestOutlook} compact headingId="latest-outlook-title" />
+    </Sec>
     <div className="ns-shell">
       <Link className="ns-upcoming" href="/events">
         <span><span className="ns-gap-label">Upcoming</span><span>Rural health conversations in the Capital Region and in Warren and Washington counties, New York State</span></span>
@@ -184,7 +187,6 @@ export function HomePage() {
 
     <Sec labelledBy="research-title">
       <Head id="research-title" eyebrow="Research" title="Evidence leaders can act on." link={["See all research", "/publications"]} />
-      <OutlookFeature outlook={economicOutlooks[0]} compact />
       <Papers />
     </Sec>
 
