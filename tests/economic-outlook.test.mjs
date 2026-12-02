@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { createHash } from "node:crypto";
 import { readFileSync, existsSync } from "node:fs";
 import { economicOutlooks } from "../src/outlooks.js";
 import { getSeoForPath } from "../src/seoRuntime.js";
@@ -20,27 +21,42 @@ test("the newest outlook leads and every edition keeps its own page", () => {
   }
   const october = readFileSync(`dist/client${economicOutlooks[1].path}.html`, "utf8");
   assert.ok(october.includes("Download the nine-page report"));
+  assert.ok(october.includes(`href="${economicOutlooks[1].accessPath}"`));
+  assert.ok(october.includes("Free PDF with email verification."));
+  assert.ok(!october.includes(outlook.publicPdf));
   assert.ok(october.includes("The outlook through October 2027"));
 });
 
-test("outlook article is crawlable, citable, and readable before verified download", () => {
+test("December article is crawlable, citable, and opens the approved full report", () => {
   const html = readFileSync(`dist/client${outlook.path}.html`, "utf8");
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
   assert.ok(html.includes(outlook.abstract));
+  const pdfPath = "/media/outlooks/december-2026/sozorock-outlook-december-2026.pdf";
+  assert.equal(outlook.publicPdf, pdfPath);
+  const pdf = readFileSync(`dist/client${pdfPath}`);
+  assert.equal(createHash("sha256").update(pdf).digest("hex"), "7bda5bac9c71ccb2eda62d5c0334bdbb8818f20bf3bc536100d11ef1623691ba");
   for (const route of [outlook.path, outlook.accessPath, "/publications", "/index"]) {
     const page = readFileSync(`dist/client${route}.html`, "utf8");
     assert.ok(!page.includes(`href="${outlook.accessPath}"`), route);
+    const pdfLinks = [...page.matchAll(/<a\b[^>]*>/g)].map(([tag]) => ({
+      tag, href: tag.match(/\bhref="([^"]+)"/)?.[1],
+    })).filter(({ href }) => href?.startsWith("/") && /\.pdf(?:$|[?#])/i.test(href));
+    assert.deepEqual([...new Set(pdfLinks.map(link => link.href))], [pdfPath], route);
+    assert.ok(pdfLinks.some(({ tag }) => /\sdownload(?:[=>\s])/.test(tag)), route);
+    if (route === outlook.path || route === outlook.accessPath) {
+      assert.ok(pdfLinks.some(({ tag }) => !/\sdownload(?:[=>\s])/.test(tag)), route);
+      assert.doesNotMatch(page, /name="deliveryConsent"|Free PDF with email verification/);
+    }
   }
   for (const section of outlook.article.sections) assert.ok(html.includes(section.heading));
   assert.equal((html.match(/<table>/g) || []).length, tableCount(outlook));
-  assert.doesNotMatch(html, /Download the 18-page report|Free PDF with email verification/);
+  assert.ok(html.includes("Read the 18-page report"));
   assert.ok(html.includes(outlook.article.outlook_heading));
   assert.doesNotMatch(html, /nine-page|Nine pages|October 2027/);
   assert.match(html, new RegExp(`property="og:title" content="${outlook.shareTitle}"`));
   assert.match(html, /citation_author" content="Adeyemo, Oluwabiyi"/);
   assert.match(html, /0009-0008-5215-5609/);
-  // External sources may be PDFs; the report itself must never be linked before verification.
-  assert.doesNotMatch(html, /citation_doi|citation_pdf_url|href="(?:\/|https?:\/\/[^"\/]*sozorock)[^"<>]*\.pdf(?:["?])/i);
+  assert.doesNotMatch(html, /citation_doi|citation_pdf_url/);
   assert.ok(html.includes(outlook.socialImage));
   assert.ok(existsSync(`public${outlook.socialImage}`));
   assert.ok(readFileSync("public/sitemap.xml", "utf8").includes(outlook.canonicalUrl));
