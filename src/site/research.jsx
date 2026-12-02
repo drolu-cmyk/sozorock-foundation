@@ -38,7 +38,9 @@ export function ResearchPage({ publications }) {
       eyebrow={`Latest outlook · ${latestOutlook.date}`}
       title={latestOutlook.displayTitle}
       lede={latestOutlook.shareDescription || latestOutlook.promo}
-      actions={<><Btn href={latestOutlook.path}>Read the latest outlook</Btn><More href="#briefing">Get the Briefing</More></>}
+      actions={<><Btn href={latestOutlook.path}>Read the latest outlook</Btn>{latestOutlook.publicPdf
+        ? <a className="ns-more" href={latestOutlook.publicPdf} download>{`Download the ${latestOutlook.pages}-page PDF`}</a>
+        : <More href="#briefing">Get the Briefing</More>}</>}
       decorative={false}
       panelTone="ice"
       panel={<div className="ns-panel-covers"><Link href={latestOutlook.path} aria-label={`${latestOutlook.title}, report cover`} style={{ width: "46%", display: "block" }}><img src={latestOutlook.coverVector || latestOutlook.cover} alt="" width="612" height="792" decoding="async" fetchPriority="high" style={{ width: "100%", height: "auto", boxShadow: "0 18px 40px rgba(7,29,59,.2)" }} /></Link></div>}
