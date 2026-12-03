@@ -11,7 +11,6 @@ on:
   pull_request:
     paths:
       - ".github/workflows/site-monitor.yml"
-      - "scripts/verify-viewer-pq-tls.mjs"
 
 permissions:
   contents: read
@@ -21,17 +20,59 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Check out monitor
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          persist-credentials: false
-      - name: Set up a TLS client with ML-KEM support
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-          package-manager-cache: false
       - name: Verify hybrid TLS on the four public Foundation hosts
-        run: node scripts/verify-viewer-pq-tls.mjs
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Use the runner's preinstalled Node 24 with OpenSSL 3.5 or newer.
+          for node24 in "$RUNNER_TOOL_CACHE"/node/24.*/x64/bin/node; do
+            [[ -x "$node24" ]] && break
+          done
+          [[ -x "$node24" ]] || { echo 'Node 24 is unavailable on the runner'; exit 1; }
+          "$node24" --input-type=module <<'JS'
+          import tls from "node:tls";
+
+          const hosts = [
+            "www.sozorockfoundation.org",
+            "health.sozorockfoundation.org",
+            "ai-lab.sozorockfoundation.org",
+            "cbcap.sozorockfoundation.org",
+          ];
+
+          function verifyViewerConnection(host) {
+            return new Promise((resolve, reject) => {
+              // Offering only this group makes a successful handshake proof of hybrid key exchange.
+              const socket = tls.connect({
+                host,
+                port: 443,
+                servername: host,
+                minVersion: "TLSv1.3",
+                maxVersion: "TLSv1.3",
+                ecdhCurve: "X25519MLKEM768",
+                rejectUnauthorized: true,
+              });
+              const timeout = setTimeout(() => socket.destroy(new Error("TLS handshake timed out")), 15000);
+              socket.once("error", reject);
+              socket.once("secureConnect", () => {
+                console.log(`${host} ${socket.getProtocol()} X25519MLKEM768, certificate verified`);
+                resolve();
+                socket.destroy();
+              });
+              socket.once("close", () => {
+                clearTimeout(timeout);
+                reject(new Error("Connection closed before completing the TLS handshake"));
+              });
+            });
+          }
+
+          const results = await Promise.allSettled(hosts.map(verifyViewerConnection));
+          for (const [index, result] of results.entries()) {
+            if (result.status === "rejected") {
+              console.error(`${hosts[index]}: ${result.reason.message}`);
+              process.exitCode = 1;
+            }
+          }
+          JS
       - name: Check pages, headers, redirects and certificate
         if: ${{ !cancelled() && github.event_name != 'pull_request' }}
         shell: bash
