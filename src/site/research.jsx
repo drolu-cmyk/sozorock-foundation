@@ -53,6 +53,12 @@ export function ResearchPage({ publications }) {
         </li>)}</ul>
       </details>
     </div>}
+    <div className="ns-shell">
+      <Link className="ns-upcoming" href="/shelf-life">
+        <span><span className="ns-gap-label">Post-quantum, explained</span><span>Is your data already exposed? Answer three questions.</span></span>
+        <span className="ns-more">Take the Shelf-Life Test&nbsp;→</span>
+      </Link>
+    </div>
     <Sec labelledBy="series-title">
       <Head id="series-title" eyebrow="The series" title="Three questions. Each series answers one, volume by volume." />
       <div style={{ marginTop: 72 }}>

@@ -84,6 +84,11 @@ const routeSeo = {
     description: "Support independent research, public access, health-access work, community participation and task-based applied learning.",
     pageType: "WebPage",
   },
+  "/shelf-life": {
+    title: "Shelf-Life Test: Is your data already exposed? | The SozoRock Foundation",
+    description: "A two minute test, based on Mosca’s inequality, that shows whether your data must stay secret longer than the time left before quantum computers can break it.",
+    pageType: "WebPage",
+  },
   "/standards": {
     title: "Standards & Policies | The SozoRock Foundation",
     description: "Review SozoRock standards for evidence, independence, corrections, funding, authorship, AI use, privacy, citations and accessibility.",
@@ -112,6 +117,7 @@ const routeSeo = {
 };
 
 const routeKeywords = {
+  "/shelf-life": ["post-quantum cryptography", "harvest now decrypt later", "Q-Day", "ML-KEM", "quantum readiness", "Shelf-Life Test"],
   "/ai-society": ["AI and society", "community participation", "human review", "AI governance", "institutional response", "public accountability"],
   "/": ["SozoRock Foundation", "primary care access", "health access", "health workforce", "workforce capacity", "trusted AI", "responsible AI", "public trust in AI", "health systems assurance", "rural health"],
   "/workforce": ["workforce capacity", "health workforce", "experiential learning", "work integrated learning", "cloud computing training", "cloud security", "identity and access management", "governance risk and compliance", "AI skills", "cybersecurity workforce development"],
@@ -149,6 +155,7 @@ const breadcrumbNames = {
   accessibility: "Accessibility",
   nondiscrimination: "Nondiscrimination",
   terms: "Website Terms",
+  "shelf-life": "Shelf-Life Test",
 };
 
 function conciseDescription(value) {

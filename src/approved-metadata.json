@@ -110,5 +110,9 @@
   "/publication/economic-outlook-october-2026/access": {
     "title": "Get the SozoRock Outlook, October 2026 | SozoRock",
     "description": "Get free verified access to the nine-page economic outlook."
+  },
+  "/shelf-life": {
+    "title": "Shelf-Life Test: Is your data already exposed? | The SozoRock Foundation",
+    "description": "A two minute test, based on Mosca\u2019s inequality, that shows whether your data must stay secret longer than the time left before quantum computers can break it."
   }
 }

@@ -153,7 +153,8 @@ Resources:
             '/platforms/applied-learning': '/workforce',
             '/insights': '/publications',
             '/work/health': '/platforms/health',
-            '/work/ai-lab': '/platforms/ai-lab'
+            '/work/ai-lab': '/platforms/ai-lab',
+            '/shelf-life-test': '/shelf-life'
           };
           if (legacy[uri]) return response(301, legacy[uri] + suffix, 'public, max-age=3600');
 
@@ -202,6 +203,7 @@ Resources:
             '/accessibility': true,
             '/nondiscrimination': true,
             '/terms': true,
+            '/shelf-life': true,
             '/publication/economic-outlook-december-2026': true,
             '/publication/economic-outlook-december-2026/access': true,
             '/publication/economic-outlook-october-2026': true,

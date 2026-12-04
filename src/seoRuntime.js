@@ -5,6 +5,12 @@ const GLOBAL_SITE_DESCRIPTION = "The SozoRock Foundation is a 501(c)(3) public c
 const SOCIAL_IMAGE_ALT = "The SozoRock Foundation. Healthier communities. Stronger systems. A say in what’s next. Access, Capacity, Trust.";
 
 const overrides = {
+  "/shelf-life": {
+    title: "Shelf-Life Test: Is your data already exposed? | The SozoRock Foundation",
+    description: "A two minute test, based on Mosca’s inequality, that shows whether your data must stay secret longer than the time left before quantum computers can break it.",
+    socialDescription: "A two minute test, based on Mosca’s inequality, that shows whether data held by people, businesses and government must stay secret longer than the time left before quantum computers can break today’s encryption.",
+    keywords: ["post-quantum cryptography", "harvest now decrypt later", "Q-Day", "ML-KEM", "quantum readiness", "Shelf-Life Test"],
+  },
   "/": {
     title: "The SozoRock Foundation | Health Access, Workforce Capacity & Trusted AI",
     description: "Healthier communities, stronger systems and a say in what’s next. We expand primary care access, build health workforce capacity and shape trusted AI.",
@@ -193,6 +199,7 @@ export function getSeoForPath(inputPathname = "/") {
     title: config.title,
     description: config.description,
     keywords: config.keywords.join(", "),
+    socialDescription: config.socialDescription || base.socialDescription,
     imageAlt: SOCIAL_IMAGE_ALT,
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     schema: withSchema({ ...base, pathname }, config),
