@@ -10,10 +10,11 @@ import { getSeoForPath } from "./seoRuntime";
 import { HomePage } from "./site/home";
 import { AiLabPage, AiSocietyPage, HealthPage, OurWorkPage, WorkforcePage } from "./site/work";
 import { AccessPage, PublicationPage, ResearchPage } from "./site/research";
+import { ShelfLifePage } from "./site/shelf-life";
 import { AboutPage, ContactPage, EventsPage, LeadershipPage, LegalPage, PartnerPage, SupportPage, legalPages } from "./site/about";
 
 // Retired routes answer with a permanent redirect at the edge; the app shows the destination if one is reached in the browser.
-export const retiredRoutes = { "/platforms/applied-learning": "/workforce", "/platforms/institute": "/publications", "/insights": "/publications" };
+export const retiredRoutes = { "/platforms/applied-learning": "/workforce", "/platforms/institute": "/publications", "/insights": "/publications", "/shelf-life-test": "/shelf-life" };
 
 const pages = {
   "/": HomePage,
@@ -28,6 +29,7 @@ const pages = {
   "/partner": PartnerPage,
   "/support": SupportPage,
   "/contact": ContactPage,
+  "/shelf-life": ShelfLifePage,
 };
 
 function RouteView({ pathname }) {

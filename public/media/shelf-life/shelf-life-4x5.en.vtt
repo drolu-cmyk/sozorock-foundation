@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.100
+POST-QUANTUM, EXPLAINED
+IS YOUR DATA ALREADY STOLEN?
+What the Dec. 2 warning means for you, your business and government.
+Dr. Olu Adeyemo | SozoRock
+
+2
+00:00:02.100 --> 00:00:06.500
+[A code editor types: protect(everything)]
+
+3
+00:00:06.800 --> 00:00:09.420
+1 · What happened · Dec. 2, 2026
+Washington warned that AI is finding cracks in the math that locks your data
+NSA · CISA · WHITE HOUSE CYBER OFFICE "AI companies have disclosed discoveries that impact the security of some cryptography currently in use."
+SAME DAY · 8 TECH COMPANIES Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle urged faster upgrades to new encryption
+
+4
+00:00:09.420 --> 00:00:14.000
+Cryptography = the math "locks" that protect bank logins, health records, business secrets, government networks and the software updates on your devices.
+Source: NSA, CISA and ONCD joint statement; industry joint statement, Dec. 2, 2026
+
+5
+00:00:14.300 --> 00:00:18.420
+2 · Should you panic?
+No. Your accounts and systems are safe today. No machine can run these attacks
+YOU: Bank, health, messages
+BUSINESS: Payments, contracts, IP
+GOVERNMENT: Networks, citizen records
+
+6
+00:00:18.420 --> 00:00:21.500
+Watch for scams: no bank, agency or vendor will text you about a "quantum upgrade."
+"NO IMMEDIATE AND WIDESPREAD THREAT" The federal verdict on Dec. 2. People, businesses and agencies can keep operating as normal.
+Source: NSA, CISA and ONCD joint statement, Dec. 2, 2026
+
+7
+00:00:21.800 --> 00:00:25.920
+3 · Then why the alarm?
+Thieves are stealing locked data today to open it later
+Health record
+Bank card
+Trade secret
+Government file
+Stored until Q-Day
+
+8
+00:00:25.920 --> 00:00:29.000
+Harvest now, decrypt later: criminals and rival states copy encrypted data today, then wait for a computer strong enough to unlock it. A medical record, a product plan or a government file stolen now can still do damage in 2040.
+Source: NSA guidance on post-quantum migration, 2026
+
+9
+00:00:29.300 --> 00:00:32.170
+4 · The deadline nobody can date
+Q-Day could arrive before many organizations finish switching locks
+Q-Day = the day a quantum computer becomes strong enough to break the locks most of the internet uses today.
+2026: Today. 2029: Earliest estimate (Google). 2030: Federal deadline (U.S. agencies). 2030s: Most experts.
+
+10
+00:00:32.170 --> 00:00:36.500
+Switching a bank, hospital or agency to new locks takes years: every system, vendor and device must change.
+Sources: Google Security, 2026; OMB M-26-15; Palo Alto Networks expert survey
+
+11
+00:00:36.800 --> 00:00:41.100
+5 · Old locks vs. new locks
+Today's locks will break. The new ones hold, even against AI's latest attack
+
+12
+00:00:41.100 --> 00:00:44.000
+RSA Today's lock on logins, payments, health records, government networks and software updates. A future quantum computer can break it.
+ML-KEM The new U.S. standard lock (NIST, 2024). AI's new attack needs about 2^1000 steps: more than the atoms in the universe.
+Sources: NIST FIPS 203; Anthropic papers and CIRG review, Nov. 30, 2026
+
+13
+00:00:44.300 --> 00:00:51.500
+6 · Weighing the views
+Experts agree on the direction, not the date
+GOVERNMENT "No immediate threat," yet the NSA says start switching now. Different time horizons, not a contradiction.
+TECH INDUSTRY Eight firms, including the AI labs, urge faster adoption. They see where the research is heading first.
+SKEPTICS "Quantum computers are years away. Why spend now?" True on hardware. Wrong on data stolen today.
+OUR VIEW Plan by your data's shelf life, not by headlines. The decision rule for leaders.
+Sources: Dec. 2 statements; Google; Palo Alto Networks; CSIS
+
+14
+00:00:51.800 --> 00:00:54.670
+7 · The Shelf-Life Test
+If your data must stay secret longer than the time you have left, it is already exposed
+Must stay secret: Health record (individuals)
+LIFETIME + years to switch
+Must stay secret: Trade secret (businesses)
+20 YEARS + years to switch
+Must stay secret: Classified file (government)
+25+ YEARS + years to switch
+Time until Q-Day
+3–10+
+= EXPOSED TODAY
+
+15
+00:00:54.670 --> 00:00:59.000
+Based on Mosca's inequality, the rule security teams use to plan quantum readiness.
+Source: SozoRock analysis
+
+16
+00:00:59.300 --> 00:01:06.500
+8 · What to do
+Everyone has a job, and the clock is already running
+YOU Ignore any text or call about a "quantum upgrade." Open your bank app directly.
+BUSINESS LEADERS List where encryption lives in your systems. Ask every vendor for its switch date.
+GOVERNMENT Train staff every quarter, not once a year. Fund the 2030 deadline now.
+Sources: CISA vendor questions, 2026; GAO-27-108740
+
+17
+00:01:06.800 --> 00:01:14.350
+Post-quantum, explained
+Take the Shelf-Life Test
+sozorockfoundation.org/shelf-life
+Find out in two minutes whether your data is already exposed.
+Dr. Olu Adeyemo
+SozoRock
+
+18
+00:01:14.350 --> 00:01:15.000
+POST-QUANTUM, EXPLAINED
+IS YOUR DATA ALREADY STOLEN?
+Dr. Olu Adeyemo | SozoRock

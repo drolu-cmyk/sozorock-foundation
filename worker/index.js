@@ -32,6 +32,7 @@ export const APP_ROUTES = new Set([
   "/accessibility",
   "/nondiscrimination",
   "/terms",
+  "/shelf-life",
   "/publication/economic-outlook-december-2026",
   "/publication/economic-outlook-december-2026/access",
   "/publication/economic-outlook-october-2026",
@@ -53,6 +54,7 @@ export const LEGACY_ROUTES = new Map([
   ["/insights", "/publications"],
   ["/work/health", "/platforms/health"],
   ["/work/ai-lab", "/platforms/ai-lab"],
+  ["/shelf-life-test", "/shelf-life"],
 ]);
 const ALLOWED_SECTORS = new Set([
   "Community organization",

@@ -56,6 +56,7 @@ test("CloudFront protects private publication files and consolidates legacy rout
     ["/platforms/institute", "/publications"],
     ["/platforms/applied-learning", "/workforce"],
     ["/insights", "/publications"],
+    ["/shelf-life-test", "/shelf-life"],
   ]) {
     const legacy = request(legacyPath);
     assert.equal(legacy.statusCode, 301);
