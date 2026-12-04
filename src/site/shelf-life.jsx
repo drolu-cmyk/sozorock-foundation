@@ -17,7 +17,7 @@ const reasons = [
   },
   {
     text: <>The new standard locks hold. Reviewers found that even 2<sup><span className="ns-sr">to the power of </span>1000</sup> quantum operations would fall far short against the smallest ML-KEM settings, while today’s RSA and elliptic curve locks need far fewer.</>,
-    source: ["The Quantum Insider", "https://thequantuminsider.com/2026/11/30/anthropic-finds-theoretical-quantum-attack-on-math-behind-u-s-security-standards/"],
+    source: ["Mezha", "https://mezha.ua/en/news/claude-quantum-cryprography-attack-317735/"],
   },
 ];
 
@@ -96,7 +96,7 @@ function ShelfLifeTest({ audience, setAudience }) {
           {result.bar.marginPct > 0 && <span><i className="b-margin" />Margin</span>}
         </div>
         <figcaption className="ns-shelf-basis">
-          <p className="ns-shelf-sum">Secret for {secretBasis} plus {years(result.switchYears)} to switch makes {years(result.need)}. Q-Day is {years(result.qDay)} away.</p>
+          <p className="ns-shelf-sum">Secret for {secretBasis} plus {years(result.switchYears)} to switch makes {years(result.need)}. <span style={{ whiteSpace: "nowrap" }}>Q-Day</span> is {years(result.qDay)} away.</p>
           <p className="ns-src">Based on Mosca’s inequality: if data must stay secret longer than the time left before Q-Day minus the time needed to switch, it is exposed now.</p>
         </figcaption>
       </figure>
