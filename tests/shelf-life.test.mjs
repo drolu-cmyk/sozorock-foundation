@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -82,6 +83,8 @@ test("the prebuilt page is user controlled, private and follows the copy rules",
   assert.match(video, /poster="\/media\/shelf-life\/shelf-life-poster\.webp"/u);
   assert.doesNotMatch(video, /autoplay/iu);
   assert.match(html, /<source src="\/media\/shelf-life\/shelf-life-4x5\.mp4" type="video\/mp4"/u);
+  assert.match(html, /<track kind="captions" src="\/media\/shelf-life\/shelf-life-4x5\.en\.vtt"/u);
+  assert.ok(existsSync(new URL("../public/media/shelf-life/shelf-life-4x5.mp4", import.meta.url)));
   assert.equal((html.match(/aria-pressed="/gu) || []).length, 3);
   assert.equal((html.match(/type="range"/gu) || []).length, 3);
   const testSection = html.slice(html.indexOf('id="shelf-life-test"'), html.indexOf('id="shelf-life-why-title"'));

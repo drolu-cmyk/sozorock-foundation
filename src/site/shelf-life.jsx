@@ -4,6 +4,7 @@ import { Band, Btn, Bullets, Go, More, Sec } from "./ui";
 import { AUDIENCES, LIMITS, secretLabel, shelfLife, years } from "./shelfLifeModel";
 
 const FILM = "/media/shelf-life/shelf-life-4x5.mp4";
+const CAPTIONS = "/media/shelf-life/shelf-life-4x5.en.vtt";
 const POSTER = "/media/shelf-life/shelf-life-poster.webp";
 
 const reasons = [
@@ -125,6 +126,7 @@ export function ShelfLifePage() {
         <figure className="ns-panel p-ice ns-shelf-film" id="shelf-life-film">
           <video controls preload="none" playsInline poster={POSTER} width="1080" height="1350" aria-label="Film: the Shelf-Life Test explained in 75 seconds">
             <source src={FILM} type="video/mp4" />
+            <track kind="captions" src={CAPTIONS} srcLang="en" label="English" />
           </video>
         </figure>
       </section>
