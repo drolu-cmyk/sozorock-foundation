@@ -76,7 +76,7 @@ export function shelfLife({ secret, switchYears, qDay }) {
     verdict,
     title: { exposed: "Exposed today", close: "Cutting it close", inside: "Inside your margin" }[verdict],
     value: Math.abs(margin),
-    unit: margin < 0 ? `${margin === -1 ? "year" : "years"} too late` : `${margin === 1 ? "year" : "years"} of margin`,
+    unit: margin < 0 ? `${margin === -1 ? "year" : "years"} of exposure after Q-Day` : `${margin === 1 ? "year" : "years"} of margin`,
     bar: {
       protectedPct: pct(Math.min(need, q)),
       exposedPct: pct(Math.max(0, need - q)),

@@ -86,8 +86,9 @@ const routeSeo = {
   },
   "/shelf-life": {
     title: "Shelf-Life Test: Is your data already exposed? | The SozoRock Foundation",
-    description: "A two minute test, based on Mosca’s inequality, that shows whether your data must stay secret longer than the time left before quantum computers can break it.",
+    description: "A two-minute test, based on Mosca’s inequality, that shows whether your data must stay secret longer than the time left before quantum computers can break it.",
     pageType: "WebPage",
+    image: `${SITE_ORIGIN}/media/shelf-life/shelf-life-share.png`,
   },
   "/standards": {
     title: "Standards & Policies | The SozoRock Foundation",
