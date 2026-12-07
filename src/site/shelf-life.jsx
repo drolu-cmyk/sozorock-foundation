@@ -80,7 +80,9 @@ function ShelfLifeTest({ audience, setAudience }) {
         <Range id="shelf-life-qday" label="When do you expect Q-Day?" value={result.qDay} display={`In ${years(result.qDay)}`} min={LIMITS.qDay.min} max={LIMITS.qDay.max} help="Q-Day is the day a quantum computer can break the encryption most of the internet uses today. The earliest public estimate is 2029; most experts expect the 2030s." onChange={setQDay} />
       </div>
 
-      <figure className={`ns-shelf-result v-${result.verdict}`} aria-labelledby="shelf-life-verdict">
+      <a className="ns-shelf-peek" href="#shelf-life-result" aria-hidden="true" tabIndex={-1}><span>{result.title}</span><strong>{result.value} {result.unit}</strong></a>
+
+      <figure className={`ns-shelf-result v-${result.verdict}`} id="shelf-life-result" aria-labelledby="shelf-life-verdict">
         <p className="ns-eyebrow">Your result</p>
         <div role="status" aria-live="polite" aria-atomic="true">
           <p className="ns-stmt s36" id="shelf-life-verdict">{result.title}</p>

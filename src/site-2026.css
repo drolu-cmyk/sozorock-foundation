@@ -546,3 +546,12 @@
 @media (prefers-reduced-motion: reduce) {
   .ns-shelf-bar i { transition: none; }
 }
+
+.ns-check a { text-decoration: underline; text-underline-offset: 3px; }
+.ns-shelf-peek { display: none; }
+@media (max-width: 900px) {
+  a.ns-shelf-peek, a.ns-shelf-peek:visited, a.ns-shelf-peek span, a.ns-shelf-peek strong { color: #fff; }
+  .ns-shelf-peek { display: flex; flex-direction: column; gap: 2px; position: sticky; bottom: 12px; z-index: 5; padding: 14px 20px; border-radius: 999px; background: var(--navy); color: #fff; text-decoration: none; font-size: 14px; line-height: 1.35; box-shadow: 0 6px 20px rgba(7, 29, 59, .18); }
+  .ns-shelf-peek strong { font-size: 16px; font-weight: 600; }
+}
+@media (prefers-reduced-motion: reduce) { .ns-shelf-bar i { transition: none; } }

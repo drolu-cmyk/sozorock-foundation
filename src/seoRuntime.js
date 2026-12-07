@@ -7,8 +7,9 @@ const SOCIAL_IMAGE_ALT = "The SozoRock Foundation. Healthier communities. Strong
 const overrides = {
   "/shelf-life": {
     title: "Shelf-Life Test: Is your data already exposed? | The SozoRock Foundation",
-    description: "A two minute test, based on Mosca’s inequality, that shows whether your data must stay secret longer than the time left before quantum computers can break it.",
-    socialDescription: "A two minute test, based on Mosca’s inequality, that shows whether data held by people, businesses and government must stay secret longer than the time left before quantum computers can break today’s encryption.",
+    description: "A two-minute test, based on Mosca’s inequality, that shows whether your data must stay secret longer than the time left before quantum computers can break it.",
+    socialDescription: "A two-minute test, based on Mosca’s inequality, that shows whether data held by people, businesses and government must stay secret longer than the time left before quantum computers can break today’s encryption.",
+    imageAlt: "Is your data already stolen? Take the two-minute Shelf-Life Test with Dr. Olu Adeyemo. SozoRock.",
     keywords: ["post-quantum cryptography", "harvest now decrypt later", "Q-Day", "ML-KEM", "quantum readiness", "Shelf-Life Test"],
   },
   "/": {
@@ -200,7 +201,7 @@ export function getSeoForPath(inputPathname = "/") {
     description: config.description,
     keywords: config.keywords.join(", "),
     socialDescription: config.socialDescription || base.socialDescription,
-    imageAlt: SOCIAL_IMAGE_ALT,
+    imageAlt: config.imageAlt || SOCIAL_IMAGE_ALT,
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     schema: withSchema({ ...base, pathname }, config),
   };
