@@ -5,6 +5,8 @@ import { Footer, Header } from "./SiteChrome";
 import { publications } from "./siteData";
 import { economicOutlooks } from "./outlooks";
 import { OutlookPage, OutlookAccessPage } from "./site/outlook";
+import { securityReviews } from "./reviews";
+import { SecurityReviewPage } from "./site/security-review";
 import { useCurrentPath } from "./router";
 import { getSeoForPath } from "./seoRuntime";
 import { HomePage } from "./site/home";
@@ -40,6 +42,8 @@ function RouteView({ pathname }) {
   if (legalPages[target]) return <LegalPage {...legalPages[target]} />;
   const outlook = economicOutlooks.find((item) => item.path === target || item.accessPath === target);
   if (outlook) return target === outlook.path ? <OutlookPage outlook={outlook} /> : <OutlookAccessPage outlook={outlook} />;
+  const review = securityReviews.find((item) => item.path === target);
+  if (review) return <SecurityReviewPage review={review} />;
   const access = publications.find((item) => item.accessPath === target);
   if (access) return <AccessPage publication={access} />;
   const publication = publications.find((item) => item.path === target);

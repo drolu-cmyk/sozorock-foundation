@@ -1,4 +1,5 @@
 import { economicOutlooks } from "./outlooks.js";
+import { securityReviews } from "./reviews.js";
 import { leaders, publications } from "./siteData.js";
 
 export const SITE_ORIGIN = "https://www.sozorockfoundation.org";
@@ -174,7 +175,7 @@ function cleanPath(pathname = "/") {
 }
 
 function publicationForPath(pathname) {
-  return [...publications, ...economicOutlooks].find((publication) => publication.path === pathname);
+  return [...publications, ...economicOutlooks, ...securityReviews].find((publication) => publication.path === pathname);
 }
 
 function accessPublicationForPath(pathname) {
@@ -229,7 +230,7 @@ function publicationSchema(publication, canonicalUrl) {
     publisher: { "@id": ORGANIZATION_ID },
     datePublished: publication.dateMachine || publication.date,
     dateModified: publication.dateModified,
-    abstract: publication.kind === "economic-outlook" ? publication.abstract : undefined,
+    abstract: ["economic-outlook", "security-review"].includes(publication.kind) ? publication.abstract : undefined,
     isAccessibleForFree: true,
     isPartOf: publication.series ? { "@type": "CreativeWorkSeries", name: publication.series, publisher: { "@id": ORGANIZATION_ID } } : undefined,
     genre: publication.theme,
