@@ -114,5 +114,9 @@
   "/shelf-life": {
     "title": "Shelf-Life Test: Is your data already exposed? | The SozoRock Foundation",
     "description": "A two-minute test, based on Mosca\u2019s inequality, that shows whether your data must stay secret longer than the time left before quantum computers can break it."
+  },
+  "/publication/security-review-no-1": {
+    "title": "Attackers now move in hours. Most institutions still plan in weeks (SozoRock Security Review, No. 1)",
+    "description": "NemesIIS and the AI-assisted attacks on 17 state unemployment systems show one root cause, readiness. Analysis by Dr. Oluwabiyi Adeyemo."
   }
 }

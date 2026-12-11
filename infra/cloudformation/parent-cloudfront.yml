@@ -204,6 +204,7 @@ Resources:
             '/nondiscrimination': true,
             '/terms': true,
             '/shelf-life': true,
+            '/publication/security-review-no-1': true,
             '/publication/economic-outlook-december-2026': true,
             '/publication/economic-outlook-december-2026/access': true,
             '/publication/economic-outlook-october-2026': true,

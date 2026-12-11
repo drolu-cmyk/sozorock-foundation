@@ -54,6 +54,12 @@ export function ResearchPage({ publications }) {
       </details>
     </div>}
     <div className="ns-shell">
+      <Link className="ns-upcoming" href="/publication/security-review-no-1">
+        <span><span className="ns-gap-label">SozoRock Security Review · No. 1</span><span>Attackers now move in hours. Most institutions still plan in weeks.</span></span>
+        <span className="ns-more">Read the analysis&nbsp;→</span>
+      </Link>
+    </div>
+    <div className="ns-shell">
       <Link className="ns-upcoming" href="/shelf-life">
         <span><span className="ns-gap-label">Post-quantum, explained</span><span>Is your data already exposed? Answer three questions.</span></span>
         <span className="ns-more">Take the Shelf-Life Test&nbsp;→</span>

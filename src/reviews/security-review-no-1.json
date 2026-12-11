@@ -1,0 +1,532 @@
+{
+  "slug": "security-review-no-1",
+  "path": "/publication/security-review-no-1",
+  "kind": "security-review",
+  "series": "SozoRock Security Review",
+  "issue": "No. 1",
+  "topic": "NemesIIS",
+  "title": "Attackers now move in hours. Most institutions still plan in weeks.",
+  "displayTitle": "Attackers now move in hours. Most institutions still plan in weeks.",
+  "bibliographicTitle": "Attackers now move in hours. Most institutions still plan in weeks (SozoRock Security Review, No. 1)",
+  "author": "Dr. Oluwabiyi Adeyemo",
+  "citationAuthor": "Adeyemo, Oluwabiyi",
+  "role": "Director of Strategic Initiatives",
+  "publisher": "The SozoRock Foundation, Inc.",
+  "date": "December 11, 2026",
+  "dateMachine": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "theme": "Security review",
+  "readMinutes": 10,
+  "cover": "/media/security-review/no-1/social-card.png",
+  "socialImage": "/media/security-review/no-1/social-card.png",
+  "assetBase": "/media/security-review/no-1",
+  "imageAlt": "SozoRock Security Review, No. 1. Attackers now move in hours. Most institutions still plan in weeks. By Dr. Olu Adeyemo, The SozoRock Foundation.",
+  "abstract": "NemesIIS, the AI-assisted attacks on state unemployment systems and Nevada's 2025 ransomware came through three different doors. They share one root cause, and it is not technology. It is readiness.",
+  "description": "NemesIIS, the AI-assisted attacks on state unemployment systems and Nevada's 2025 ransomware came through three different doors. They share one root cause, and it is not technology. It is readiness.",
+  "metaDescription": "NemesIIS and the AI-assisted attacks on 17 state unemployment systems show one root cause, readiness. Analysis by Dr. Oluwabiyi Adeyemo.",
+  "shareTitle": "SozoRock Security Review, No. 1: Attackers now move in hours",
+  "metadataKeywords": [
+    "SozoRock Security Review",
+    "NemesIIS",
+    "CVE-2026-142748",
+    "Microsoft IIS vulnerability",
+    "ASP.NET machine keys",
+    "state unemployment system cyberattacks",
+    "AI-assisted cyberattacks",
+    "patch management",
+    "cyber resilience",
+    "government cybersecurity readiness",
+    "UnReady to Lead"
+  ],
+  "canonicalUrl": "https://www.sozorockfoundation.org/publication/security-review-no-1",
+  "glance": [
+    {
+      "label": "What happened",
+      "text": "Microsoft fixed a critical flaw in its IIS web server on December 8, 2026. Within a day, likely AI-automated attacks reached more than 1,000 organizations. In the same week, separate AI-assisted attacks hit unemployment systems in at least 17 states."
+    },
+    {
+      "label": "Why it keeps happening",
+      "text": "Each breach rested on an assumption that the risk was handled. AI has cut the time it takes to punish that assumption from months to hours."
+    },
+    {
+      "label": "What leaders should do",
+      "text": "Treat readiness as a leadership discipline, not an IT project. Anticipate, verify and rehearse, and measure how many hours it takes to be safe after a fix ships."
+    }
+  ],
+  "sections": [
+    {
+      "id": "portal",
+      "heading": "A portal went dark, and a fix became a map",
+      "paragraphs": [
+        "On the evening of December 9, Marylanders who opened BEACON, the state's unemployment portal, found it offline. The state said it had taken the system down \"in response to a cybersecurity incident, to protect user data and safeguard the system.\"[[5]] By then the Associated Press had found unemployment sites offline in nine states, and an official told the AP that attacks had hit at least 17 states since December 4. States reported claims filed in the names of deceased people and an unusual number of changes to claimants' email and bank details.[[4]]",
+        "That same morning, a different alarm went off inside corporate and public networks. At about 9 AM UTC, Kaspersky's telemetry began recording a wave of likely AI-automated attacks against Microsoft IIS, the web server behind many email, document and remote access portals. Microsoft had fixed the flaw, nicknamed NemesIIS, less than a day earlier. Attackers made tens of thousands of attempts across more than 1,000 organizations.[[1]] By December 10, Huntress saw activity on 3,004 servers at about 2,724 organizations.[[2]]",
+        "These were not the same attack. No public report links them, and the unemployment attacks began four days before Microsoft's fix. Read side by side, they tell one story about readiness."
+      ],
+      "exhibits": [
+        1
+      ]
+    },
+    {
+      "id": "both-sides",
+      "heading": "AI now works on both sides of the fix",
+      "paragraphs": [
+        "AI helped find the flaw. Searchlight Cyber researcher Adam Kues says OpenAI models \"heavily assisted\" his work, though they \"needed a lot of guidance.\"[[3]] AI also helped exploit it. Kaspersky's Nikita Nazarov says threat groups now use AI to analyze updates and build working exploits within hours, which has all but erased the window between a patch and an attack.[[1]]",
+        "That changes what a patch means. A fix used to end the story. Now it is also a map, because attackers can compare the old code with the new and find the hole. CISA gave federal agencies until December 12, four days after the fix.[[3]] Attackers needed less than one.",
+        "A patch also closes the door without changing the locks. On unpatched servers, attackers planted web shells, raised their access to full control and stole ASP.NET machine keys, the secret a server uses to trust its own messages. Kaspersky warns that an intruder holding those keys \"can walk right back in\" after the update.[[1]] Huntress calls rotating the keys the best remedy, even on servers already patched, and warns defenders not to trust a patch tool that reports an update as installed while a restart is still pending.[[2]]"
+      ]
+    },
+    {
+      "id": "three-doors",
+      "heading": "Three incidents came through three different doors",
+      "paragraphs": [
+        "Set NemesIIS beside the unemployment attacks and the 2025 ransomware attack on Nevada's state government, and the differences are stark. One entered through code, one through a business process and one through a person. One moved in hours, one over days and one over months. The victims ranged from private companies to claimants waiting on a check to an entire state government."
+      ],
+      "exhibits": [
+        2
+      ]
+    },
+    {
+      "id": "assumption",
+      "heading": "The root cause is assumption, and leaders own it",
+      "paragraphs": [
+        "In UnReady to Lead: How America's Leaders Are Built, I describe the cost of assumption. Plans get drafted and responsibilities assigned, and everyone walks away believing the work is complete, though nothing has been tested under real pressure. The sentence that gives it away is always the same."
+      ],
+      "quote": {
+        "text": "We thought it was handled.",
+        "cite": "UnReady to Lead: How America's Leaders Are Built, p. 31"
+      },
+      "after": [
+        "All three incidents carry that sentence. The patch was installed but the server was never restarted. The tool was quarantined but the backdoor stayed. The request came from a logged-in account, so the bank change went through. In the book I write that unreadiness \"is rarely weakness; it is waiting,\" and that it appears \"when preparation begins only after the moment of demand\" (p. 19). In government, it shows up as \"the habit of improvising instead of planning ahead\" (p. 20).",
+        "AI did not create this habit. It changed the price. When an attacker needed weeks to turn a fix into an exploit, a slow patch cycle cost little. When the attacker needs hours, the same habit becomes an open door."
+      ]
+    },
+    {
+      "id": "money",
+      "heading": "The fair objection is money, and it explains less than it seems",
+      "paragraphs": [
+        "State leaders have a real case. In the 2026 NASCIO and Deloitte study, 16 percent of state chief information security officers reported budget cuts, and only 26 percent felt very or extremely confident in their state's protection, down from 48 percent in 2022.[[7]] Legacy systems are real, and so are staffing gaps.",
+        "Three facts weaken money as the full explanation. First, states accepted more than $204 million in federal funds to modernize unemployment systems, and the Labor Department's Inspector General warned in April 2026 that \"too many states continue to point to 'outdated IT infrastructure' as an excuse.\"[[12]] Second, the controls that failed this week were cheap ones, a restart, a key rotation, a callback before a bank change. Third, readiness varied under the same pressure. While portals were down, Wisconsin kept processing claims and Texas said payments would continue.[[4]]",
+        "The stakes also differ by sector. A company that fails its customers may lose them. A state that fails claimants loses the trust of people who have nowhere else to go, often at the moment they have the least margin. That raises the standard for government, not lowers it."
+      ],
+      "exhibits": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "habits",
+      "heading": "Ready institutions build three habits before the alarm",
+      "paragraphs": [
+        "Exploiting known flaws is now the most common way breaches begin, at 31 percent, ahead of stolen passwords.[[6]] The answer is not another tool alone. It is the discipline the book describes in two formulas, and three traits that show up \"in every system that thrives\" (p. 26)."
+      ],
+      "exhibits": [
+        5
+      ]
+    },
+    {
+      "id": "practice",
+      "heading": "What readiness looks like in practice",
+      "cases": [
+        {
+          "label": "A state labor department",
+          "text": "It moves from monthly patching to a 24-hour rule for internet-facing systems and names one owner per portal. It holds any bank detail change until a callback confirms it, and it runs a quarterly drill on paying claims with the portal offline."
+        },
+        {
+          "label": "A mid-size company",
+          "text": "It puts Outlook on the web and remote desktop portals behind a VPN or an allowlist. It patches and restarts the same day, confirms the restart, rotates keys and checks its servers for web shells dated after December 8."
+        }
+      ],
+      "paragraphs": [
+        "Neither step needs a new budget line. Both need an owner and a habit. As the book puts it, \"People perform to the level that leadership checks, not the level it assumes\" (p. 30), a line I first heard from a global banking executive."
+      ]
+    },
+    {
+      "id": "business-case",
+      "heading": "The business case favors prevention",
+      "paragraphs": [
+        "IBM puts the global average cost of a breach at $4.99 million in 2026, and organizations that use security AI and automation extensively cut about $1.93 million from that cost.[[8]] Nevada spent more than $1.3 million on outside forensic, recovery and legal help alone, and refused to pay a ransom.[[9]] Pandemic unemployment fraud reached an estimated $100 billion to $135 billion, about 11 to 15 percent of benefits paid.[[11]] Against those figures, a 24-hour patch rule, key rotation and a payment callback are small investments. By the time damage is visible, \"repair costs far more than prevention\" (p. 23)."
+      ]
+    },
+    {
+      "id": "questions",
+      "heading": "Four questions every board and cabinet should answer tonight",
+      "questions": [
+        "Who makes the first decision in an emergency?",
+        "Who steps in if that person cannot act?",
+        "How will everyone else be informed?",
+        "How many hours does it take us to be safe after a critical fix ships?"
+      ],
+      "paragraphs": [
+        "The first three come from the book (p. 32). The fourth is the measure the AI era adds. If the answers are not immediate, unreadiness is already present. Modernization buys new systems. Readiness decides whether they hold."
+      ]
+    }
+  ],
+  "exhibits": {
+    "1": {
+      "file": "exhibit-1-timeline.png",
+      "width": 1600,
+      "height": 1270,
+      "headline": "Attackers turned Microsoft's fix into a working attack in less than a day",
+      "metric": "Two separate incidents, one week, December 2026",
+      "source": "Sources: Kaspersky; Huntress; Tenable; Associated Press via CBS News and KSAT; StateScoop. No public report links the two incidents.",
+      "refs": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "columns": [
+        "Date",
+        "Incident",
+        "What happened"
+      ],
+      "rows": [
+        [
+          "December 2",
+          "NemesIIS",
+          "Searchlight Cyber and OpenAI report the flaw to Microsoft"
+        ],
+        [
+          "December 4",
+          "State unemployment systems",
+          "AI-assisted attacks begin, eventually reaching at least 17 states"
+        ],
+        [
+          "December 8",
+          "NemesIIS",
+          "Microsoft ships the fix on Patch Tuesday"
+        ],
+        [
+          "December 9",
+          "NemesIIS",
+          "Attacks reach more than 1,000 organizations from about 9 AM UTC, and CISA adds the flaw to its Known Exploited Vulnerabilities list"
+        ],
+        [
+          "December 9",
+          "State unemployment systems",
+          "Sites are offline in nine states, and states brief the Labor Department"
+        ],
+        [
+          "December 10",
+          "NemesIIS",
+          "Huntress sees activity on 3,004 servers at about 2,724 organizations"
+        ],
+        [
+          "December 12",
+          "NemesIIS",
+          "CISA deadline for federal agencies to fix the flaw"
+        ]
+      ]
+    },
+    "2": {
+      "file": "exhibit-2-three-doors.png",
+      "width": 1600,
+      "height": 1390,
+      "headline": "Different doors, different speeds, the same unchecked assumption",
+      "metric": "Three incidents compared",
+      "source": "Sources: Kaspersky; Huntress; Associated Press via CBS News, KSAT and ABC7 Chicago; State of Nevada; BleepingComputer. The process door assumption is the author's reading of the reported fraud pattern.",
+      "refs": [
+        1,
+        2,
+        4,
+        9,
+        10
+      ],
+      "columns": [
+        "Door",
+        "Speed",
+        "How it worked",
+        "What was assumed",
+        "Who paid"
+      ],
+      "rows": [
+        [
+          "Code: NemesIIS, December 2026",
+          "Under 1 day from Microsoft's fix to mass attacks",
+          "One crafted web request, no password, full control of the server",
+          "A patch marked installed means the server is safe",
+          "More than 1,000 organizations, many running email and remote access portals"
+        ],
+        [
+          "Process: state unemployment systems, December 2026",
+          "17 states hit in about six days",
+          "Claims filed for deceased people and changes to claimants' email and bank details",
+          "A routine-looking request from an account is genuine",
+          "Claimants who lost access, and taxpayers who fund the benefits"
+        ],
+        [
+          "People: Nevada state government, 2025",
+          "About 100 days inside before anyone noticed",
+          "An employee downloaded a fake admin tool from a search ad",
+          "Antivirus quarantined the tool in June, so the threat was gone. The backdoor survived",
+          "More than 60 state agencies and 28 days of recovery"
+        ]
+      ]
+    },
+    "3": {
+      "file": "exhibit-3-hours-vs-weeks.png",
+      "width": 1600,
+      "height": 1080,
+      "headline": "Attackers need hours. Institutions take weeks, and intruders can stay for months",
+      "metric": "Days, by measure",
+      "source": "Sources: Kaspersky; Tenable; Verizon 2026 Data Breach Investigations Report; BleepingComputer, from Nevada's After-Action Report (May 14 to August 24, 2025).",
+      "refs": [
+        1,
+        3,
+        6,
+        10
+      ],
+      "columns": [
+        "Measure",
+        "Days"
+      ],
+      "rows": [
+        [
+          "NemesIIS, from Microsoft's fix to mass attacks",
+          "Under 1 day"
+        ],
+        [
+          "CISA deadline for federal agencies, counted from the fix",
+          "4 days"
+        ],
+        [
+          "Median time to fully fix a known exploited flaw",
+          "43 days"
+        ],
+        [
+          "Nevada, attacker inside before detection, 2025",
+          "About 100 days"
+        ]
+      ]
+    },
+    "4": {
+      "file": "exhibit-4-falling.png",
+      "width": 1600,
+      "height": 940,
+      "headline": "Confidence and follow-through are both falling",
+      "metric": "Percent",
+      "source": "Sources: NASCIO and Deloitte Cybersecurity Study, 2026; Verizon Data Breach Investigations Report, 2026.",
+      "refs": [
+        7,
+        6
+      ],
+      "columns": [
+        "Measure",
+        "Earlier",
+        "Latest"
+      ],
+      "rows": [
+        [
+          "State security chiefs very or extremely confident in their state's protection",
+          "48 percent (2022)",
+          "26 percent (2026)"
+        ],
+        [
+          "Known exploited flaws fully fixed by organizations",
+          "38 percent (2025 report)",
+          "26 percent (2026 report)"
+        ]
+      ]
+    },
+    "5": {
+      "file": "exhibit-5-readiness.png",
+      "width": 1600,
+      "height": 1310,
+      "headline": "Readiness turns anticipation, accountability and adaptability into daily security habits",
+      "metric": "The readiness framework from UnReady to Lead: How America's Leaders Are Built, applied to cybersecurity",
+      "source": "Source: UnReady to Lead: How America's Leaders Are Built, pp. 25 and 26. Security practices drawn from Huntress, Kaspersky and CISA guidance.",
+      "refs": [
+        13,
+        2,
+        1
+      ],
+      "columns": [
+        "Phase",
+        "Trait",
+        "Habits"
+      ],
+      "rows": [
+        [
+          "Before the alert",
+          "Anticipation, which “keeps people looking ahead”",
+          "Treat every critical patch day as day zero. Keep a live list of public-facing systems, owners and legacy code. Watch for AI agents that file claims and change records at machine speed."
+        ],
+        [
+          "During the response",
+          "Accountability, which “keeps people from hiding behind hierarchy”",
+          "Name one owner per system and per emergency decision. Patch and restart within hours, then verify. Rotate machine keys and secrets after any exposure. Confirm every payment or bank change through a second channel."
+        ],
+        [
+          "After the incident",
+          "Adaptability, which “turns lessons into structure”",
+          "Assume someone got in and hunt for web shells. Rehearse paying people with portals down. Write every lesson into the next playbook."
+        ]
+      ],
+      "formula": [
+        "Readiness = Clarity + Discipline + Anticipation",
+        "Decay = Comfort + Delay + Excuse"
+      ]
+    }
+  },
+  "glossary": [
+    {
+      "term": "IIS",
+      "text": "Internet Information Services, Microsoft's web server software. It answers when you open a company's email or document portal in a browser."
+    },
+    {
+      "term": "Remote code execution",
+      "text": "Running your own commands on someone else's computer from afar. One web request, and the server obeys the attacker like its owner."
+    },
+    {
+      "term": "Unauthenticated",
+      "text": "No login needed. The attacker never enters a password."
+    },
+    {
+      "term": "Exploit",
+      "text": "A tool or set of steps that uses a flaw to make software do what it was never meant to do. Literally, to take advantage of a weakness."
+    },
+    {
+      "term": "Patch and Patch Tuesday",
+      "text": "A patch is a software fix, like a patch on a torn tire. Patch Tuesday is the second Tuesday of each month, when Microsoft ships its fixes."
+    },
+    {
+      "term": "Zero-day and n-day",
+      "text": "A zero-day is attacked before a fix exists, so defenders had zero days to prepare. NemesIIS became an n-day, attacked after the fix shipped, which shows that speed now matters as much as secrecy."
+    },
+    {
+      "term": "Web shell",
+      "text": "A hidden web page an attacker plants on a server to control it later, like a spare key hidden under the mat."
+    },
+    {
+      "term": "Machine key",
+      "text": "The secret an ASP.NET server uses to sign and check its own messages. A thief who copies it can forge messages the server trusts, like copying the stamp an office uses to approve documents."
+    },
+    {
+      "term": "Privilege escalation",
+      "text": "Moving from limited access to full control. The GodPotato tool seen in these attacks turns a web server account into the most powerful account on Windows."
+    },
+    {
+      "term": "Dwell time",
+      "text": "How long an attacker stays inside before anyone notices. In Nevada it was about 100 days."
+    },
+    {
+      "term": "Blast radius",
+      "text": "Borrowed from explosives, it means how far damage spreads from one point of failure. A hacked portal that also reaches payroll has a large blast radius."
+    },
+    {
+      "term": "CVE and CVSS",
+      "text": "A CVE is the public ID for a known flaw, here CVE-2026-142748. CVSS is a 0 to 10 severity score, and NemesIIS scored 9.8."
+    },
+    {
+      "term": "Known Exploited Vulnerabilities",
+      "text": "CISA's official list of flaws attackers are using now, with deadlines for federal agencies to fix them."
+    },
+    {
+      "term": "Resilience",
+      "text": "The ability to keep serving people during an attack and recover quickly after it. Security keeps attackers out. Resilience keeps the mission running when they get in."
+    }
+  ],
+  "authorProfile": "Dr. Oluwabiyi Adeyemo is director of strategic initiatives at The SozoRock Foundation, where he leads research, policy and programs on health access, workforce capacity and trusted AI, and he directs technology and learning at SozoRock Tech. He is the author of UnReady to Lead: How America's Leaders Are Built (2025) and of the Foundation's Rethinking Rural Governance, Health Systems Assurance and Rural Equity Blueprint series. He mentors graduate and final-year students in the United States and Canada on hands-on projects in cloud security, identity and access management, and governance, risk and compliance. He holds a Doctor of Business Administration in strategic management from Liberty University.",
+  "seriesNote": "A series from The SozoRock Foundation that examines major security incidents of the AI era, what they reveal about readiness, and what leaders should do next.",
+  "citation": "Adeyemo, O. (2026). Attackers now move in hours. Most institutions still plan in weeks (SozoRock Security Review, No. 1). The SozoRock Foundation, Inc.",
+  "sources": [
+    {
+      "n": 1,
+      "text": "Kaspersky, “Kaspersky detects automated attacks hitting more than 1,000 organizations worldwide hours after Microsoft patch release,” December 2026.",
+      "urls": [
+        "https://www.kaspersky.com/about/press-releases/kaspersky-detects-automated-attacks-hitting-more-than-1000-organizations-worldwide-hours-after-microsoft-patch-release"
+      ]
+    },
+    {
+      "n": 2,
+      "text": "Huntress, “Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET,” updated December 10, 2026.",
+      "urls": [
+        "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+      ]
+    },
+    {
+      "n": 3,
+      "text": "Tenable, “NemesIIS FAQ, remote code execution in Microsoft IIS and ASP.NET Framework,” December 2026.",
+      "urls": [
+        "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework"
+      ]
+    },
+    {
+      "n": 4,
+      "text": "Associated Press, “US Labor Department says it's investigating AI-assisted attacks that hit state unemployment systems,” December 10, 2026, via KSAT and ABC7 Chicago; and “Suspected AI cyberattacks hit multiple state unemployment websites,” via CBS News.",
+      "urls": [
+        "https://www.ksat.com/business/2026/12/10/us-labor-department-says-its-investigating-ai-assisted-attacks-that-hit-state-unemployment-systems/",
+        "https://abc7chicago.com/story/us-labor-department-says-investigating-ai-assisted-attacks-hit-state-unemployment-systems/20142431/",
+        "https://www.cbsnews.com/news/outages-hit-multiple-state-unemployment-websites/"
+      ]
+    },
+    {
+      "n": 5,
+      "text": "StateScoop, “At least 7 state unemployment systems remain offline after cyberattacks leveraged by AI,” December 10, 2026.",
+      "urls": [
+        "https://statescoop.com/at-least-7-state-unemployment-systems-remain-offline-after-cyberattacks-leveraged-by-ai/"
+      ]
+    },
+    {
+      "n": 6,
+      "text": "Verizon, 2026 Data Breach Investigations Report.",
+      "urls": [
+        "https://www.verizon.com/business/resources/T343/reports/2026-dbir-data-breach-investigations-report.pdf"
+      ]
+    },
+    {
+      "n": 7,
+      "text": "Deloitte and NASCIO, 2026 Cybersecurity Study, April 27, 2026.",
+      "urls": [
+        "https://www.deloitte.com/us/en/about/press-room/deloitte-nascio-2026-cybersecurity-survey.html"
+      ]
+    },
+    {
+      "n": 8,
+      "text": "IBM, Cost of a Data Breach Report 2026.",
+      "urls": [
+        "https://www.ibm.com/reports/data-breach"
+      ]
+    },
+    {
+      "n": 9,
+      "text": "State of Nevada, “Nevada completes 28-day recovery from statewide cyber incident,” November 5, 2025.",
+      "urls": [
+        "https://gov.nv.gov/Newsroom/PRs/2025/2025-11-05_nevada-completes-28-day-recovery-from-statewide-cyber-incident"
+      ]
+    },
+    {
+      "n": 10,
+      "text": "BleepingComputer, “How a ransomware gang encrypted Nevada government's systems.”",
+      "urls": [
+        "https://bleepingcomputer.com/news/security/how-a-ransomware-gang-encrypted-nevada-governments-systems/"
+      ]
+    },
+    {
+      "n": 11,
+      "text": "US Government Accountability Office, GAO-23-106696, September 12, 2023.",
+      "urls": [
+        "https://gao.gov/products/gao-23-106696"
+      ]
+    },
+    {
+      "n": 12,
+      "text": "US Department of Labor Office of Inspector General, audit of state unemployment insurance IT modernization funds, April 27, 2026.",
+      "urls": [
+        "https://oig.dol.gov/public/Press%20Releases/OIG-Press-Release-042726.htm"
+      ]
+    },
+    {
+      "n": 13,
+      "text": "Oluwabiyi Adeyemo, UnReady to Lead: How America's Leaders Are Built, The SozoRock Foundation, 2025, ISBN 979-8-9936477-2-2.",
+      "urls": []
+    }
+  ],
+  "heroStat": {
+    "value": "Under 1 day",
+    "text": "From Microsoft's fix to likely AI-automated attacks on more than 1,000 organizations, December 2026",
+    "source": "Kaspersky",
+    "ref": 1
+  }
+}

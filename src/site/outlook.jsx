@@ -4,7 +4,7 @@ import { PublicationAccessPage } from "../PublicationAccessPage";
 import { Btn, Sec } from "./ui";
 import "../outlook.css";
 
-function CopyText({ text, children }) {
+export function CopyText({ text, children }) {
   const [status, setStatus] = useState("");
   return <span className="outlook-copy"><button type="button" onClick={async () => {
     try { await navigator.clipboard.writeText(text); setStatus("Copied."); }
@@ -79,7 +79,7 @@ const icons = {
 const Icon = ({ name }) => <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">{icons[name]}</svg>;
 
 // Share and print controls in the publication's tool row; the share menu follows the menu-button pattern.
-function ShareTools({ outlook, variant = "row" }) {
+export function ShareTools({ outlook, variant = "row" }) {
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState("");
   const wrap = useRef(null), button = useRef(null), menu = useRef(null);
@@ -122,7 +122,7 @@ function ShareTools({ outlook, variant = "row" }) {
 }
 
 // The rail appears once the tool row under the byline has scrolled out of view.
-function ShareRail({ outlook }) {
+export function ShareRail({ outlook }) {
   const [show, setShow] = useState(false);
   useEffect(() => {
     const row = document.querySelector(".outlook-tools.is-row");
