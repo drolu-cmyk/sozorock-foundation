@@ -69,7 +69,7 @@ jobs:
           bash -n scripts/bootstrap-parent-aws.sh
 
       - name: Assume the permanent bounded Foundation deployment role
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5
         with:
           role-to-assume: ${{ env.DEPLOY_ROLE_ARN }}
           role-session-name: FoundationCloudFrontDeploy-${{ github.run_id }}
