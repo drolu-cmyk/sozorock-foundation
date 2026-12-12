@@ -103,6 +103,7 @@ export const publications = [
     pages: "42 pages",
     fileLabel: "PDF · 4.8 MB",
     accessPath: "/publication/hsa-v1-2026/access",
+    publicPdf: "/media/publications/health-systems-assurance-volume-1.pdf",
     accessServiceSlug: "health-systems-assurance-volume-1",
     citation: "Adeyemo, Oluwabiyi. 2026. Health Systems Assurance, Volume 1: From compliance to evidence-based digital assurance. Albany, New York: The SozoRock Foundation, Inc.",
     copyright: "© 2026 The SozoRock Foundation, Inc. All rights reserved. Third-party standards, trademarks, institutional names and copyrighted source materials remain the property of their respective owners.",
@@ -118,6 +119,7 @@ export const publications = [
     dateMachine: "2025-11",
     languageCode: "en-US",
     accessPath: "/publication/rrg-v1-2025/access",
+    publicPdf: "/media/publications/rethinking-rural-governance-volume-1.pdf",
     accessServiceSlug: "rethinking-rural-governance-volume-1",
     path: "/publication/rrg-v1-2025",
     title: "Rethinking Rural Governance Series (RRG)",
@@ -144,6 +146,7 @@ export const publications = [
     dateMachine: "2025-10",
     languageCode: "en-US",
     accessPath: "/publication/rebs-v1-2025/access",
+    publicPdf: "/media/publications/rural-equity-blueprint-volume-1.pdf",
     accessServiceSlug: "rural-equity-blueprint-volume-1",
     path: "/publication/rebs-v1-2025",
     title: "Rural Equity Blueprint Series (REBS)",
@@ -261,7 +264,7 @@ export const leaders = [
     title: "Director of Strategic Initiatives",
     image: "/leadership/dr-oluwabiyi-adeyemo.webp",
     bio: "Dr. Oluwabiyi Adeyemo leads research, policy, technology and program development. He is the author of the Foundation’s publications on health systems assurance, governance and rural equity, and connects that work with community access, applied learning and AI & Society.",
-    links: [["ORCID record", "https://orcid.org/0009-0008-5215-5609"], ["Google Scholar profile", "https://scholar.google.com/citations?user=O1FiCLEAAAAJ"]],
+    links: [["Google Scholar profile", "https://scholar.google.com/citations?user=O1FiCLEAAAAJ"]],
   },
 ];
 

@@ -128,6 +128,8 @@ function routeHtml(route) {
       citation_language: seo.publication.languageCode || "en-US",
       citation_abstract: seo.publication.minimalMetadata ? null : seo.publication.abstract || seo.publication.description,
       citation_doi: seo.publication.doi,
+      // Open reports carry a direct PDF link so scholarly indexes can find and cite the full text.
+      citation_pdf_url: seo.publication.publicPdf ? `https://www.sozorockfoundation.org${seo.publication.publicPdf}` : null,
     };
     Object.entries(citation).forEach(([name, content]) => {
       if (content) html = upsertMeta(html, "name", name, content);

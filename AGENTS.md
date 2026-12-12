@@ -71,7 +71,8 @@ This repository is the production parent website for The SozoRock Foundation. Th
 
 - Primary navigation uses direct links. Mobile navigation must open and close reliably, lock background scroll, close on route change, support Escape, preserve keyboard focus and remain usable across common phone and tablet widths.
 - Escape closes open menus and dialogs. All core interactions must work by keyboard.
-- Publication access forms are production flows. They must use the established SozoRock Health verification service, require only delivery essentials, keep readership profiling and marketing consent optional, avoid health or medical information, and never expose publication file URLs before verification.
+- Research is open to every reader (user decision, December 12, 2026). Every report and volume links straight to its PDF with no email form, sign-up or verification, and carries `citation_pdf_url` so scholarly indexes can find it. New editions are open by default. Each PDF is pinned by digest in `scripts/prepare-public-pdfs.mjs`. Former `/access` routes stay live and show the open report.
+- Do not show an ORCID identifier or link anywhere on the site, in structured data, citation files or metadata (user decision, December 12, 2026).
 - Publication access validation must reject placeholder or repeated character names. Optional readership fields must remain valid when supplied. The parent worker must identify the established Health publication access page as the trusted service origin when forwarding a verified request.
 - The experience must work at desktop, tablet and mobile widths, including 320, 375, 390, 430, 768, 1024, 1280 and 1440 pixel review widths where practical.
 - CTA groups within a shared hero must use consistent control treatment and align on the same visual baseline.

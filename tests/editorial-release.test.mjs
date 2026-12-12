@@ -10,7 +10,7 @@ const publicationAccessMappings = [
   ['rrg-v1-2025','Rethinking Rural Governance Series (RRG)','rethinking-rural-governance-volume-1'],
 ];
 
-test('all three publications retain permanent records and verified delivery mappings', () => {
+test('all three publications retain permanent records and open PDFs for every reader', () => {
   for (const [slug,title,service] of publicationAccessMappings) {
     const p=publications.find(p=>p.slug===slug);
     assert.ok(p);
@@ -21,9 +21,12 @@ test('all three publications retain permanent records and verified delivery mapp
     const html=readFileSync(`dist/client/publication/${slug}.html`,'utf8');
     const accessHtml=readFileSync(`dist/client/publication/${slug}/access.html`,'utf8');
     assert.ok(html.includes(title));
-    assert.match(html,new RegExp(`href="/publication/${slug}/access"`));
+    assert.equal(p.publicPdf,`/media/publications/${service}.pdf`);
+    assert.ok(existsSync(`dist/client${p.publicPdf}`),p.publicPdf);
+    assert.match(html,new RegExp(`href="${p.publicPdf}"`));
+    assert.doesNotMatch(html,/Email verification is required|name="deliveryConsent"/);
     assert.ok(accessHtml.includes(`Get ${p.bibliographicTitle || p.title} | SozoRock`));
-    assert.ok(accessHtml.includes('id="access-title"'));
+    assert.match(accessHtml,new RegExp(`href="${p.publicPdf}"`));
     if(p.doi) assert.ok(html.includes(`https://doi.org/${p.doi}`));
   }
 });
@@ -60,14 +63,13 @@ test('all approved routes have one heading, unique canonical metadata, and worki
   for(const [,href] of html.matchAll(/<a[^>]*href="(\/[^"?#]*)/g)) assert.ok(paths[href]||href==='/'||existsSync('dist/client'+href),'internal link '+href);
  }
 });
-test('research records and access keep citations, delivery essentials and separate optional consent',()=>{
+test('research records keep citations and former access routes open the report with no form',()=>{
  for(const [slug] of publicationAccessMappings){
   const html=page('publication/'+slug),access=page('publication/'+slug+'/access');
   assert.match(html,/>Citation</);assert.match(html,/Copy citation/);assert.match(html,/Scope/);
-  assert.match(access,/Optional readership details/);assert.match(access,/This is not required for access/);
-  for(const field of ['firstName','lastName','email','deliveryConsent']) assert.match(access,new RegExp('<input(?=[^>]*name="'+field+'")(?=[^>]*required)[^>]*>'));
-  for(const field of ['organization','sector','reason','updatesConsent']) assert.doesNotMatch(access,new RegExp('<input(?=[^>]*name="'+field+'")(?=[^>]*required)[^>]*>'));
-  assert.doesNotMatch(access,/href="[^"<>]*\.pdf(?:["?])/i);
+  const report=publications.find(p=>p.slug===slug);
+  assert.doesNotMatch(access,/id="access-form"|name="deliveryConsent"|Verify your email/);
+  assert.match(access,new RegExp(`href="${report.publicPdf}"`));
  }
 });
 test('a complete abstract and correct author metadata precede PDF access on every report',()=>{
@@ -76,13 +78,13 @@ test('a complete abstract and correct author metadata precede PDF access on ever
   const html=page('publication/'+slug);
   const title=html.indexOf(`id="pub-title"`);
   const abstract=html.indexOf('class="ns-abstract"');
-  const access=html.indexOf('Continue to free PDF');
+  const access=html.indexOf('Read the free PDF');
   const cover=html.indexOf('class="ns-panel p-ice ns-publication-cover"');
   assert.ok(title>=0 && title<abstract && abstract<access && access<cover,slug);
   assert.ok(html.includes(report.bibliographicTitle),slug);
   assert.ok(html.includes(report.abstract),slug);
   assert.match(html,/<meta name="citation_author" content="Adeyemo, Oluwabiyi"/);
-  assert.doesNotMatch(html,/<meta name="citation_pdf_url"/);
+  assert.match(html,new RegExp(`<meta name="citation_pdf_url" content="https://www.sozorockfoundation.org${report.publicPdf}"`));
  }
  const rebs=page('publication/rebs-v1-2025');
  assert.match(rebs,/Contributor: Jordan Hare/);
