@@ -1,0 +1,402 @@
+[
+  {
+    "code": "F1",
+    "title": "Healthier communities.",
+    "aim": "Home  /  Explore our work",
+    "audio": "Silent. No narration or score.",
+    "source": "The SozoRock Foundation, approved county relief, December 2026. Boundaries do not indicate program coverage.",
+    "shots": [
+      {
+        "start": 0,
+        "end": 3,
+        "frame": "county",
+        "overlay": "Healthier communities.",
+        "line": "",
+        "move": "Begin on the poster. Keep the relief at right and the live headline still."
+      },
+      {
+        "start": 3,
+        "end": 7,
+        "frame": "county2",
+        "overlay": "Stronger systems.",
+        "line": "",
+        "move": "Move the camera along the relief. Shallow relief lets county boundaries catch the light."
+      },
+      {
+        "start": 7,
+        "end": 10,
+        "frame": "county3",
+        "overlay": "A say in what’s next.",
+        "line": "",
+        "move": "Complete the closed camera path. Match the opening angle, light and speed at the cut."
+      }
+    ],
+    "duration": 10,
+    "words": 0
+  },
+  {
+    "code": "F2",
+    "title": "What it takes to keep a visit",
+    "aim": "Our Work  /  Discuss a project",
+    "audio": "A low woodwind phrase threads through the sound of a page turning, a bus door and a pencil. Bring the three sounds together as the visit comes back into view.",
+    "source": "The SozoRock Foundation, Health Access, Workforce Capacity and AI & Society program descriptions, December 2026.",
+    "shots": [
+      {
+        "start": 0,
+        "end": 9,
+        "frame": "planner",
+        "overlay": "The SozoRock Foundation",
+        "line": "Your appointment is Tuesday. So is your shift. And the person who usually drives you is working, too.",
+        "move": "Push past the binding of a weekly planner. Both commitments come into focus on the same page."
+      },
+      {
+        "start": 9,
+        "end": 19,
+        "frame": "ride",
+        "overlay": "Health Access",
+        "line": "That’s where SozoRock starts. We help people plan a ride, understand the cost and prepare for a visit with a licensed provider.",
+        "move": "Match the edge of the appointment slip to a bridge deck. Follow the vehicle toward the far bank."
+      },
+      {
+        "start": 19,
+        "end": 29,
+        "frame": "laptop",
+        "overlay": "Workforce Capacity",
+        "line": "Now think about the record behind that visit. Who can open it? Students work with mentors to test questions like that.",
+        "move": "Track along the bridge cables into the keys of a laptop. Reveal a training record with no personal details."
+      },
+      {
+        "start": 29,
+        "end": 40,
+        "frame": "cards",
+        "overlay": "AI & Society",
+        "line": "And if an A I system helps decide who gets an appointment, who can question the decision? Our forums start with the people it affects.",
+        "move": "Orbit from the example record to a question written on paper. Hold on the words that ask who decides."
+      },
+      {
+        "start": 40,
+        "end": 51,
+        "frame": "visit",
+        "overlay": "One appointment",
+        "line": "A ride, a protected record and a voice in the decision. When you’re trying to keep an appointment, all three matter.",
+        "move": "Return overhead. A ride slip, access review and forum question settle beside the original appointment."
+      },
+      {
+        "start": 51,
+        "end": 60,
+        "frame": "bridge",
+        "overlay": "Discuss a project",
+        "line": "What gets in the way where you live? Bring that question to The SozoRock Foundation.",
+        "move": "Pull back along the crossing. Leave the last two seconds clear for the invitation."
+      }
+    ],
+    "duration": 60,
+    "words": 122
+  },
+  {
+    "code": "F3",
+    "title": "A ride can put care within reach",
+    "aim": "Health Access  /  Find help with care",
+    "audio": "Use a brushed drum figure that pauses as the two slips overlap. Resume at a walking pace under the crossing. Let the last chord resolve before the closing words.",
+    "source": "The SozoRock Foundation, Health Equity Initiative and Primary Care Access Program terms, December 2026.",
+    "shots": [
+      {
+        "start": 0,
+        "end": 7,
+        "frame": "bus",
+        "overlay": "Health Access",
+        "line": "The clinic is nearby. The next bus gets there after your appointment.",
+        "move": "Start beside a bus ticket. Move past it to reveal an earlier appointment on the slip beneath."
+      },
+      {
+        "start": 7,
+        "end": 14,
+        "frame": "day",
+        "overlay": "Before the visit",
+        "line": "Even with a ride, you may still have questions. What will it cost?",
+        "move": "Tilt down to the cost question in the planner. Keep the other details out of focus."
+      },
+      {
+        "start": 14,
+        "end": 21,
+        "frame": "prep",
+        "overlay": "What should I bring?",
+        "line": "What should you bring? Who can help you use the online form?",
+        "move": "Pull focus from a folded form to the questions gathered on its flap."
+      },
+      {
+        "start": 21,
+        "end": 30,
+        "frame": "cross",
+        "overlay": "Help reaching care",
+        "line": "SozoRock helps people plan transportation, prepare questions and use the technology they need to reach a licensed provider.",
+        "move": "Move through the fold to the roadway. Follow one vehicle across the span."
+      },
+      {
+        "start": 30,
+        "end": 38,
+        "frame": "folder",
+        "overlay": "Who provides care?",
+        "line": "Our Primary Care Access Program also seeks sponsors to cover a year of access. Licensed providers deliver care.",
+        "move": "Move beyond the bridge to the open program folder. Hold on the provider’s role."
+      },
+      {
+        "start": 38,
+        "end": 45,
+        "frame": "ride2",
+        "overlay": "Find help with care",
+        "line": "Start with the part that’s hardest for you. Find help with care.",
+        "move": "Settle on the return ticket beside the appointment. Leave the action readable through the cut."
+      }
+    ],
+    "duration": 45,
+    "words": 85
+  },
+  {
+    "code": "F4",
+    "title": "Who can open a record?",
+    "aim": "Workforce Capacity  /  Host a cohort",
+    "audio": "Set a clipped bass clarinet phrase against key sounds. Drop to silence at the failed check. Let the same phrase return with a second voice for the mentor review.",
+    "source": "The SozoRock Foundation, Capella University and Athabasca University project records, December 2026. The training exercise is illustrative.",
+    "shots": [
+      {
+        "start": 0,
+        "end": 7,
+        "frame": "identity",
+        "overlay": "Workforce Capacity",
+        "line": "A staff member changes roles. Should an old login still open a health record?",
+        "move": "Follow the edge of an access badge. A sample record comes into focus beyond it."
+      },
+      {
+        "start": 7,
+        "end": 14,
+        "frame": "sample",
+        "overlay": "A training exercise",
+        "line": "In a training exercise, a learner tries the old permissions on a sample record.",
+        "move": "Push in to the laptop. Frame only the fictional role and the question under review."
+      },
+      {
+        "start": 14,
+        "end": 22,
+        "frame": "evidence",
+        "overlay": "What did the test show?",
+        "line": "If the record opens, the learner explains why, recommends a change and shows the evidence.",
+        "move": "Pull the camera sideways. Separate the expected result from the observation on a review sheet."
+      },
+      {
+        "start": 22,
+        "end": 30,
+        "frame": "mentor",
+        "overlay": "A second set of eyes",
+        "line": "A mentor can ask the question that matters most. How will you know the change worked?",
+        "move": "Orbit the binding until the mentor’s question takes the place of the original test."
+      },
+      {
+        "start": 30,
+        "end": 38,
+        "frame": "cohort",
+        "overlay": "Cybersecurity for health systems",
+        "line": "SozoRock’s Workforce Capacity program brings students and mentors together on cloud security projects. Faculty oversee academic work.",
+        "move": "Widen to include two project folders. Separate supervision from assessment in the composition."
+      },
+      {
+        "start": 38,
+        "end": 45,
+        "frame": "keys",
+        "overlay": "Host a cohort",
+        "line": "Give students a question your team needs answered. Host a cohort.",
+        "move": "Rise above the keyboard as the project brief enters frame. Hold the invitation for two seconds."
+      }
+    ],
+    "duration": 45,
+    "words": 87
+  },
+  {
+    "code": "F5",
+    "title": "Who gets to question a decision?",
+    "aim": "AI & Society  /  Register interest",
+    "audio": "Start with one bowed string and the sound of a pencil. Let other strings answer in short phrases. Pull back underneath the question about an appeal.",
+    "source": "The SozoRock Foundation, AI & Society forum description, December 2026. The school example is hypothetical.",
+    "shots": [
+      {
+        "start": 0,
+        "end": 7,
+        "frame": "application",
+        "overlay": "AI & Society",
+        "line": "Imagine applying for a course. A computer recommends that your application go no further.",
+        "move": "Look across an application folder toward a closed cover. Mark the example as hypothetical."
+      },
+      {
+        "start": 7,
+        "end": 14,
+        "frame": "question",
+        "overlay": "Who made that call?",
+        "line": "Did a person check the recommendation? Can you see what the system missed?",
+        "move": "Turn around the edge of the cover. Resolve the first question on the inside flap."
+      },
+      {
+        "start": 14,
+        "end": 21,
+        "frame": "appeal",
+        "overlay": "Can I ask for a review?",
+        "line": "And if something is wrong, how do you get someone to look again?",
+        "move": "A second slip slides into the same plane. Focus on the appeal question."
+      },
+      {
+        "start": 21,
+        "end": 29,
+        "frame": "voices",
+        "overlay": "Who Decides?",
+        "line": "SozoRock’s Who Decides? forums bring questions like these to students, educators, workers and people who use public services.",
+        "move": "Orbit a set of questions from different perspectives. Each has equal visual weight."
+      },
+      {
+        "start": 29,
+        "end": 38,
+        "frame": "review",
+        "overlay": "Responsible AI",
+        "line": "We ask where A I should help, where a person should decide and how people can challenge a result.",
+        "move": "Track the application through a decision and a request for review. Keep the outcome open."
+      },
+      {
+        "start": 38,
+        "end": 45,
+        "frame": "ask",
+        "overlay": "Register interest",
+        "line": "Which decision would you want explained? Bring your question to the next forum.",
+        "move": "Return to the application with the question visible. End without a date or a venue."
+      }
+    ],
+    "duration": 45,
+    "words": 90
+  },
+  {
+    "code": "F6",
+    "title": "How long must a record stay private?",
+    "aim": "Shelf Life Test  /  Try the test",
+    "audio": "Let the sound of a file drawer establish the rhythm. Add low plucked strings for each time period. Allow the parts to fall out of sync as the gap appears. Resolve on the return to the file.",
+    "source": "NIST, What Is Post Quantum Cryptography?, accessed December 2026. Michele Mosca, ETSI, 2024. Example inputs from the Foundation, December 2026.",
+    "shots": [
+      {
+        "start": 0,
+        "end": 11,
+        "frame": "file",
+        "overlay": "The Shelf Life Test",
+        "line": "A health record may matter for decades. A company may depend on a trade secret. A public agency may hold both kinds of information.",
+        "move": "Dolly across the spines of three files. Stop at the health record, leaving the others in view."
+      },
+      {
+        "start": 11,
+        "end": 23,
+        "frame": "archive",
+        "overlay": "Why time matters",
+        "line": "Someone could copy encrypted information today and keep it. A future quantum computer might be able to read it. Nobody knows when that will be possible.",
+        "move": "Slide one copy behind the original. Carry the second copy forward in time. Never show a predicted date."
+      },
+      {
+        "start": 23,
+        "end": 36,
+        "frame": "privacy",
+        "overlay": "50 years of privacy",
+        "line": "Start with a question. How long must the information stay private? Imagine a health record that needs protection for 50 years. That’s an example. Your answer may be different.",
+        "move": "Open the file. Pull back to reveal the full length of a paper strip marked as an example."
+      },
+      {
+        "start": 36,
+        "end": 48,
+        "frame": "change",
+        "overlay": "53 years needed",
+        "line": "Now add the time it could take to change encryption. If the change takes three years, the two periods together come to 53 years.",
+        "move": "Extend the first strip by three years. Rotate to a straight overhead view for the addition."
+      },
+      {
+        "start": 48,
+        "end": 62,
+        "frame": "gap",
+        "overlay": "45 years short",
+        "line": "Suppose the old protection could fail in eight years. That would leave a gap of 45 years in this example. Change the assumptions and the gap changes, too.",
+        "move": "Set the second strip beside the first at the same scale. Hold each direct label. Keep the word “Example” visible."
+      },
+      {
+        "start": 62,
+        "end": 75,
+        "frame": "drawer",
+        "overlay": "Try the Shelf Life Test",
+        "line": "Ask your provider how it protects old records. If you manage a business or an agency, start with the files that must stay private longest. Try the Shelf Life Test.",
+        "move": "Return to the three files. Close the drawer and make space for the action. Answers stay in the browser."
+      }
+    ],
+    "duration": 75,
+    "words": 161
+  },
+  {
+    "code": "F7a",
+    "title": "How fast can a team respond?",
+    "aim": "Security Review, No. 1  /  Read the issue",
+    "audio": "A soft mechanical click marks each handoff. Leave a beat of silence before the question about confirmation.",
+    "source": "Kaspersky, December 2026. The SozoRock Foundation, SozoRock Security Review, No. 1, December 11, 2026.",
+    "shots": [
+      {
+        "start": 0,
+        "end": 10,
+        "frame": "issue",
+        "overlay": "SozoRock Security Review, No. 1",
+        "line": "A security update is out. Who knows about it? Who can act? And who checks that the work is done?",
+        "move": "Glide across the issue cover and lift into the review log. Use the same entrance for each edition."
+      },
+      {
+        "start": 10,
+        "end": 20,
+        "frame": "clock",
+        "overlay": "Less than a day",
+        "line": "In December 2026, Kaspersky reported automated attack attempts within a day of a Microsoft fix. How long would a response take in your organization?",
+        "move": "Rack focus from the update to the reported attempts. This interval measures observations, not time to a confirmed breach."
+      },
+      {
+        "start": 20,
+        "end": 30,
+        "frame": "confirm",
+        "overlay": "Read the first issue",
+        "line": "Start with the last step. Who can confirm the service is ready? Read the first issue of the SozoRock Security Review.",
+        "move": "Widen from the confirmation field to the complete issue. Hold the cover and action through the last beat."
+      }
+    ],
+    "duration": 30,
+    "words": 65
+  },
+  {
+    "code": "F7b",
+    "title": "Who is adding jobs?",
+    "aim": "SozoRock Outlook, December 2026  /  Read the Outlook",
+    "audio": "Use the same closing rhythm as the Security Review, played on muted low strings. A sheet of paper turns once as the comparison changes.",
+    "source": "US Bureau of Labor Statistics, November 6, 2026, table B1, preliminary. The SozoRock Foundation, SozoRock Outlook, December 2026.",
+    "shots": [
+      {
+        "start": 0,
+        "end": 10,
+        "frame": "edition",
+        "overlay": "SozoRock Outlook",
+        "line": "When a hospital adds a job, it changes the local payroll. How much of the country’s job growth comes from health care?",
+        "move": "Lift from the real December cover to the page about jobs. Follow one line of the payroll exhibit."
+      },
+      {
+        "start": 10,
+        "end": 20,
+        "frame": "pay",
+        "overlay": "43% of net jobs added",
+        "line": "In the year through October 2026, health care accounted for about 43 percent of the net increase in US payroll jobs.",
+        "move": "Switch to the direct comparison. Health care accounts for 42.6 percent of the increase. Round once on screen."
+      },
+      {
+        "start": 20,
+        "end": 30,
+        "frame": "edition2",
+        "overlay": "Read the December Outlook",
+        "line": "What does that mean for employers and for families facing higher premiums? Read the December SozoRock Outlook.",
+        "move": "Return to the same cover angle and closing rhythm as the first edition. Keep the action in view for two seconds."
+      }
+    ],
+    "duration": 30,
+    "words": 60
+  }
+]

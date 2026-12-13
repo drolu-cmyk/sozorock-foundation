@@ -1,0 +1,10 @@
+/node_modules/
+/cinema
+/checks/
+/fonts/
+/prep/
+/proof/
+/render/
+/review/
+/testing/
+/__pycache__/
