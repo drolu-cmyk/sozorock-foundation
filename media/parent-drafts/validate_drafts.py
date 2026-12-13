@@ -15,7 +15,7 @@ def inspect(key):
     if not hero:
         text=movie.with_suffix('.vtt').read_text().splitlines()
         clean=' '.join(t for t in text if t and not (t=='WEBVTT' or '-->' in t))
-        assert clean==' '.join(s['line'].replace('A I','AI') for s in reel['shots'])
+        assert clean==' '.join(s['line'] for s in reel['shots'])
     first=last=None;deltas=[];lowest=1e9;peak=0;band=0
     count=0
     with sp.Popen(['ffmpeg','-v','error','-threads','1','-i',str(movie),'-map','0:v:0','-f','rawvideo','-pix_fmt','gray','-'],stdout=sp.PIPE) as reader:

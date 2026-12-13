@@ -1,3 +1,4 @@
+import { Film } from "./Film";
 import { webEdition } from "./briefs";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "../router";
@@ -113,6 +114,7 @@ export function OutlookPage({ outlook }) {
       <h2>{outlook.bibliographicTitle || outlook.displayTitle}</h2>
       <p className="small"><Link href="/leadership">{outlook.author}</Link> · The SozoRock Foundation · {outlook.date}</p>
       <ShareTools outlook={outlook} />
+      {outlook.slug === "economic-outlook-december-2026" && <Film name="outlook" />}
       <p className="label">Web summary</p>
       <p className="lead">{article.summary || outlook.abstract}</p>
       {article.intro !== outlook.abstract && <p>{article.intro}</p>}

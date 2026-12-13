@@ -33,7 +33,9 @@ const visible = html => html.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<
 test('approved pages retain the core programs and claim boundaries',()=>{
   const home=visible(page(''));
   for(const term of ['Healthier communities. Stronger systems.', 'A say in what&#x27;s next.', 'Explore our work','102 million','Health Access','Workforce Capacity','AI &amp; Society','Eric is 85.', 'free AI sessions every Tuesday in Albany, New York State','Capella University','Athabasca University','Read the Security Review','Read the December Outlook','Fund a year of primary care','The SozoRock Briefing']) assert.ok(home.includes(term),term);
-  assert.doesNotMatch(page(''), /foundation-film-\d+\.mp4/);
+  assert.ok(page('').includes('src="/media/foundation-film-1080.mp4"'));
+  assert.ok(page('').includes('src="/media/films/foundation.webm"'));
+  assert.ok(page('').includes('src="/media/films/foundation.vtt"'));
   assert.match(page(''), /href="\/platforms">Explore our work/);
   assert.doesNotMatch(home,/Proposed|\u2014|\u2013/);
   const workforce=visible(page('workforce'));

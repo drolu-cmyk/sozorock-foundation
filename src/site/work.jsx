@@ -1,3 +1,4 @@
+import { Film } from "./Film";
 import { Action, ActionBand, Feature, Hero, ProgramFeature, Source } from "../design/Components";
 import { DataExhibit } from "../design/Evidence";
 import { EngagementForm } from "../components";
@@ -46,6 +47,7 @@ export function HealthPage() {
       action={["Find help with care", HEALTH]} />
     <Spread label="Health equity" title="What gets in the way of care?"
       intro={<p>For someone managing a chronic condition, travel, cost and confusing health information can interrupt care. A device alone cannot answer a question or earn someone’s trust.</p>}>
+      <Film name="health-access" />
       <RoundtableAccount />
     </Spread>
     <Spread tone="pale" id="hubs" label="Health Equity Hubs" title="Find help preparing for a visit"
@@ -89,6 +91,7 @@ export function WorkforcePage() {
     <Spread id="model" label="Health workforce" title="What should a project deliver?"
       intro={<><p>Who can see a patient record, and who checks that access? Workforce Capacity leads our cybersecurity work for health systems.</p>
         <p>Dr. Oluwabiyi Adeyemo mentors learners in cloud security, access management, risk assessment and AI governance.</p></>}>
+      <Film name="workforce" />
       <Passage items={[
         ["A question", "A host identifies a decision its team needs to make."],
         ["A supervised review", "Learners compare the expected safeguards with evidence they have permission to review."],
@@ -119,7 +122,7 @@ export function AiSocietyPage() {
       <p className="small">Who Decides? Forum · Date to be announced</p>
     </Opening>
     <Spread label="Public trust in AI" title="More people are concerned about AI"
-      intro={<p>Understanding a tool is only part of AI literacy. People also need to know who made a decision, how to raise a concern and when a person will review it.</p>}>
+      intro={<><p>Understanding a tool is only part of AI literacy. People also need to know who made a decision, how to raise a concern and when a person will review it.</p><Film name="society" /></>}>
       <DataExhibit title="Concern grew among US adults" subject="US adults more concerned than excited about AI in daily life"
         rows={[{ label: "More concerned than excited", period: "2021", percent: 37 }, { label: "More concerned than excited", period: "June 22 to 28, 2026", percent: 52 }]}
         href="https://www.pewresearch.org/chart/americans-have-grown-more-concerned-about-ai-over-time/"

@@ -80,6 +80,10 @@ double ease(double u,double a=0,double b=1){double t=clamp((u-a)/(b-a),0.,1.);re
 struct Shot{int first,last;string scene,title,source;};
 struct Timing{double u,shift;int cue;};
 int width=960,height=540;bool portrait=false;
+string format;
+bool withTitles=true, withCaptions=true;
+double density=1;
+int logicalHeight=540;
 vector<unsigned char> pixels;
 vector<Shot> shots;vector<string> captions;vector<Timing> timings;
 double u,elapsed;
@@ -179,6 +183,7 @@ void drive(string scene){
 // Optical focus is applied to the photographed layers before the focal subject is exposed.
 void defocus(int radius){
  if(radius<=0)return;
+ radius=int(radius*density);
  cairo_surface_flush(s);static vector<unsigned char> b(pixels.size());
  for(int pass=0;pass<2;pass++){
   int a=pass?height:width,n=pass?width:height,stride=pass?width*4:4;
@@ -452,7 +457,7 @@ void typography(const Shot& shot,const Timing& t){
  double y=242-27*(h.size()-1)-14*(!shot.source.empty())-10*t.shift;
  for(auto&line:h){tx(52,y,line,2,50,W,398);y+=55;}
  for(auto&line:lines(shot.source,shot.scene=="pay"?274:381,0,19)){tx(53,y-14,line,0,19,P,388);y+=24;}
- if(t.cue>=0){
+ if(withCaptions && t.cue>=0){
   string sub=captions.at(t.cue);
   int cut=0;double score=1e8;
   if(tw(sub,0,28)>825){
@@ -481,13 +486,53 @@ void heroText(){
   tx(52,324,"A say in what’s next.",2,43,W,427);
  }
 }
+void social(const Shot& shot,const Timing& t){
+ bool tall=format=="vertical",square=format=="square";
+ double x=tall?49:35,mid=tall?250:270,span=tall?409:470;
+ double brand=tall?134:square?32:42;
+ double type=tall?39:square?30:35;
+ double center=tall?445:square?272:328;
+ double scale=tall?.84:square?.62:.77;
+ double baseline=tall?663:square?441:534;
+ // Maintain a clear area for player chrome. Reproject the object before
+ // text composition. No pixels are cropped from a finished landscape film.
+ save();mv(mid,center);sc(scale,scale);mv(-710,-215);
+ cairo_rectangle(c,462,0,498,430);cairo_clip(c);scene(shot.scene);pop();
+ tx(x,brand,"The SozoRock Foundation",1,tall?18:16,L,span);
+ double hY=brand+type+9-t.shift*5;
+ auto heading=lines(shot.title,span,2,type);
+ if(shot.scene=="issue" && !square)heading={"SozoRock Security","Review, No. 1"};
+ for(auto &line:heading){tx(x,hY,line,2,type,W,span);hY+=type*1.05;}
+ if(!shot.source.empty()){
+  double y=hY-type+.5+(tall?22:18);
+  tx(x,y,shot.source,0,tall?17:16,P,span);
+ }
+ if(t.cue>=0){
+  auto cue=captions.at(t.cue);
+  double size=tall?26:square?21:23;
+  auto body=lines(cue,span,0,size);
+  while(body.size()>3){size-=.5;body=lines(cue,span,0,size);}
+  // Balance words between lines. Avoid leaving a lone word at the end.
+  for(int j=int(body.size())-1;j>0;j--){
+   while(true){
+    auto &a=body[j-1],&b=body[j];auto at=a.rfind(' ');
+    if(at==string::npos)break;
+    string left=a.substr(0,at),right=a.substr(at+1)+" "+b;
+    if(tw(right,0,size)>span||abs(tw(left,0,size)-tw(right,0,size))>=abs(tw(a,0,size)-tw(b,0,size)))break;
+    a=left;b=right;
+   }
+  }
+  for(auto &line:body){tx(mid,baseline,line,0,size,W,span,true);baseline+=size*1.23;}
+ }
+}
 void render(int frame,bool hero){
  const auto&t=timings.at(frame);
  u=t.u;
  auto&shot=*find_if(shots.begin(),shots.end(),[&](const Shot&v){return frame<v.last;});
  elapsed=(frame-shot.first)/24.;
  rect(0,0,width,height,N);
- if(hero){country(frame);heroText();}
+ if(hero){country(frame);if(withTitles)heroText();}
+ else if(format=="vertical"||format=="square"||format=="feed")social(shot,t);
  else{
   save();cairo_rectangle(c,462,0,498,430);cairo_clip(c);scene(shot.scene);pop();
   typography(shot,t);
@@ -496,8 +541,20 @@ void render(int frame,bool hero){
 }
 int main(int argc,char**argv){
  if(argc<3)return 1;
- string code=argv[1];portrait=string(argv[2])=="portrait";
- if(portrait){if(code!="F1")return 2;swap(width,height);}
+ string code=argv[1];format=argv[2];
+ portrait=format=="portrait"||format=="mobile";
+ if(portrait&&code!="F1")return 2;
+ if(format=="portrait"||format=="landscape")density=1;
+ else if(format=="mobile")density=720./540;
+ else if(format=="desktop")density=1.5;
+ else if(format=="site"||format=="wide"||format=="vertical"||format=="feed"||format=="square"||format=="hero"||format=="heroPhone")density=2;
+ else return 2;
+ portrait=portrait||format=="heroPhone";
+ withTitles=format!="desktop"&&format!="mobile";
+ withCaptions=format!="site";
+ bool narrow=portrait||format=="vertical"||format=="square"||format=="feed";
+ logicalHeight=portrait||format=="vertical"?960:format=="feed"?675:540;
+ width=lround((narrow?540:960)*density);height=lround(logicalHeight*density);
  bool hero=code=="F1";
  if(hero)readMap();else if(code=="F2"||code=="F3")readRoad();
  FT_Init_FreeType(&lib);int k=0;
@@ -520,15 +577,15 @@ int main(int argc,char**argv){
  c=cairo_create(s);ptr options=cairo_font_options_create();
  cairo_font_options_set_hint_style(options,1);cairo_font_options_set_hint_metrics(options,1);
  cairo_set_font_options(c,options);cairo_font_options_destroy(options);
- cairo_set_line_join(c,1);
+ cairo_set_line_join(c,1);sc(density,density);
  if(argc==4&&string(argv[3])=="proof"){
   for(auto&shot:shots){
    for(auto i:{shot.first,shot.last-1}){
     render(i,hero);
-    cairo_surface_write_to_png(s,("testing/"+code+(portrait?"m":"")+"-"+shot.scene+(i==shot.first?"a":"z")+".png").c_str());
+    cairo_surface_write_to_png(s,("testing/"+code+"-"+format+"-"+shot.scene+(i==shot.first?"a":"z")+".png").c_str());
    }
    render((shot.first+shot.last)/2,hero);
-   cairo_surface_write_to_png(s,("proof/"+code+(portrait?"m":"")+"-"+shot.scene+".png").c_str());
+   cairo_surface_write_to_png(s,("proof/"+code+"-"+format+"-"+shot.scene+".png").c_str());
   }
  }else for(size_t i=0;i<timings.size();i++){
   render(i,hero);

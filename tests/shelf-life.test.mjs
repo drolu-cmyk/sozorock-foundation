@@ -92,8 +92,26 @@ test("the prebuilt page is user controlled, private and follows the copy rules",
 test("the poster ships without tool metadata", async () => {
   const bytes = await readFile(new URL("../public/media/shelf-life/shelf-life-poster.webp", import.meta.url));
   assert.equal(bytes.subarray(0, 4).toString("latin1"), "RIFF");
+  // Only the approved artist and rights owner may be in the EXIF directory.
+  const pos = bytes.indexOf("EXIF");
+  assert.ok(pos > 0);
+  const tiff = bytes.subarray(pos + 8, pos + 8 + bytes.readUInt32LE(pos + 4));
+  assert.equal(tiff.readUInt32BE(0), 0x4d4d002a);
+  const offset = tiff.readUInt32BE(4);
+  assert.equal(tiff.readUInt16BE(offset), 2);
+  const credits = new Map();
+  for (let i = 0; i < 2; i++) {
+    const field = offset + 2 + i * 12;
+    assert.equal(tiff.readUInt16BE(field + 2), 2);
+    const beg = tiff.readUInt32BE(field + 8);
+    const end = beg + tiff.readUInt32BE(field + 4) - 1;
+    credits.set(tiff.readUInt16BE(field), tiff.toString("ascii", beg, end));
+  }
+  assert.equal(tiff.readUInt32BE(offset + 26), 0);
+  assert.equal(credits.get(315), "Dr. Olu Adeyemo");
+  assert.equal(credits.get(33432), "The SozoRock Foundation");
   const body = bytes.toString("latin1").toLowerCase();
-  for (const marker of ["python", "pil", "claude", "anthropic", "ffmpeg", "exif", "xmp"]) assert.ok(!body.includes(marker), marker);
+  for (const marker of ["python", "pil", "claude", "anthropic", "ffmpeg", "xmp", "lavf", "lavc", "blender", "remotion", "codex"]) assert.ok(!body.includes(marker), marker);
 });
 
 test("the Research page links quietly to the Shelf-Life Test", async () => {

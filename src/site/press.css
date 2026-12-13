@@ -156,3 +156,28 @@ html:has(.press) {scroll-behavior:auto}
 @media (max-width:55rem) {
   .press .policy {display:flex;flex-direction:column;gap:3.5rem}
 }
+
+/* Keep the entire headline zone on the flat navy field. The footage carries
+   its own empty space. Poster and film use the very same image geometry. */
+.press .hero:has(.relief) {background:var(--relief-paper,var(--navy))}
+.press .relief {position:absolute;inset:0;z-index:-1;overflow:hidden}
+.press .relief :is(img,video) {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
+.press .relief video:not([data-playing]) {visibility:hidden}
+.press .hero .pause {z-index:1;min-height:44px;background:var(--cobalt);color:var(--white)}
+.press .hero .pause:hover,.press .hero .pause:focus-visible {color:var(--navy);background:var(--ice-2)}
+.press .film summary {cursor:pointer;min-height:44px;padding-block:.55rem;font:var(--label)}
+.press .film video::cue {color:white;background:var(--navy)}
+.press .film video:focus-visible {outline:3px solid var(--accent);outline-offset:4px}
+.press .outlook-reading>.film {margin-block:2.2rem}
+@media(max-width:55rem) {
+  .press .hero:has(.relief) {min-height:100svh}
+  .press .relief {position:relative;order:2;flex:1 0 min(82vw,24rem);margin-top:.375rem}
+  .press .relief :is(img,video) {top:50%;left:50%;bottom:auto;right:auto;transform:translate(-50%,-69%);height:auto;width:min(100%,32rem);aspect-ratio:9/16}
+  .press .hero .pause {bottom:.65rem;right:1rem;padding:.5rem 1rem}
+}
+@media(min-width:55.001rem) and (max-aspect-ratio:3/2) {
+  .press .relief :is(img,video) {object-position:60% center}
+}
+@media(max-width:55rem) and (max-height:47rem) {
+  .press .hero .pause {top:5rem;bottom:auto;right:var(--gutter);padding-inline:.75rem}
+}
