@@ -7,7 +7,7 @@ const ease=Easing.bezier(.35,0,.45,1)
 const curve=(t,a,b)=>interpolate(t,[a,b],[0,1],{easing:ease,extrapolateLeft:'clamp',extrapolateRight:'clamp'})
 // Balance each cue at a phrase boundary before breaking it into two lines.
 function cues(shot){
- const {start,end}=shot,words=shot.line.replaceAll('A I','AI').split(' ')
+ const {start,end}=shot,words=shot.line.split(' ')
  const score=Array(words.length+1).fill(1e6),next=[];score[words.length]=0
  for(let a=words.length-1;a>=0;a--)for(let b=a+1;b<=words.length;b++){
   const line=words.slice(a,b).join(' ')

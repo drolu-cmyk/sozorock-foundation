@@ -30,3 +30,23 @@ test("both opening crops have lightweight posters and video fallbacks", () => {
     }
   }
 });
+
+test("each audible film carries its own audio stream and English cues", () => {
+  for (const [key, film] of Object.entries(films)) {
+    const stem = root + "/media/films/" + key;
+    const mp4 = readFileSync(key === "foundation" ? root + "/media/foundation-film-1080.mp4" : stem + ".mp4");
+    assert.ok(mp4.includes("mp4a"), key);
+    assert.ok(readFileSync(stem + ".webm").includes("A_OPUS"), key);
+    const caption = readFileSync(stem + ".vtt", "utf8");
+    const cues = [...caption.matchAll(/^(\d+:\d\d:\d\d\.\d+) --> (\d+:\d\d:\d\d\.\d+)$/gm)];
+    const seconds = (t) => t.split(":").reduce((n, v) => 60 * n + Number(v), 0);
+    let last = 0;
+    assert.ok(cues.length);
+    for (const [, from, to] of cues) {
+      assert.ok(seconds(from) >= last && seconds(to) > seconds(from), key);
+      last = seconds(to);
+    }
+    assert.ok(last <= film.duration, key);
+    if (["foundation", "society"].includes(key)) assert.match(caption, /artificial intelligence/);
+  }
+});

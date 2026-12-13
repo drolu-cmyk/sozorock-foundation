@@ -8,7 +8,7 @@ export const films = {
       "Your appointment is Tuesday. So is your shift. And the person who usually drives you is working, too.",
       "That’s where SozoRock starts. We help people plan a ride, understand the cost and prepare for a visit with a licensed provider.",
       "Now think about the record behind that visit. Who can open it? Students work with mentors to test questions like that.",
-      "And if an AI system helps decide who gets an appointment, who can question the decision? Our forums start with the people it affects.",
+      "And if an artificial intelligence system helps decide who gets an appointment, who can question the decision? Our forums start with the people it affects.",
       "A ride, a protected record and a voice in the decision. When you’re trying to keep an appointment, all three matter.",
       "What gets in the way where you live? Bring that question to The SozoRock Foundation."
     ]
@@ -51,7 +51,7 @@ export const films = {
       "Did a person check the recommendation? Can you see what the system missed?",
       "And if something is wrong, how do you get someone to look again?",
       "SozoRock’s Who Decides? forums bring questions like these to students, educators, workers and people who use public services.",
-      "We ask where AI should help, where a person should decide and how people can challenge a result.",
+      "We ask where artificial intelligence should help, where a person should decide and how people can challenge a result.",
       "Which decision would you want explained? Bring your question to the next forum."
     ]
   },

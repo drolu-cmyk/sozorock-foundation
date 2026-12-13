@@ -29,9 +29,9 @@ def encode(name):
     tmp=f'tmp/{name}.mp4'
     path=Path('export/'+name+'.mp4')
     size=sizes[layout]
-    quality='23' if hero else '19'
+    quality='23' if hero else '18.5' if name in ('F5-wide','F7b-feed') else '19'
     with sp.Popen(['./cinema',key,layout],stdout=sp.PIPE) as anim:
-        # Preserve a silent 48 kHz stereo timeline while narration and licensed music are pending.
+        # Temporary audio keeps the intermediate picture compatible with the legacy encoder.
         sound=[] if hero else ['-f','lavfi','-i','anullsrc=channel_layout=stereo:sample_rate=48000:d='+str(seconds)]
         audio=['-an'] if hero else ['-map','1:a','-c:a','aac','-ar','48000','-b:a','128k','-flags:a','+bitexact']
         sp.run(ff+['-f','rawvideo','-pixel_format','bgra','-video_size',size,'-framerate','24','-i','pipe:0']+sound+

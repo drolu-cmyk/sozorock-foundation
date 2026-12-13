@@ -5,7 +5,7 @@ def webm(name):
     target=Path("web/"+name+".webm")
     hero=name.startswith("F1")
     scale=[] if hero else ['-vf','scale=1280:720:flags=lanczos']
-    # No sound is present until the licensed mix is supplied.
+    # The final mux adds the mastered mix after VP9 encoding.
     sp.run(ff+['-threads','2','-i',str(src),'-map','0:v:0','-an']+scale+
            ['-c:v','libvpx-vp9','-deadline','realtime','-cpu-used','6','-row-mt','1','-threads','3','-tile-columns','1',
             '-g','96','-crf','35' if hero else '31','-b:v','0','-map_metadata','-1','-fflags','+bitexact','-flags:v','+bitexact',

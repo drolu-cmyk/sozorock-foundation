@@ -20,24 +20,37 @@ Use `make prepare PYTHON=/usr/bin/python3` if the system interpreter supplies th
 
 The shot plan in scripts.json sets narration and picture timing for eight films. The homepage also has an independently framed portrait preview. It shows the headline and mark together for composition review. The website will use live text. Both research editions share the same camera and timing structure. The Shelf Life example is illustrative.
 
-Three.js prepares boundary geometry. Blender constructs the crossing and the vehicles. Remotion schedules camera progress, title placement and caption cues. The C++ renderer projects scene elements and composes the review frames. The captions spell AI in print and retain the spoken letters in the script.
+Three.js prepares boundary geometry. Blender constructs the crossing and the vehicles. Remotion schedules camera progress, title placement and caption cues. The C++ renderer projects scene elements and composes the review frames. The narration and captions say artificial intelligence in full. The program keeps its official name.
 
-The output directory render contains H.264 review videos, matching JPEG covers and WebVTT cues. Proofs carry visible captions to judge reading time without a voice track. Recheck caption timing when the narration arrives. The review commands only create previews. See the approved picture section for the production outputs.
+The output directory render contains H.264 review videos, matching JPEG covers and WebVTT cues. Proofs carry visible captions to judge reading time without a voice track. Final captions use measured phoneme durations. The review commands only create previews. See the production commands below.
 
 The renderer checks stream format, frame count, file size, the embedded cover and progressive playback order. The validator decodes each frame, checks cue text against the script, measures the two loop joins and tests for blank frames. Review visual continuity and legibility at two frames per second as a separate editorial pass.
 
-## Approved picture masters
+## Film sound and picture
 
-After preparing the project and building cinema, run these steps in this directory.
+These commands run outside the website in this directory. They leave the AI Lab class recording and the silent homepage loops alone. The seven other films have one computer generated American English storyteller and an original score arranged from orchestral recordings. There is no voice cloning or paid speech service.
+
+Start with the preparation and build commands above. For audio use an isolated Python 3.12 environment with the versions in sound-requirements.txt. Install ExifTool, curl and FFmpeg with AAC and Opus support. Only the input preparation step downloads audio resources. It verifies every SHA-256 digest before use.
 
 ```sh
+python3 prepare_sound.py
+python3 timing_model.py
+python3 record.py
+python3 align.py
+python3 mix.py F2 F3 F4 F5 F6 F7a F7b
+python3 stems.py
 python3 masters.py
 python3 compatibility.py
 python3 site_media.py
+python3 mux.py
+python3 verify.py
 ```
 
-The export folder holds clean wide H.264 masters, social cuts with visible captions, the two hero layouts and the existing Foundation download variant. The site uses a live headline over the text free loops. The standalone hero files include the headline and mark. The posters folder contains first frame JPEG covers and lightweight WebP versions. The web folder holds VP9 versions.
+The timing pass exposes the model's native phoneme lengths without changing its weights. Edit the cue sheet in align.py for sentence pauses or changes to speech timing. Keep one take for each scene. The same captions drive the website and social layouts. Rebuilding the preliminary motion timeline resets the cues, so always run the alignment pass after motion preparation.
 
-Each narrator slot is silent until a licensed mix is supplied. No hero audio is present. The website uses separate WebVTT captions. Check the caption timing again when the storyteller and music are recorded. The site and social media should use separate mixes when platform loudness requirements differ.
+The media directory contains the finished 36 H.264 and seven VP9 files with sound. The silent homepage files remain in export and web. The posters directory holds JPEG covers and WebP posters. The render directory holds the seven English WebVTT tracks. Stems contains aligned 48 kHz lossless recordings of the voice, music and effects. Duplicate the centered mono voice into the left and right channels at unity gain to reconstruct the master. Scripts do not upload or deploy the results.
 
-The higher resolution shots reuse the approved camera paths and project the scene into each aspect ratio. The scripts never contact a distribution service or write to the public site. The media in the parent site is a reviewed copy.
+### Sources
+
+* [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M) with the [ONNX export](https://github.com/thewh1teagle/kokoro-onnx) and public voice presets. The model carries the Apache 2.0 license. The local voice blend and pacing appear in record.py.
+* [Versilian Studios Community Sample Library](https://github.com/sgossner/VSCO-2-CE) under CC0. The manifest pins the recordings to a single revision. The score, timing, acoustic processing and effects are in music.py, chamber.py and mix.py.
