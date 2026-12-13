@@ -61,3 +61,73 @@ html:has(.press) {scroll-behavior:auto}
  .press .flows .grid+.grid {margin-top:3rem}
  .press .hero-crossing .art {margin-top:0}
 }
+
+.press .volume {width:min(100%,21rem);height:auto;margin-inline:auto;object-fit:contain}
+.press .opening .volume {width:min(100%,46svh,25rem)}
+.press .issue {max-width:var(--measure);padding-top:2rem}
+.press .reader .outlook-reading {margin-inline:auto;width:min(66ch,100% - 2 * var(--gutter));padding-block:var(--space)}
+.press .outlook-reading :where(section,.outlook-exhibit,.outlook-download) {margin-block:4.25rem}
+.press .outlook-reading :is(h2,h3,p,dl,ul,.outlook-tools) {margin-bottom:1.35rem}
+.press .outlook-reading h3:not(:first-child) {margin-top:2.5rem}
+.press .outlook-reading .outlook-exhibit h3 {font:var(--h2)}
+.press .outlook-reading .outlook-exhibit {width:min(56rem,100vw - 2 * var(--gutter));position:relative;left:50%;transform:translateX(-50%);background-color:var(--ice);padding:clamp(1.2rem,4vw,3.25rem)}
+.press .outlook-reading .outlook-exhibit p {margin-bottom:0}
+.press .outlook-source,.press .outlook-exhibit-mark,.press .outlook-label,.press .outlook-copy [role=status],.press .outlook-tool-status,.press .review-sources {font:var(--small);color:var(--secondary)}
+.press .outlook-reading .outlook-source p {margin:.45rem 0}
+.press .outlook-source a,.press .review-sources a {text-decoration:underline}
+.press .outlook-exhibit .series {gap:1.25rem}
+.press .outlook-exhibit .series svg {height:1.125rem}
+.press .outlook-exhibit .series .measure span {font:var(--label)}
+.press .outlook-exhibit .outlook-source {margin-top:1.25rem}
+.press .outlook-table {overflow:auto;max-width:100%;padding:.5rem 0}
+.press .outlook-table table {min-width:29rem;background:var(--white)}
+.press .outlook-table tbody tr:nth-child(odd) {background:var(--ice-2)}
+.press .outlook-table :is(td,th):last-child {white-space:normal;text-align:left}
+.press .review-ref {vertical-align:baseline;position:relative;bottom:.25em;font:var(--small);padding-inline:.18rem}
+.press .outlook-reading ul {list-style:none;padding:0}
+.press .outlook-reading li+li {margin-top:1.25rem}
+.press .outlook-watch li {display:flex;gap:.65rem;flex-wrap:wrap;justify-content:space-between}
+.press .outlook-watch li span:last-child {font:var(--small)}
+.press .outlook-reading dt {font:var(--label);color:var(--cobalt);margin-block:1.5rem .5rem}
+.press .outlook-reading .chronology>div {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1rem;align-items:baseline;margin-bottom:1.5rem}
+.press .outlook-reading .chronology dt {margin:0}
+.press .outlook-tools,.press .outlook-citation-links,.press .ns-actions {display:flex;align-items:center;gap:1.3rem;flex-wrap:wrap}
+.press .outlook-tool-wrap {position:relative}
+.press :is(.outlook-tools,.outlook-copy) button {min-height:2.75rem;font:var(--label);color:var(--accent);text-decoration:underline;text-underline-offset:.25em}
+.press .outlook-share-menu {display:grid;position:absolute;top:100%;z-index:2;min-width:12rem;padding:1rem;background:var(--ice-2)}
+.press .outlook-share-menu>* {text-align:left;font:var(--label);padding:.7rem}
+.press .outlook-copy [role=status] {margin-inline-start:1rem}
+.press .fields :is(.access-optional-details,.access-privacy,.access-submit,.publication-access-form>label) {grid-column:1/-1}
+.press .access-optional-details label {margin-top:1.5rem}
+.press .fields .access-privacy,.press .fields .field-error,.press .fields .access-optional-details p {font:var(--small)}
+.press .fields [aria-invalid="true"] {outline:3px solid var(--royal);outline-offset:0}
+.press .fields [aria-invalid="true"]:focus {outline-offset:.25rem}
+.press .fields .access-submit {background:var(--cobalt);border-radius:2rem;font:var(--label);color:var(--white);min-height:3.5rem;padding:.75rem 1.75rem;justify-self:start}
+.press .comparison {margin-block:4rem;align-items:start}
+.press .comparison>div:first-child {grid-column:1/7}
+.press .comparison>div+div {grid-column:8/13}
+.press .slider input {width:100%;min-height:2.75rem;accent-color:var(--cobalt);padding:0;margin:0;cursor:pointer}
+.press .slider label {font:var(--label)}
+.press .slider strong {font:var(--label)}
+.press .slider .measure {align-items:start}
+.press .audience {display:flex;gap:.75rem;flex-wrap:wrap}
+.press .audience button {font:var(--label);border-radius:2rem;background:var(--ice);color:var(--navy);padding:.85rem 1.4rem}
+.press .audience button:is([aria-pressed=true],:hover) {background:var(--cobalt);color:var(--white)}
+.press .period svg {color:var(--accent);height:1.25rem;margin-top:.65rem}
+.press .dark .period svg {color:var(--chart-2)}
+.press .advice {background:var(--ice);padding:clamp(1.5rem,5vw,4rem)}
+@media(max-width:55rem){
+ .press .comparison {display:flex;flex-direction:column;gap:3rem;align-items:stretch}
+ .press .opening .volume {max-height:20rem;max-width:15rem;margin:0}
+ .press .outlook-reading .outlook-exhibit {position:static;transform:none;width:100%}
+ .press .outlook-reading .chronology>div {display:block}
+ .press .outlook-reading .chronology dt {margin-bottom:.5rem}
+ .press .outlook-table table {min-width:25rem}
+}
+@media print{
+ .press :is(.head,.footer,.motion-switch,.subscription,.outlook-tools,.outlook-citation-links,.actions,.action) {display:none}
+ .press .opening>.grid {min-height:0;padding-block:2rem}
+ .press :is(.dark,.blue) {--paper:white;--copy:var(--ink);--heading:var(--navy);--accent:var(--cobalt);--secondary:var(--ink)}
+ .press .outlook-reading .outlook-exhibit {transform:none;position:static;width:100%;break-inside:avoid}
+ .press .outlook-table {overflow:visible}
+}

@@ -72,15 +72,15 @@ test('research records and access keep citations, delivery essentials and separa
   assert.doesNotMatch(access,/href="[^"<>]*\.pdf(?:["?])/i);
  }
 });
-test('a complete abstract and correct author metadata precede PDF access on every report',()=>{
+test('every volume identifies its author, scope and verification requirement before requesting access',()=>{
  for(const [slug] of publicationAccessMappings){
   const report=publications.find(p=>p.slug===slug);
   const html=page('publication/'+slug);
   const title=html.indexOf(`id="pub-title"`);
-  const abstract=html.indexOf('class="ns-abstract"');
-  const access=html.indexOf('Continue to free PDF');
-  const cover=html.indexOf('class="ns-panel p-ice ns-publication-cover"');
-  assert.ok(title>=0 && title<abstract && abstract<access && access<cover,slug);
+  const abstract=html.indexOf('class="ns-abstract stack"');
+  const access=html.indexOf('Request the PDF');
+  const cover=html.indexOf('class="volume"');
+  assert.ok(title>=0 && title<access && access<cover && cover<abstract,slug);
   assert.ok(html.includes(report.bibliographicTitle),slug);
   assert.ok(html.includes(report.abstract),slug);
   assert.match(html,/<meta name="citation_author" content="Adeyemo, Oluwabiyi"/);

@@ -10,51 +10,30 @@ export const LIMITS = {
 
 export const AUDIENCES = {
   you: {
-    label: "You",
-    example: "Health record",
-    secret: 50,
-    switchYears: 3,
-    secretHelp: "Count from today. A health record stays personal for the rest of your life.",
-    switchHelp: "This is the time your bank, doctor and apps need to upgrade.",
-    actionsTitle: "What you can do now",
-    actions: [
-      "Ignore any text, email or call about a ‘quantum upgrade.’ Open your bank or provider app directly.",
-      "Turn on automatic updates on your phone and computer; the new locks arrive through updates.",
-      "Ask your bank, insurer and health portal when they will support post-quantum encryption.",
-    ],
+    label: "You", example: "A health record", secret: 50, switchYears: 3,
+    secretHelp: "Think about how long a record could affect you.",
+    switchHelp: "Consider the time a provider might need to update its systems.",
+    actionsTitle: "Ask who protects your records",
+    actions: ["Ask your bank or health provider how it protects records that need to stay private for many years.", "Use its usual contact information if a message asks you to install an update."],
   },
   business: {
-    label: "Business",
-    example: "Trade secret or customer data",
-    secret: 20,
-    switchYears: 5,
-    secretHelp: "Count from today. Trade secrets and customer data can stay valuable for decades.",
-    switchHelp: "This is the time to find, test and replace encryption across your systems and vendors.",
-    actionsTitle: "What your business can do now",
-    actions: [
-      "List where encryption protects your data: websites, VPNs, payments, backups, software signing.",
-      "Ask every vendor for its post-quantum date; CISA publishes the questions to use.",
-      "Protect the longest-lived data first: contracts, customer records, product plans.",
-    ],
+    label: "Business", example: "A trade secret", secret: 20, switchYears: 5,
+    secretHelp: "Use the time a business record might retain its value.",
+    switchHelp: "Include planning, testing and work with suppliers.",
+    actionsTitle: "Start with the longest commitments",
+    actions: ["Identify the records that must stay private the longest.", "Ask suppliers how long they expect a change in encryption to take."],
   },
   government: {
-    label: "Government",
-    example: "Classified or citizen records",
-    secret: 25,
-    switchYears: 7,
-    secretHelp: "Count from today. Classified and citizen records are often protected for 25 years or more.",
-    switchHelp: "This is the time to find, fund and replace encryption across agency systems and contracts.",
-    actionsTitle: "What government can do now",
-    actions: [
-      "Inventory vulnerable cryptography and fund the work against the December 31, 2030 federal deadline.",
-      "Train staff every quarter, not once a year; the threat moves as AI moves.",
-      "Require post-quantum readiness in every new procurement.",
-    ],
+    label: "Government", example: "A resident’s record", secret: 25, switchYears: 7,
+    secretHelp: "Consider how long the agency needs to protect the record.",
+    switchHelp: "Include approvals, funding, procurement and testing.",
+    actionsTitle: "Plan around the people in the records",
+    actions: ["Ask records managers and service owners to agree on confidentiality periods.", "Compare those periods with the time needed to fund and test changes."],
   },
 };
 
 export const years = (value) => `${value} ${value === 1 ? "year" : "years"}`;
-export const secretLabel = (value) => (value >= LIMITS.secret.max ? "Lifetime" : years(value));
+export const secretLabel = (value) => (years(value));
 
 const clamp = (value, { min, max }) => Math.min(max, Math.max(min, Math.round(Number(value) || min)));
 
@@ -74,9 +53,9 @@ export function shelfLife({ secret, switchYears, qDay }) {
     need,
     margin,
     verdict,
-    title: { exposed: "Exposed today", close: "Cutting it close", inside: "Inside your margin" }[verdict],
+    title: margin === 0 ? "No margin" : { exposed: "Time shortfall", close: "Cutting it close", inside: "Inside your margin" }[verdict],
     value: Math.abs(margin),
-    unit: margin < 0 ? `${margin === -1 ? "year" : "years"} of exposure after Q-Day` : `${margin === 1 ? "year" : "years"} of margin`,
+    unit: margin < 0 ? `${margin === -1 ? "year" : "years"} short` : `${margin === 1 ? "year" : "years"} of margin`,
     bar: {
       protectedPct: pct(Math.min(need, q)),
       exposedPct: pct(Math.max(0, need - q)),

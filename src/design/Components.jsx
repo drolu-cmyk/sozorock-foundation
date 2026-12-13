@@ -77,7 +77,7 @@ export function Hero({ title, intro, eyebrow, action, art, alt, children, loop }
 }
 
 export function Source({ href, children }) {
-  return <p className="small">{href ? <a href={href}>{children}</a> : children}</p>;
+  return <p className="small">{href ? <a href={href} rel="noopener">{children}</a> : children}</p>;
 }
 
 export function Stat({ value, children, source }) {

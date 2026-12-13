@@ -20,7 +20,7 @@ test("the newest outlook leads and every edition keeps its own page", () => {
     for (const n of Object.keys(o.exhibits)) assert.ok(existsSync(`public${o.assetBase}/exhibit-${n}.svg`), `${o.slug} exhibit ${n}`);
   }
   const october = readFileSync(`dist/client${economicOutlooks[1].path}.html`, "utf8");
-  assert.ok(october.includes("Download the nine-page report"));
+  assert.ok(october.includes("Request the report"));
   assert.ok(october.includes(`href="${economicOutlooks[1].accessPath}"`));
   assert.ok(october.includes("Free PDF with email verification."));
   assert.ok(!october.includes(outlook.publicPdf));
@@ -50,7 +50,7 @@ test("December article is crawlable, citable, and opens the approved full report
   }
   for (const section of outlook.article.sections) assert.ok(html.includes(section.heading));
   assert.equal((html.match(/<table>/g) || []).length, tableCount(outlook));
-  assert.ok(html.includes("Read the 18-page report"));
+  assert.ok(html.includes("Open the report"));
   assert.ok(html.includes(outlook.article.outlook_heading));
   assert.doesNotMatch(html, /nine-page|Nine pages|October 2027/);
   assert.match(html, new RegExp(`property="og:title" content="${outlook.shareTitle}"`));

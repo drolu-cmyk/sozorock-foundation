@@ -56,8 +56,14 @@ const routeSeo = {
     description: "Free weekly AI sessions for individuals and platform neutral AI enablement, train the trainer programs and AI governance for mission driven organizations.",
     pageType: "WebPage",
   },
+  "/security-review": {
+    title: "SozoRock Security Review | The SozoRock Foundation",
+    description: "Cybersecurity research for leaders responsible for public services, institutional readiness and public trust.",
+    pageType: "CollectionPage",
+    image: SITE_ORIGIN + "/media/security-review/no-1/social-card.png",
+  },
   "/publications": {
-    title: "Publications | The SozoRock Foundation",
+    title: "Research & Publications | The SozoRock Foundation",
     description: "Browse permanent public-interest publication records on health systems assurance, governance, health access and rural equity.",
     pageType: "CollectionPage",
   },
@@ -133,6 +139,7 @@ const routeKeywords = {
   "/platforms/institute": ["public-interest research", "governance research", "health systems assurance", "public decisions", "rural institutions", "SozoRock Global Institute"],
   "/platforms/health": ["health access", "place intelligence", "community health evidence", "rural health", "SozoRock Health"],
   "/platforms/ai-lab": ["free AI classes", "AI enablement", "AI for nonprofits", "train the trainer", "AI governance", "AI agents", "SozoRock AI Lab"],
+  "/security-review": ["cybersecurity", "institutional readiness", "public trust"],
   "/publications": ["health systems publications", "governance research", "rural governance research", "health equity research", "public-interest reports"],
   "/insights": ["health access insights", "public systems", "county evidence", "applied AI insights"],
   "/events": ["public-interest briefings", "health-access roundtables", "community deliberation", "AI and society events", "SozoRock events"],
@@ -224,7 +231,7 @@ const personFor = (name) => (/Adeyemo/u.test(name) ? { ...OLU_PERSON, worksFor: 
 
 function publicationSchema(publication, canonicalUrl) {
   return {
-    "@type": "Report",
+    "@type": publication.kind ? ["Report", "Article"] : ["Report", "ScholarlyArticle"],
     "@id": `${canonicalUrl}/#report`,
     name: publication.bibliographicTitle || `${publication.title}, ${publication.volume}`,
     alternateName: publication.subtitle,
