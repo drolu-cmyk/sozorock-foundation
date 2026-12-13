@@ -99,7 +99,7 @@ export function WorkforcePage() {
       intro={<p>Security practitioners named AI and cloud security among the skills their teams need. A university can build a project around one of those needs and set the academic requirements.</p>}>
       <DataExhibit title="AI led the skills practitioners named" subject="Selected needs reported by cybersecurity professionals"
         rows={[["AI",41],["Cloud security",36],["Risk assessment",29],["Application security",28],["Governance, risk and compliance",27],["Security engineering",27]].map(([label, percent]) => ({ label, percent, period: "2025 survey" }))}
-        publisher="ISC2 Cybersecurity Workforce Study, December 2025. Selected responses from cybersecurity professionals. Respondents could choose multiple skills."
+        publisher="ISC2 Cybersecurity Workforce Study, December 2025. The study included 16,029 practitioners and decision makers. The chart shows selected skills."
         href="https://www.isc2.org/Insights/2025/12/2025-ISC2-Cybersecurity-Workforce-Study" />
     </Spread>
     <Participation />

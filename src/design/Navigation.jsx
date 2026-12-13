@@ -49,7 +49,7 @@ export function Footer() {
       ["Health Access", "/platforms/health"], ["Workforce Capacity", "/workforce"], ["AI & Society", "/ai-society"], ["SozoRock AI Lab", "/platforms/ai-lab"],
     ]} /></nav>
     <nav aria-label="Research and events"><strong>Research and events</strong><Links items={[
-      ["Publications", "/publications"], ["Security Review", "/publication/security-review-no-1"], ["Shelf Life Test", "/shelf-life"], ["Events", "/events"],
+      ["Publications", "/publications"], ["Security Review", "/security-review"], ["Shelf Life Test", "/shelf-life"], ["Events", "/events"],
     ]} /></nav>
     <nav aria-label="About"><strong>About</strong><Links items={[
       ["Foundation", "/about"], ["Leadership", "/leadership"], ["Partner with us", "/partner"], ["Contact", "/contact"],

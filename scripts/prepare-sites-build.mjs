@@ -155,6 +155,8 @@ async function routeHtml(route) {
 writeFileSync(index, await routeHtml("/"));
 // The guide is a standalone preview entry, outside the permanent production routes.
 writeFileSync(path.join(dist, "client", "design.html"), await routeHtml("/design"));
+// Keep the series available for page review. Only routed pages enter the sitemap.
+writeFileSync(path.join(dist, "client", "security-review.html"), await routeHtml("/security-review"));
 
 let notFoundHtml = await routeHtml("/__not-found");
 notFoundHtml = upsertMeta(notFoundHtml, "name", "robots", "noindex, follow, noarchive");
@@ -166,6 +168,19 @@ for (const route of permanentRoutes) {
   mkdirSync(path.dirname(routeFile), { recursive: true });
   writeFileSync(routeFile, await routeHtml(route));
 }
+
+// Preserve reviewed video data and publication dates. The route list and the
+// robots directives determine which records belong in the generated sitemap.
+const originalMap = readFileSync(path.join(root, "public", "sitemap.xml"), "utf8");
+const records = new Map([...originalMap.matchAll(/<url><loc>([^<]+)<\/loc>[\s\S]*?<\/url>/gu)].map(([xml, loc]) => [loc, xml]));
+const urls = ["/", ...permanentRoutes].map(getSeoForPath).filter(seo => !seo.robots.includes("noindex")).map(seo => {
+  const loc = seo.canonicalUrl + (seo.canonicalUrl === "https://www.sozorockfoundation.org" ? "/" : "");
+  return records.get(loc) || `<url><loc>${loc}</loc></url>`;
+});
+const rootTag = originalMap.match(/<urlset[^>]*>/u)[0];
+writeFileSync(path.join(dist, "client", "sitemap.xml"), [
+  '<?xml version="1.0" encoding="UTF-8"?>', rootTag, ...urls.map(url => "  " + url), "</urlset>", "",
+].join("\n"));
 
 console.log(`Prepared CloudFront build with ${permanentRoutes.length} crawler-ready route entries and the dynamic React runtime.`);
 

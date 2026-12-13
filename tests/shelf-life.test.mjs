@@ -23,7 +23,7 @@ test("the Shelf-Life Test is a permanent route with a permanent redirect from /s
   const build = await read("../scripts/prepare-sites-build.mjs");
   assert.match(build, /"\/shelf-life",/u);
   const app = await read("../src/App.jsx");
-  assert.match(app, /"\/shelf-life": ShelfLifePage/u);
+  assert.match(await read("../src/screens.jsx"), /key === "\/shelf-life"/u);
   assert.match(app, /"\/shelf-life-test": "\/shelf-life"/u);
 });
 
@@ -67,6 +67,7 @@ test("Mosca's inequality drives the verdict", () => {
   assert.equal(shelfLife({ secret: 2, switchYears: 2, qDay: 5 }).title, "Cutting it close");
   assert.equal(shelfLife({ secret: 1, switchYears: 1, qDay: 5 }).verdict, "close");
   assert.equal(shelfLife({ secret: 1, switchYears: 1, qDay: 6 }).title, "Inside your margin");
+  assert.equal(shelfLife({ secret: 3, switchYears: 2, qDay: 5 }).title, "No margin");
   const bar = shelfLife({ secret: 20, switchYears: 5, qDay: 8 }).bar;
   assert.equal(bar.protectedPct + bar.exposedPct, 100);
   assert.deepEqual([AUDIENCES.you.secret, AUDIENCES.you.switchYears, AUDIENCES.business.secret, AUDIENCES.business.switchYears, AUDIENCES.government.secret, AUDIENCES.government.switchYears], [50, 3, 20, 5, 25, 7]);
@@ -75,23 +76,15 @@ test("Mosca's inequality drives the verdict", () => {
 test("the prebuilt page is user controlled, private and follows the copy rules", async () => {
   const html = await read("../dist/client/shelf-life.html");
   assert.equal((html.match(/<h1[ >]/gu) || []).length, 1);
-  const video = html.match(/<video[^>]*>/u)?.[0] || "";
-  assert.match(video, /controls/u);
-  assert.match(video, /preload="none"/u);
-  assert.match(video, /playsinline/iu);
-  assert.match(video, /aria-label="/u);
-  assert.match(video, /poster="\/media\/shelf-life\/shelf-life-poster\.webp"/u);
-  assert.doesNotMatch(video, /autoplay/iu);
-  assert.match(html, /<source src="\/media\/shelf-life\/shelf-life-4x5\.mp4" type="video\/mp4"/u);
-  assert.match(html, /<track kind="captions" src="\/media\/shelf-life\/shelf-life-4x5\.en\.vtt"/u);
-  assert.ok(existsSync(new URL("../public/media/shelf-life/shelf-life-4x5.mp4", import.meta.url)));
+  assert.doesNotMatch(html, /shelf-life-4x5\.mp4/u);
+  assert.match(html, /href="#shelf-life-test"/u);
   assert.equal((html.match(/aria-pressed="/gu) || []).length, 3);
   assert.equal((html.match(/type="range"/gu) || []).length, 3);
   const testSection = html.slice(html.indexOf('id="shelf-life-test"'), html.indexOf('id="shelf-life-why-title"'));
   assert.ok(testSection.length > 0);
   assert.doesNotMatch(testSection, /<form|fetch\(|localStorage/u);
   const text = visible(html);
-  for (const phrase of ["Is your data already exposed?", "Your answers never leave your browser.", "Exposed today", "Based on Mosca’s inequality", "Dr. Oluwabiyi Adeyemo", "Director of Strategic Initiatives", "Get the Briefing", "Watch the 75 second explainer"]) assert.ok(text.includes(phrase), phrase);
+  for (const phrase of ["How long must your data stay private?", "Your answers never leave your browser.", "Time shortfall", "Based on Mosca’s inequality", "Dr. Oluwabiyi Adeyemo", "Director of Strategic Initiatives", "Get the Briefing"]) assert.ok(text.includes(phrase), phrase);
   assert.doesNotMatch(text, /—|–|\bnote\b|Proposed/iu);
   for (const [, attributes] of html.matchAll(/<a([^>]*href="https?:[^"]*"[^>]*)>/gu)) assert.match(attributes, /rel="noopener"/u);
 });

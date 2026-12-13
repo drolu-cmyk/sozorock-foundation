@@ -13,6 +13,15 @@ export async function screen(path) {
     const Program = programRoutes[key];
     return <Frame><Program /></Frame>;
   }
+  if (key === "/shelf-life") {
+    const { ShelfLifePage } = await import("./site/shelf-life");
+    return <Frame><ShelfLifePage /></Frame>;
+  }
+  if (key === "/publications" || key === "/security-review" || key.startsWith("/publication/")) {
+    const { researchScreen } = await import("./site/research");
+    const content = researchScreen(key);
+    if (content) return <Frame>{content}</Frame>;
+  }
   const { App } = await import("./App");
   return <App initialPath={key} />;
 }

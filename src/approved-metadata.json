@@ -23,8 +23,12 @@
     "title": "SozoRock AI Lab | Free Practical AI Skills in Albany, NY",
     "description": "Free, hands on AI learning for any background. Tuesdays at 6:30 pm in Albany, New York State. Register on the SozoRock AI Lab site."
   },
+  "/security-review": {
+    "title": "SozoRock Security Review | The SozoRock Foundation",
+    "description": "Cybersecurity research for leaders responsible for public services, institutional readiness and public trust."
+  },
   "/publications": {
-    "title": "Research & Publications | SozoRock Global Institute",
+    "title": "Research & Publications | The SozoRock Foundation",
     "description": "Economic outlooks and research on health access, workforce capacity, governance, and accountable services, with free verified publication access."
   },
   "/publication/hsa-v1-2026": {
