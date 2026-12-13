@@ -42,13 +42,13 @@ test('approved pages retain the core programs and claim boundaries',()=>{
   const work=visible(page('platforms'));
   for(const term of ['Start with what your community needs','Health Equity Hubs','Primary Care Access Program','Nike Oye','Jordan Hare','Anthony Abraham','Dr. Oluwabiyi Adeyemo','Funding never buys a conclusion.']) assert.ok(work.includes(term),term);
   const health=visible(page('platforms/health'));
-  for(const term of ['libraries, community centers and homes','Library Health Equity Hub','Community Health Equity Hub','Home Health Equity Hub','Health Access Day','Clinical care remains with the licensed provider.','Membership is not health insurance.','2025 Health Equity Roundtable in Western New York, New York State','a public health director reported 12,000 residents per primary care clinician','The Foundation has not independently verified the ratio.']) assert.ok(health.includes(term),term);
+  for(const term of ['libraries, community centers and homes','Library Health Equity Hub','Community Health Equity Hub','Home Health Equity Hub','Health Access Day','Clinical care remains with the licensed provider.','Membership is not health insurance.','Residents per primary care physician','Orleans County, New York State','Genesee County, New York State','Community Health Assessment, 2025 to 2030, pages 41 and 98.']) assert.ok(health.includes(term),term);
   const support=visible(page('support'));
   for(const term of ['Clinical care remains with the licensed provider.','Membership is not health insurance.']) assert.ok(support.includes(term),term);
   const events=visible(page('events'));
   assert.doesNotMatch(events,/industry, county and academic leaders|providers, public health, educators and communities/i);
   assert.doesNotMatch(home,/12 months|two hours|founder/i);
-  for(const term of ['Western New York preplanning roundtable','Dates are announced as they are confirmed.','Date to be announced','2025 Health Equity Roundtable in Western New York, New York State','a public health director reported 12,000 residents per primary care clinician','The Foundation has not independently verified the ratio.']) assert.ok(events.includes(term),term);
+  for(const term of ['Western New York, New York State planning roundtable','Dates are announced as they are confirmed.','Date to be announced','Residents per primary care physician','Orleans County, New York State','Genesee County, New York State','Community Health Assessment, 2025 to 2030, pages 41 and 98.']) assert.ok(events.includes(term),term);
 });
 test('all approved routes have one heading, unique canonical metadata, and working internal destinations',()=>{
  const paths=JSON.parse(readFileSync('src/approved-metadata.json','utf8'));
@@ -94,7 +94,13 @@ test('navigation, footer and forms retain accessible actions and legal identity'
  const html=page(''), chrome=readFileSync('src/design/Navigation.jsx','utf8');
  for(const label of ['Our Work','Research','Events','About','Subscribe','Support','Support our work','Partner with us','Contact','Leadership','Privacy Policy','Terms of Use','Accessibility','Nondiscrimination','Standards','EIN 39-4736725','501(c)(3)']) assert.ok(html.includes(label),label);
  assert.match(chrome,/showModal\(\)/);assert.match(chrome,/onClose=/);assert.match(chrome,/document\.body\.style\.overflow = "hidden"/);
- for(const route of ['support','partner','contact']){const form=page(route);for(const name of ['firstName','lastName','email','organization','jobTitle','subject','message'])assert.ok(form.includes(`name="${name}"`),route+' '+name);}
+ for(const route of ['support','partner']){const form=page(route);for(const name of ['firstName','lastName','email','organization','jobTitle','subject','message'])assert.ok(form.includes(`name="${name}"`),route+' '+name);}
+});
+test('the contact page prepares a five field email with an explicit privacy disclosure',()=>{
+ const main=page('contact').match(/<main[\s\S]*?<\/main>/u)[0];
+ assert.deepEqual([...main.matchAll(/<(?:input|select|textarea)\b[^>]*\bname="([^"]+)"/gu)].map(m=>m[1]),['name','email','organization','interest','message']);
+ assert.match(main,/Open email app/);assert.match(main,/mailto:contact@sozorockfoundation.org/);
+ assert.match(main,/href="\/privacy"/);assert.match(main,/<fieldset disabled/);
 });
 test('proposed convenings do not claim scheduled events and show public participation',()=>{
  const html=page('ai-society');assert.match(html,/Who Decides\?/);assert.match(html,/name="perspective"/);

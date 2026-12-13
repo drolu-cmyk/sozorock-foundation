@@ -1,9 +1,18 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Action, Reveal, Still } from "../design/Components";
 import { Header, Footer } from "../design/Navigation";
 import { BriefingForm } from "../BriefingForm";
 
 export function Frame({ children }) {
+  const newsletter = useRef(null);
+  useEffect(() => {
+    function openBriefing() {
+      if (window.location.hash === "#briefing" && newsletter.current) newsletter.current.open = true;
+    }
+    openBriefing();
+    window.addEventListener("hashchange", openBriefing);
+    return () => window.removeEventListener("hashchange", openBriefing);
+  }, []);
   const [reduced, reduce] = useState(false);
   const [paused, pause] = useState(false);
   useEffect(() => {
@@ -23,7 +32,7 @@ export function Frame({ children }) {
       </div>}
       <div className="endpaper">
       <aside className="wrap subscription" id="briefing" aria-label="Newsletter">
-        <details>
+        <details ref={newsletter}>
           <summary>Subscribe to The SozoRock Briefing</summary>
           <div className="grid">
             <h2>Get research and events by email</h2>

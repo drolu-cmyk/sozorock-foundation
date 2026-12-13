@@ -31,7 +31,10 @@ html:has(.press) {scroll-behavior:auto}
 .press .dark .terms svg {color:var(--chart-2)}
 .press .ns-fig {margin:0;color:var(--ink);background:var(--ice);padding:clamp(1.65rem,4vw,4rem)}
 .press .ns-fig .ns-eyebrow {font:var(--label);margin:0 0 1.35rem;color:var(--cobalt)}
-.press .ns-fig .line {font:var(--h3)}
+.press .county-value p {display:flex;justify-content:space-between;align-items:baseline;gap:.4rem;flex-wrap:wrap;font:var(--small)}
+.press .county-value strong {font:var(--h3)}
+.press .county-value svg {height:1.125rem;color:var(--cobalt);margin-top:.5rem}
+.press .county-value+.county-value svg {color:var(--royal)}
 .press .ns-fig .ns-src {font:var(--small);color:var(--muted)}
 .press .reading {max-width:24rem; margin-inline:auto}
 .press .reading img {width:100%;max-height:22rem;object-fit:contain;background:var(--cobalt);padding:1rem}
@@ -130,4 +133,26 @@ html:has(.press) {scroll-behavior:auto}
  .press :is(.dark,.blue) {--paper:white;--copy:var(--ink);--heading:var(--navy);--accent:var(--cobalt);--secondary:var(--ink)}
  .press .outlook-reading .outlook-exhibit {transform:none;position:static;width:100%;break-inside:avoid}
  .press .outlook-table {overflow:visible}
+}
+
+.press .directory,.press .policy nav {display:flex;flex-direction:column;align-items:start;gap:1.15rem}
+.press .directory a {font:var(--h3);text-decoration:none}
+.press .directory a:hover {text-decoration:underline}
+.press .portrait {width:min(100%,24rem);height:auto;margin-inline:auto;object-fit:contain}
+.press .budget svg {display:block;width:100%;color:var(--cobalt)}
+.press .months {display:flex;gap:.5rem}
+.press .months p {text-align:center;flex:1;background:var(--white);padding-block:1.25rem;font:var(--small)}
+.press .months strong {display:block;color:var(--cobalt);font:var(--h2)}
+.press .giving div {display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-block:.75rem}
+.press .giving dd {font:var(--h3);color:var(--cobalt)}
+.press .policy {align-items:start}
+.press .policy nav {grid-column:1/5}
+.press .policy>div {grid-column:5/13;max-width:var(--measure)}
+.press .policy section {margin-bottom:3.5rem;scroll-margin-top:2rem}
+.press .policy h2 {font:var(--h3)}
+.press .policy section:last-child {margin-bottom:0}
+.press .policy>div>p {margin-top:1.5rem}
+.press .fields fieldset {width:100%}
+@media (max-width:55rem) {
+  .press .policy {display:flex;flex-direction:column;gap:3.5rem}
 }

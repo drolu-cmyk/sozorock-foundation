@@ -50,10 +50,7 @@ function Exhibit({ outlook, number, label }) {
 }
 
 function AuthorProfile({ outlook }) {
-  if (!outlook.authorProfile) return <p><Link href="/leadership">{outlook.author}</Link> is {outlook.role} at The SozoRock Foundation, where he leads the Foundation's research and its Workforce Capacity and AI & Society programs.</p>;
-  return outlook.authorProfile.split(/\n\s*\n/).map((paragraph, i) => i === 0 && paragraph.startsWith(outlook.author)
-    ? <p key={i}><Link href="/leadership">{outlook.author}</Link>{paragraph.slice(outlook.author.length)}</p>
-    : <p key={i}>{paragraph}</p>);
+  return <p><Link href="/leadership">{outlook.author}</Link> is {outlook.role} at The SozoRock Foundation. He leads research, policy, technology and program development.</p>;
 }
 
 // Share and print controls in the publication's tool row; the share menu follows the menu-button pattern.

@@ -61,13 +61,19 @@ export function Tile({ href, label, title, sub, tone = "", className = "", child
 }
 
 export function RoundtableAccount() {
-  return <figure className="ns-fig">
-    <p className="ns-eyebrow">A local perspective</p>
-    <p className="line">At the 2025 Health Equity Roundtable in Western New York, New York State, a public health director reported 12,000 residents per primary care clinician.</p>
-    <figcaption className="ns-src" style={{ marginTop: 16, fontSize: 15 }}>
-      The Foundation has not independently verified the ratio.{" "}
-      <Link href="/publication/rebs-v1-2025" style={{ color: "inherit", textDecoration: "underline" }}>The SozoRock Foundation, October 2025, pages 13 and 24.</Link>
-    </figcaption>
+  const counties = [["Orleans", 13400], ["Genesee", 3210]];
+  const period = "https://www.wyomingcountyny.gov/DocumentCenter/View/20781/2025-2030-gow-cha_chip_csp_fullnarrative-updated";
+  return <figure className="ns-fig stack" aria-labelledby="county-finding">
+    <p className="ns-eyebrow">Western New York, New York State</p>
+    <h3 id="county-finding">Orleans County has more residents per physician</h3>
+    <p>Residents per primary care physician</p>
+    {counties.map(([county, value], index) => <div key={county} className="county-value">
+      <p><a href={period + (index ? "#page=41" : "#page=98")}>{county + " County, New York State"}</a> <strong>{value.toLocaleString("en-US")}</strong></p>
+      <svg width="100%" height="18" aria-hidden="true">
+        <rect width={value / counties[0][1] * 100 + "%"} height="18" fill="currentColor" />
+      </svg>
+    </div>)}
+    <figcaption className="ns-src"><a href={period + "#page=98"}>Genesee, Orleans and Wyoming counties, New York State, Community Health Assessment, 2025 to 2030, pages 41 and 98.</a></figcaption>
   </figure>;
 }
 

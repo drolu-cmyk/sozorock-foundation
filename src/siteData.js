@@ -248,13 +248,13 @@ export const leaders = [
     name: "Anthony Abraham, MSC",
     title: "Director of Global Affairs",
     image: "/leadership/anthony-abraham-2026.webp",
-    bio: "Anthony Abraham leads global affairs and cross-border institutional relations. He focuses on cooperation among health, academic and development organizations without obscuring differences in mandate, jurisdiction or accountability.",
+    bio: "Anthony Abraham leads global affairs and relations between institutions across borders. He focuses on cooperation among health, academic and development organizations without obscuring differences in mandate, jurisdiction or accountability.",
   },
   {
     name: "Jordan Hare, BSN, RN",
     title: "Director of Health Education",
     image: "/leadership/jordan-hare.webp",
-    bio: "Jordan Hare leads health education and community learning. Her work covers health literacy, prevention, Health Access Day education and workforce mentorship; clinical care remains with licensed providers.",
+    bio: "Jordan Hare leads health education and community learning. Her work covers health literacy, prevention, Health Access Day education and workforce mentorship. Clinical care remains with licensed providers.",
   },
   {
     name: "Dr. Oluwabiyi Adeyemo",
