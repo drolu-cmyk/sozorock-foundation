@@ -57,7 +57,7 @@ export function Footer() {
     <div className="rights small">
       <p>© The SozoRock Foundation, Inc. A New York 501(c)(3) public charity. EIN 39-4736725.</p>
       <nav aria-label="Policies"><Links items={[
-        ["Privacy", "/privacy"], ["Terms", "/terms"], ["Accessibility", "/accessibility"], ["Nondiscrimination", "/nondiscrimination"], ["Standards", "/standards"],
+        ["Privacy Policy", "/privacy"], ["Terms of Use", "/terms"], ["Accessibility", "/accessibility"], ["Nondiscrimination", "/nondiscrimination"], ["Standards", "/standards"],
       ]} /></nav>
     </div>
   </footer>;

@@ -7,7 +7,7 @@ export function DataExhibit({ title, subject, rows, publisher, href }) {
   return <figure className="exhibit stack" aria-labelledby={id}>
     <h3 id={id}>{title}</h3>
     <div className="series">
-      {rows.map(({ label, period, percent }, i) => <div key={label}>
+      {rows.map(({ label, period, percent }, i) => <div key={label + period}>
         <div className="measure"><span>{label}</span><strong>{percent}%</strong></div>
         <svg role="img" aria-labelledby={`${id}-bar-${i}`} width="100%" height="24">
           <title id={`${id}-bar-${i}`}>{[subject, label, period, percent + " percent."].join(", ")}</title>
@@ -25,7 +25,7 @@ export function DataExhibit({ title, subject, rows, publisher, href }) {
           <caption>{subject}</caption>
           <thead><tr><th scope="col">Measure</th><th scope="col">Period</th><th scope="col">Share</th></tr></thead>
           <tbody>{rows.map(({ label, period, percent }) =>
-            <tr key={label}><th scope="row">{label}</th><td>{period}</td><td>{percent}%</td></tr>)}</tbody>
+            <tr key={label + period}><th scope="row">{label}</th><td>{period}</td><td>{percent}%</td></tr>)}</tbody>
         </table>
       </details>
     </figcaption>

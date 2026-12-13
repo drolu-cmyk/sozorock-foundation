@@ -1,354 +1,177 @@
+import { Action, ActionBand, Feature, Hero, ProgramFeature, Source } from "../design/Components";
+import { DataExhibit } from "../design/Evidence";
 import { EngagementForm } from "../components";
 import { PartnerForm } from "./forms";
-import { AI_LAB, EVIDENCE, HEALTH, Band, Btn, Bullets, Fig, FormSection, Gantt, Go, Head, Hero, Meter, More, RoundtableAccount, Sec, Segs, Steps, Tile } from "./ui";
-import { upcoming } from "./home";
+import { AI_LAB, HEALTH, RoundtableAccount } from "./ui";
+import { Opening, FormSpread, Passage, Spread } from "./press";
+import { Participation, Timeline } from "./home";
 
-const people = {
-  nike: { name: "Nike Oye", full: "Nike Oye, MBA", area: "Health partnerships and technical cooperation", short: "Health partnerships", img: "/leadership/nike-oye.webp" },
-  jordan: { name: "Jordan Hare", full: "Jordan Hare, BSN, RN", area: "Health education and community learning", short: "Health education", img: "/leadership/jordan-hare.webp" },
-  anthony: { name: "Anthony Abraham", full: "Anthony Abraham, MSC", area: "Global affairs and institutional relations", short: "Global affairs", img: "/leadership/anthony-abraham-2026.webp" },
-  olu: { name: "Dr. Oluwabiyi Adeyemo", full: "Dr. Oluwabiyi Adeyemo", area: "Research, technology and program development", short: "Research, technology and programs", img: "/leadership/dr-oluwabiyi-adeyemo.webp" },
-};
-
-function Leads({ keys }) {
-  return <div>
-    <p className="ns-src" style={{ fontSize: 14, marginBottom: 12 }}>Led by</p>
-    <div className="ns-leads">{keys.map((key) => <Go key={key} href="/leadership" className="ns-lead"><img src={people[key].img} alt="" width="48" height="48" loading="lazy" decoding="async" /><span><b>{people[key].name}</b><span className="ns-src">{people[key].short}</span></span></Go>)}</div>
-  </div>;
-}
-
-const lanesFull = [
-  { key: "c1", name: "Capella University", sub: "Cohort 1 · graduate · United States", span: "1 / 7", color: "#071D3B", label: "6 learners" },
-  { key: "c2", name: "Capella University", sub: "Cohort 2 · graduate · United States", span: "7 / 13", color: "#0644AD", label: "5 learners" },
-  { key: "au", name: "Athabasca University", sub: "Work integrated learning · undergraduate · Canada", span: "5 / 11", color: "#3F72C4", label: "1 learner" },
-];
-const lanesCompact = [
-  { key: "c1", name: "Capella University · cohort 1", span: "1 / 7", color: "#071D3B", label: "6 graduate" },
-  { key: "c2", name: "Capella University · cohort 2", span: "7 / 13", color: "#0644AD", label: "5 graduate" },
-  { key: "au", name: "Athabasca University", span: "5 / 11", color: "#3F72C4", label: "1 undergraduate" },
-];
-const ganttLabel = "Timeline from October 2025 to September 2026. Capella University cohort one, six graduate learners, October 2025 to March 2026. Capella University cohort two, five graduate learners, April to September 2026. Athabasca University work integrated learning, one undergraduate, February to July 2026.";
-
-const forum = [["Ask", "a real AI decision in learning, work or health"], ["Hear", "from the people it affects"], ["Recommend", "safeguards people can see and test"], ["Publish", "what we heard and how institutions respond"]];
-
-const barriers = [
-  ["Cost", "Primary Care Access Program", "A sponsored year of primary care for up to 25 New Yorkers, from January 2027."],
-  ["Technology", "Health Equity Hubs", "Devices, connectivity and digital skills at libraries, community centers and at home."],
-  ["Health information", "Health Access Day", "Health education and literacy, brought to the community."],
-  ["Distance", "Telehealth and transport help", "Part of the Primary Care Access Program."],
-  ["Trust", "Trusted local places and people", "Clinical care stays with licensed providers."],
-];
-
-function Barriers() {
-  return <figure className="ns-barriers is-dark" aria-label="Barriers to care and what removes them">
-    <div className="hdr" aria-hidden="true"><span>The barrier</span><span>What removes it</span></div>
-    <ul style={{ display: "grid", gap: 10 }}>
-      {barriers.map(([barrier, response, detail]) => <li key={barrier} className="row"><span>{barrier}</span><span><b>{response}</b><small>{detail}</small></span></li>)}
-    </ul>
-    <figcaption className="ns-src" style={{ marginTop: 10 }}>Library hubs run by appointment and community hubs at scheduled events. The Home hub is in development.</figcaption>
-  </figure>;
-}
-
-/* Our Work */
 export function OurWorkPage() {
-  const index = [["access", "Access", "Health Access", "Removing the barriers between people and care", "navy"], ["capacity", "Capacity", "Workforce Capacity", "Skilled people for the systems we rely on", "cobalt"], ["trust", "Trust", "AI & Society", "A public say in how AI is used", ""]];
-  return <div className="ns ns-work">
-    <Hero
-      id="work-title"
-      title="Three gaps we work to close."
-      lede="Access to care, the capacity of the people who run health systems, and public trust in AI. Each program has a clear job, real proof and a way for you to take part."
-      actions={<><Btn href="/partner">Partner with us</Btn><More href="/support">Support our work</More></>}
-      panelTone="white auto"
-      decorative={false}
-      panel={<nav className="ns-panel-index" aria-label="Programs on this page">{index.map(([id, gap, name, line, tone]) => <Tile key={id} href={`#${id}`} label={gap} title={name} sub={line} tone={tone} className="short" />)}</nav>}
-    />
-
-    <Sec id="access" labelledBy="access-title">
-      <div className="ns-program">
-        <div className="ns-stack">
-          <p className="ns-eyebrow">Access</p>
-          <h2 className="ns-stmt" id="access-title">Health Access</h2>
-          <p className="ns-body">We bring a private place, a device and secure Wi‑Fi to libraries, community centers and homes, so cost, distance, technology and unclear information stop keeping people from care.</p>
-          <Bullets items={["SozoRock Health: free county data and maps for every state", "Health Equity Initiative: Library, Community and Home Health Equity Hubs, and Health Access Day", "Primary Care Access Program, with Purcell Integrative Osteopathic Care"]} />
-          <div className="ns-actions" style={{ marginTop: 8 }}><Btn href="/platforms/health">Explore Health Access</Btn><More href="/partner">Bring a hub to your community</More></div>
-          <Leads keys={["nike", "jordan"]} />
-        </div>
-        <Barriers />
-      </div>
-    </Sec>
-
-    <Sec id="capacity" labelledBy="capacity-title">
-      <div className="ns-program">
-        <div className="ns-stack">
-          <p className="ns-eyebrow">Capacity</p>
-          <h2 className="ns-stmt" id="capacity-title">Workforce Capacity</h2>
-          <p className="ns-body">Hands on learning that builds the people who run and protect health systems, with universities, employers and communities.</p>
-          <Bullets items={["Graduate and undergraduate learners on real cloud, security and AI projects", "Projects for health systems and employers, and a pipeline of job ready talent", "Free community AI learning through the SozoRock AI Lab"]} />
-          <div className="ns-actions" style={{ marginTop: 8 }}><Btn href="/workforce">Explore Workforce Capacity</Btn><More href="/workforce#partner">Host a cohort</More></div>
-          <Leads keys={["olu"]} />
-        </div>
-        <div className="ns-chartbox">
-          <p style={{ fontSize: 22, letterSpacing: "-0.01em" }}>12 learners. Two universities. Two countries.</p>
-          <p className="ns-src" style={{ marginTop: 6, marginBottom: 28 }}>October 2025 to September 2026</p>
-          <Gantt compact lanes={lanesCompact} label={ganttLabel} />
-          <p className="ns-src" style={{ marginTop: 20 }}>Cloud computing (AWS), cloud security, identity and access, governance, risk and compliance, and AI.</p>
-        </div>
-      </div>
-    </Sec>
-
-    <Sec tone="ice" id="trust" labelledBy="trust-title">
-      <div className="ns-program">
-        <div className="ns-stack">
-          <p className="ns-eyebrow">Trust</p>
-          <h2 className="ns-stmt" id="trust-title">AI &amp; Society</h2>
-          <p className="ns-body">Building public trust in AI by giving residents, educators, employers and policymakers a real say in how it is used.</p>
-          <Bullets items={["Who Decides? forums on AI in learning, work and health", "Roadshows that take the conversation to colleges, workplaces and public spaces", "Published findings with institutional responses"]} />
-          <div className="ns-actions" style={{ marginTop: 8 }}><Btn href="/ai-society">Explore AI &amp; Society</Btn><More href="/partner">Host a forum</More></div>
-          <Leads keys={["olu"]} />
-        </div>
-        <figure>
-          <p style={{ fontSize: 22, letterSpacing: "-0.01em", marginBottom: 16 }}>How a Who Decides? forum works</p>
-          <Steps two items={forum} />
-          <figcaption className="ns-src" style={{ marginTop: 16 }}>Forums, roadshows and fireside chats. Dates are announced as they are confirmed.</figcaption>
-        </figure>
-      </div>
-    </Sec>
-
-    <Sec labelledBy="latest-title">
-      <Head id="latest-title" eyebrow="Latest from the work" title="Research, events and learning you can use now." size="s40" />
-      <ul className="ns-grid g3">
-        <li><Go href="/publication/hsa-v1-2026" className="ns-tile" style={{ flexDirection: "row", gap: 24 }}>
-          <img src="/media/hsa-cover.webp" alt="Health Systems Assurance Series, Volume 1 cover" width="120" height="155" loading="lazy" decoding="async" style={{ width: 120, height: "auto", alignSelf: "center", boxShadow: "0 12px 28px rgba(7,29,59,.22)" }} />
-          <span style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 16 }}><span className="lab">Research</span><span className="ttl" style={{ fontSize: 20 }}>What evidence should support trust in digital health systems?</span><span className="ns-src">Health Systems Assurance Series · Volume 1 · 2026</span></span>
-        </Go></li>
-        <li><Tile href="/events" label="Event" title={upcoming[0].title} sub={`Fireside · ${upcoming[0].where} · Date to be announced`} /></li>
-        <li><Tile href={AI_LAB} label="SozoRock AI Lab" title="Ready for what AI does next" sub="Free Tuesday sessions · AI enablement for organizations" /></li>
-      </ul>
-    </Sec>
-
-    <Sec tone="ice" labelledBy="leads-title">
-      <Head id="leads-title" eyebrow="Who leads the work" title="The people accountable for each program." link={["Leadership", "/leadership"]} size="s40" />
-      <ul className="ns-grid g4" style={{ marginTop: 48 }}>
-        {Object.values(people).map((person) => <li key={person.name}><Go href="/leadership" className="ns-person"><img src={person.img} alt={person.full} width="600" height="600" loading="lazy" decoding="async" /><span className="meta"><b>{person.full}</b><span>{person.area}</span></span></Go></li>)}
-      </ul>
-    </Sec>
-
-    <div className="ns-shell ns-band-wrap pt" style={{ paddingBottom: 0 }}>
-      <div className="ns-head"><div><p className="ns-eyebrow">Our standards</p><h2 className="ns-stmt s36" style={{ maxWidth: 900 }}>Funding never buys a conclusion. We publish results in the open, with sources and limits.</h2></div><More href="/standards">Read our standards</More></div>
-    </div>
-    <Band top title="Bring your organization into the work." line="Universities, providers, libraries, employers, counties, funders and community groups." action={<Btn href="/partner" tone="navy">Partner with us</Btn>} />
-  </div>;
+  return <>
+    <Hero art="counties" alt="A relief map shows county boundaries across the contiguous United States."
+      eyebrow="Our Work" title="Start with what your community needs"
+      intro="Find help reaching care, give students a project or bring a public question about AI to a forum."
+      action={["Choose a program", "#programs"]} />
+    <section id="programs" aria-label="Programs">
+      <ProgramFeature tone="dark blue" id="access" label="Access" title="Help people reach primary care"
+        image="/design-media/crossing.webp" description="A road crosses a suspension bridge." action={["Explore Health Access", "/platforms/health"]}>
+        <p>Health Equity Hubs help people prepare for visits. The Primary Care Access Program helps cover costs. Licensed providers make clinical decisions.</p>
+        <p>Nike Oye leads health partnerships. Jordan Hare leads health education.</p>
+      </ProgramFeature>
+      <Spread id="capacity" label="Capacity" title="Give learners a real project" action={["Explore Workforce Capacity", "/workforce"]}
+        intro={<p>Dr. Oluwabiyi Adeyemo mentors students in cybersecurity and AI governance. Capella University oversees and grades its graduate work. An Athabasca University undergraduate worked on a security framework for community health sites.</p>}>
+        <Timeline />
+      </Spread>
+      <Spread id="trust" tone="pale" label="Trust" title="Bring an AI decision into public view"
+        action={["Explore AI & Society", "/ai-society"]}
+        intro={<p>Dr. Oluwabiyi Adeyemo leads AI &amp; Society. Anthony Abraham works with institutions across sectors. The forums invite people affected by a decision to question it.</p>}>
+        <Passage items={[
+          ["A public question", "What should a student be able to challenge when a school uses AI?"],
+          ["A public response", "We plan to publish recommendations and ask the institution to respond."],
+          ["Independence", "Funding never buys a conclusion."],
+        ]} />
+      </Spread>
+    </section>
+    <ActionBand title="Bring a project to SozoRock" action={["Discuss a project", "/partner"]}>
+      Tell us what you want to change, who is affected and what you can contribute.
+    </ActionBand>
+  </>;
 }
 
-/* Health Access */
 export function HealthPage() {
-  const facts = [["Up to 25", "New Yorkers, one per household"], ["12 months", "of sponsored primary care"], ["62", "counties eligible across New York State"], ["$4,320", "funds one participant for a year"]];
-  const county = [["5.5%", "Adults without health insurance", "95% interval 4.2 to 7.0%", 5.5], ["7.2%", "Lack reliable transportation", "95% interval 6.1 to 8.5%", 7.2], ["12.2%", "Food insecurity", "95% interval 9.9 to 15.0%", 12.2]];
-  return <div className="ns ns-health">
-    <Hero
-      id="health-title"
-      crumb={["Our Work", "/platforms"]}
-      title="A clearer route to primary care."
-      lede="We bring a private place, a device and secure Wi‑Fi to libraries, community centers and homes, so cost, distance, technology and unclear information stop keeping people from care."
-      actions={<><Btn href={HEALTH}>Visit SozoRock Health</Btn><More href="/support">Support the program</More></>}
-      panel={<img className="fill" src="/media/health-access.webp" alt="" width="1672" height="941" decoding="async" fetchPriority="high" />}
-    />
-
-    <Sec labelledBy="hwhy-title">
-      <Head id="hwhy-title" eyebrow="Why it matters" title="Too many people cannot get the primary care they need." />
-      <div className="ns-grid g2 wide">
-        <Fig size="n104" value="1 in 4" viz={<Segs on={1} of={4} />} line="New Yorkers live where primary care is short." source="5.29M of 19.9M residents. HRSA, Sep 2026; Census ACS 2024." />
-        <RoundtableAccount />
-      </div>
-    </Sec>
-
-    <Sec tone="ice" labelledBy="barriers-title">
-      <div className="ns-program">
-        <div className="ns-stack">
-          <p className="ns-eyebrow">Health Equity Initiative</p>
-          <h2 className="ns-stmt" id="barriers-title">Remove the barrier, and care becomes reachable.</h2>
-          <p className="ns-body">Libraries, community centers and homes are places people already trust. We use those spaces when they are available and reserved, for health information, help with technology and getting ready for a visit with a licensed provider.</p>
-          <Bullets items={["Library Health Equity Hub", "Community Health Equity Hub", "Home Health Equity Hub", "Health Access Day"]} />
-          <p className="ns-src">Local delivery depends on agreed responsibilities and available services. Clinical care remains with licensed providers.</p>
-          <div className="ns-actions"><Btn href="/partner">Bring a hub to your community</Btn></div>
-        </div>
-        <Barriers />
-      </div>
-    </Sec>
-
-    <Sec tone="navy" id="primary-care-access" labelledBy="pcap-title">
-      <div className="ns-two top">
-        <div>
-          <p className="ns-eyebrow">Primary Care Access Program</p>
-          <h2 className="ns-stmt" id="pcap-title">A sponsored year of primary care, from January 2027.</h2>
-          <p className="ns-body" style={{ marginTop: 20 }}>For people 64 or younger with financial need and a chronic condition such as diabetes or high blood pressure, in any of New York’s 62 counties. Starting small shows where the pathway works, where it fails and what should change before it grows.</p>
-          <div style={{ marginTop: 28 }}><Bullets items={["A direct primary care membership with Dr. Michael Purcell and Purcell Integrative Osteopathic Care", "Ongoing telehealth", "Help with transportation", "Health access education"]} /></div>
-          <div className="ns-actions" style={{ marginTop: 36 }}><Btn href="/support" tone="light">Support the program</Btn><More href="/partner">Partner as a provider</More></div>
-          <p className="ns-src" style={{ marginTop: 24 }}>Clinical care remains with the licensed provider. Membership is not health insurance.</p>
-        </div>
-        <dl style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "48px 32px", background: "var(--royal)", borderRadius: 4, padding: 56 }}>
-          {facts.map(([value, label]) => <div key={value}><dt className="ns-num n56" style={{ color: "#fff" }}>{value}</dt><dd style={{ marginTop: 10, fontSize: 16, color: "var(--ice-2)" }}>{label}</dd></div>)}
-        </dl>
-      </div>
-    </Sec>
-
-    <Sec labelledBy="county-title">
-      <Head id="county-title" eyebrow="County data" title="Albany County, New York State, at a glance." link={["Explore county data", EVIDENCE]} />
-      <div className="ns-grid g3 wide">
-        {county.map(([value, label, interval, pct]) => <Fig key={label} size="n72" value={value} viz={<Meter pct={(pct / 15) * 100} />} line={label} source={interval} />)}
-      </div>
-      <p className="ns-src" style={{ marginTop: 32, maxWidth: 900 }}>CDC PLACES, 2025 release, model based estimates for 2023. Insurance covers adults 18 to 64; the other measures cover adults 18 and older. County estimates describe communities, not SozoRock results.</p>
-    </Sec>
-
-    <Band title="Sponsor a year of care." line="$108,000 funds the first cohort. Funds are confirmed before anyone enrolls." action={<Btn href="/support" tone="navy">Support the program</Btn>} />
-  </div>;
+  return <>
+    <Hero art="crossing" alt="Vehicles travel across a suspension bridge." eyebrow="Health Access"
+      title={<>A ride can put care <span>within reach.</span></>}
+      intro="We help people manage costs, arrange transportation and use technology to reach licensed providers."
+      action={["Find help with care", HEALTH]} />
+    <Spread label="Health equity" title="What gets in the way of care?"
+      intro={<p>For someone managing a chronic condition, travel, cost and confusing health information can interrupt care. A device alone cannot answer a question or earn someone’s trust.</p>}>
+      <RoundtableAccount />
+    </Spread>
+    <Spread tone="pale" id="hubs" label="Health Equity Hubs" title="Find help preparing for a visit"
+      intro={<><p>We design support for libraries, community centers and homes. We reserve spaces when available. Check the schedule before traveling.</p>
+        <p>Health Access Day brings practical health information and help using technology into the same session.</p></>} action={["Offer a space", "/partner"]}>
+      <Passage items={[
+        ["Library Health Equity Hub", "A reserved space for a scheduled session."],
+        ["Community Health Equity Hub", "Help preparing questions and using a device when a session is scheduled."],
+        ["Home Health Equity Hub", "Support at home is still in development."],
+      ]} />
+    </Spread>
+    <Spread id="primary-care-access" tone="dark" label="Primary Care Access Program" title="Who can apply for support?"
+      intro={<><p>The program plans to sponsor 12 months of primary care for up to 25 people in New York State starting in January 2027. Funding must be confirmed before enrollment.</p>
+        <p>Applicants must be 64 or younger, have financial need and live with a chronic condition. One person per household may participate, in any county in New York State.</p>
+        <Source>The SozoRock Foundation, program terms, December 2026</Source></>} action={["Ask about eligibility", HEALTH]}>
+      <h3>What sponsorship covers</h3>
+      <p>Access to direct primary care with Dr. Michael Purcell at Purcell Integrative Osteopathic Care, ongoing telehealth, transportation assistance and health education.</p>
+      <p>Clinical care remains with the licensed provider. Membership is not health insurance.</p>
+      <a href="/partner">Participate as a licensed provider</a>
+    </Spread>
+    <Spread label="Rural health and county planning" title="Look beyond the number of clinics"
+      intro={<p>Local estimates can help planners ask where transportation, food costs and insurance gaps affect access. Compare the age groups before drawing conclusions.</p>}
+      action={["Explore county data", HEALTH + "explore"]}>
+      <DataExhibit title="Food insecurity affected more than one in ten" subject="Albany County, New York State, estimated prevalence in 2023"
+        rows={[
+          { label: "Without insurance, ages 18 to 64", period: "95% interval from 4.2% to 7.0%", percent: 5.5 },
+          { label: "Without reliable transportation, ages 18 and older", period: "95% interval from 6.1% to 8.5%", percent: 7.2 },
+          { label: "Food insecurity, ages 18 and older", period: "95% interval from 9.9% to 15.0%", percent: 12.2 },
+        ]} href="https://data.cdc.gov/resource/swc5-untb.json?locationid=36001"
+        publisher="Centers for Disease Control and Prevention, PLACES, 2025 release. Modeled estimates for Albany County, New York State, in 2023." />
+    </Spread>
+    <ActionBand title="Help a resident reach care" action={["Explore sponsorship", "/support"]}>Support transportation, coordination and access to a licensed provider.</ActionBand>
+  </>;
 }
 
-/* Workforce Capacity */
 export function WorkforcePage() {
-  const skills = [["AI", 41, true], ["Cloud security", 36, true], ["Risk assessment", 29, true], ["Application security", 28, false], ["Governance, risk and compliance", 27, true]];
-  const practice = [
-    ["Cloud computing", "Build and run services on AWS.", "M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"],
-    ["Cloud security", "Find risks, rate them, fix what matters first.", "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"],
-    ["Identity and access", "Who can reach what, and why.", "M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 2.5-5 5-5s5 2 5 5M14 10h7v6h-7zM15.5 10V8.5a2 2 0 0 1 4 0V10"],
-    ["Governance, risk and compliance", "Controls mapped and shown to work.", "M6 3h9l4 4v14H6zM14 3v5h5M9 13l2 2 4-4"],
-  ];
-  return <div className="ns ns-workforce">
-    <Hero
-      id="workforce-title"
-      crumb={["Our Work", "/platforms"]}
-      title="Stronger systems start with skilled people."
-      lede="Hands on learning in cloud, security, governance and AI, built with universities, employers and communities."
-      actions={<><Btn href="#partner">Partner with us</Btn><More href="#model">Explore our model</More></>}
-      panelTone="cobalt"
-      panelLabel="11 graduate learners at Capella University, 1 undergraduate at Athabasca University in Canada, 2 countries."
-      panel={<div className="ns-panel-figures"><div><b>11</b><span>graduate learners, Capella University</span></div><div><b>1</b><span>undergraduate, Athabasca University, Canada</span></div><div><b>2</b><span>countries, one model</span></div></div>}
-    />
-
-    <Sec labelledBy="demand-title">
-      <Head id="demand-title" eyebrow="Why it matters" title="Health systems are asking more of fewer people." />
-      <div className="ns-two top" style={{ marginTop: 64 }}>
-        <div className="ns-stack" style={{ gap: 48 }}>
-          <Fig size="n72" value="$50B" line="in federal rural health transformation awards reach all 50 states. New York State’s $212M first year plan names workforce and cybersecurity among its aims." source="CMS, Dec 2025; New York State Department of Health, Dec 2025" />
-          <Fig size="n56" value="Every hospital" line="in New York State must now name a chief information security officer." source="10 NYCRR 405.46, in force Oct 2025" />
-          <Fig size="n56" value="Every setting" line="in New York State reports nurse shortages. Clinics still lack primary care physicians." source="Center for Health Workforce Studies, Jun 2026" />
-        </div>
-        <figure className="ns-chartbox" role="img" aria-label="Skills security teams need most: AI 41 percent, cloud security 36, risk assessment 29, application security 28, governance, risk and compliance 27. SozoRock programs cover AI, cloud security, risk assessment and governance, risk and compliance.">
-          <p style={{ fontSize: 22, letterSpacing: "-0.01em" }}>The skills security teams need most</p>
-          <p className="ns-src" style={{ marginTop: 6, marginBottom: 8 }}>Share of security professionals naming each need</p>
-          <div aria-hidden="true">{skills.map(([name, value, ours]) => <div className="ns-hbar" key={name} style={{ marginTop: 22 }}><div className="row"><span style={{ fontWeight: ours ? 600 : 400 }}>{name}</span><span>{value}%</span></div><div className={`ns-meter ${ours ? "" : "soft"}`} style={{ background: "#fff" }}><i style={{ width: `${(value / 45) * 100}%`, background: ours ? "var(--cobalt)" : "var(--chart-2)" }} /></div></div>)}</div>
-          <div className="ns-legend" aria-hidden="true"><span><i style={{ background: "var(--cobalt)" }} />In our programs</span><span><i style={{ background: "var(--chart-2)" }} />Not yet</span></div>
-          <figcaption className="ns-src" style={{ marginTop: 16 }}>ISC2 Cybersecurity Workforce Study, Dec 2025</figcaption>
-        </figure>
-      </div>
-    </Sec>
-
-    <Sec tone="ice" id="model" labelledBy="model-title">
-      <Head id="model-title" eyebrow="Our model" title="Learners work on real problems. Partners get the work and the talent." />
-      <ul className="ns-grid g3">
-        <li><Tile href="#partner" tone="white" label="Universities" title="Host a cohort" sub="Experiential learning for graduate and undergraduate students on real projects." /></li>
-        <li><Tile href="#partner" tone="white" label="Health systems and employers" title="Share a project" sub="Cloud, security and AI work delivered, and a pipeline of job ready talent." /></li>
-        <li><Tile href={`${AI_LAB}individuals/`} tone="white" label="Communities" title="Learn AI for free" sub="Hands on sessions every Tuesday, open to any background, through the SozoRock AI Lab." /></li>
-      </ul>
-    </Sec>
-
-    <Sec labelledBy="results-title">
-      <Head id="results-title" eyebrow="Results" title="Two universities. Two countries. One model." />
-      <div style={{ marginTop: 64 }}><Gantt lanes={lanesFull} label={ganttLabel} /></div>
-      <ul className="ns-grid g3 wide">
-        <li><Fig size="n72" value="11" line="graduate learners at Capella University, which retains academic oversight and grading." /></li>
-        <li><Fig size="n72" value="1" line="undergraduate in work integrated learning with Athabasca University, Alberta, Canada, building a security framework for community health sites." /></li>
-        <li><Fig size="n72" value="2 countries" line="One model that works across institutions, systems and borders." /></li>
-      </ul>
-    </Sec>
-
-    <Sec tone="ice" labelledBy="skills-title">
-      <Head id="skills-title" eyebrow="Skills in practice" title="What learners actually do." />
-      <ul className="ns-grid g4">
-        {practice.map(([name, line, icon]) => <li key={name} className="ns-tile on-white" style={{ minHeight: 220 }}>
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0644AD" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={icon} /></svg>
-          <span><span className="ttl" style={{ fontSize: 22 }}>{name}</span><span className="sub">{line}</span></span>
-        </li>)}
-      </ul>
-      <div style={{ display: "flex", alignItems: "center", gap: 28, marginTop: 56 }}>
-        <img src="/leadership/dr-oluwabiyi-adeyemo-headshot.jpg" alt="Dr. Oluwabiyi Adeyemo" width="96" height="96" loading="lazy" decoding="async" style={{ width: 96, height: 96, borderRadius: "50%", objectFit: "cover", flex: "none" }} />
-        <p className="ns-body" style={{ fontSize: 18 }}>Designed, mentored and evaluated by <strong style={{ color: "var(--navy)" }}>Dr. Oluwabiyi Adeyemo</strong>, Director of Strategic Initiatives.</p>
-      </div>
-    </Sec>
-
-    <Band top title="Ready for what AI does next." line="SozoRock AI Lab: free sessions every Tuesday and AI enablement for mission driven organizations." action={<Btn href={AI_LAB} tone="navy">Explore the AI Lab</Btn>} />
-
-    <FormSection id="partner" eyebrow="Partner with us" title="Host a cohort, share a project or build your team." lede="Tell us what you would like to build. We will come back with a scope and timeline.">
+  return <>
+    <Opening label="Workforce Capacity" title="Give learners real systems to protect"
+      intro="Students practice cloud security and governance on supervised projects for the cybersecurity workforce in health systems."
+      action={["Host a cohort", "#partner"]}><Timeline /></Opening>
+    <Spread id="model" label="Health workforce" title="What should a project deliver?"
+      intro={<><p>Who can see a patient record, and who checks that access? Workforce Capacity leads our cybersecurity work for health systems.</p>
+        <p>Dr. Oluwabiyi Adeyemo mentors learners in cloud security, access management, risk assessment and AI governance.</p></>}>
+      <Passage items={[
+        ["A question", "A host identifies a decision its team needs to make."],
+        ["A supervised review", "Learners compare the expected safeguards with evidence they have permission to review."],
+        ["A handoff", "The team shares its findings, open questions and recommendations for the host."],
+      ]} />
+    </Spread>
+    <Spread tone="pale" label="Cybersecurity workforce" title="Where do security teams need skills?"
+      intro={<p>Security practitioners named AI and cloud security among the skills their teams need. A university can build a project around one of those needs and set the academic requirements.</p>}>
+      <DataExhibit title="AI led the skills practitioners named" subject="Selected needs reported by cybersecurity professionals"
+        rows={[["AI",41],["Cloud security",36],["Risk assessment",29],["Application security",28],["Governance, risk and compliance",27],["Security engineering",27]].map(([label, percent]) => ({ label, percent, period: "2025 survey" }))}
+        publisher="ISC2 Cybersecurity Workforce Study, December 2025. Selected responses from cybersecurity professionals. Respondents could choose multiple skills."
+        href="https://www.isc2.org/Insights/2025/12/2025-ISC2-Cybersecurity-Workforce-Study" />
+    </Spread>
+    <Participation />
+    <ActionBand title="Ready for what AI does next." action={["Explore the AI Lab", AI_LAB]}>SozoRock AI Lab: free sessions every Tuesday and AI enablement for mission driven organizations.</ActionBand>
+    <FormSpread id="partner" label="Work with us" title="Host a cohort or share a project"
+      intro="Universities can host a cohort. Employers can share a project. Describe the question, who will supervise and what you need back.">
       <PartnerForm />
-    </FormSection>
-  </div>;
+    </FormSpread>
+  </>;
 }
 
-/* AI & Society */
 export function AiSocietyPage() {
-  return <div className="ns ns-society">
-    <Hero
-      id="society-title"
-      crumb={["Our Work", "/platforms"]}
-      title="Building public trust in AI."
-      lede="Who Decides? forums and roadshows bring residents, educators, employers and policymakers together on AI in learning, work and health."
-      actions={<><Btn href="#interest">Register interest</Btn><More href="/partner">Host a forum</More></>}
-      panelTone="cobalt"
-      panelLabel="52 percent of Americans are more concerned than excited about AI in daily life. Pew Research Center, June 2026."
-      panel={<div className="ns-panel-stat"><b>52%</b><p>of Americans are more concerned than excited about AI in daily life.</p><div className="ns-split" style={{ marginTop: 28 }}><i style={{ width: "52%", background: "#fff" }} /><i style={{ width: "37%", background: "var(--chart)" }} /><i style={{ width: "11%", background: "var(--navy)" }} /></div><p className="ns-src">U.S. adults. Pew Research Center, Jun 2026.</p></div>}
-    />
-
-    <Sec labelledBy="gap-title">
-      <Head id="gap-title" eyebrow="The trust gap" title="AI is arriving faster than the rules and the trust behind it." />
-      <div className="ns-grid g3 wide">
-        <Fig value={<>53<small>%</small> <span className="ns-soft">26<small>%</small></span></>} label="53 percent of U.S. employees use AI at work; 26 percent say their employer has a clear plan." viz={<div style={{ display: "grid", gap: 6 }}><Meter pct={53} clear /><Meter pct={26} clear soft /></div>} line="use AI at work. Only 26% say their employer has a clear plan for it." source="U.S. employees. Gallup, Aug 2026." />
-        <Fig value="71%" viz={<Meter pct={71} />} line="of Americans expect AI to mean fewer jobs." source="Pew Research Center, Jun 2026." />
-        <Fig size="n56" value="37% → 52%" label="Concern about AI in daily life rose from 37 percent in 2021 to 52 percent in 2026." viz={<Meter pct={52} />} line="Concern about AI in daily life since 2021." source="Pew Research Center, 2021 and Jun 2026." />
-      </div>
-    </Sec>
-
-    <Sec tone="ice" labelledBy="forum-title">
-      <Head id="forum-title" eyebrow="How a Who Decides? forum works" title="From a question to a public answer." />
-      <Steps items={[["Ask", "Start from a real AI decision in learning, work or health."], ["Hear", "From the people it affects, with no technical background needed."], ["Recommend", "Safeguards people can see and test."], ["Publish", "The questions, evidence, recommendations and institutional responses."]]} />
-    </Sec>
-
-    <Sec labelledBy="formats-title">
-      <Head id="formats-title" eyebrow="Formats" title="Come to one, or bring one to your community." link={["All events", "/events"]} />
-      <ul className="ns-grid g3">
-        <li><Tile href="#interest" label="Who Decides? Forum" title="AI, learning and work" sub="Albany, New York State · Date to be announced" /></li>
-        <li><Tile href="/partner" label="Roadshow" title="Who Decides? on the road" sub="Colleges, workplaces and public spaces · Dates to be announced" /></li>
-        <li><Tile href="#interest" label="Fireside chat" title="AI in health and public services" sub="Date to be announced" /></li>
-      </ul>
-    </Sec>
-
-    <Band tone="navy" title="Fund public participation in AI." line="Support covers participant compensation, accessible facilitation and publication. Support does not direct the findings." action={<Btn href="/support" tone="light">Discuss support</Btn>} />
-
-    <FormSection id="interest" eyebrow="Register interest" title="Have a say in what’s next." lede="No technical background needed. We will share dates and places as they are confirmed.">
+  return <>
+    <Opening label="AI & Society" title="Who decides how AI affects you?"
+      intro="Bring a question about school, work or health to a public forum on responsible AI." action={["Register interest", "#interest"]}>
+      <p className="h2 question">If a school uses AI to assess your work, how can you challenge a mistake?</p>
+      <p className="small">Who Decides? Forum · Date to be announced</p>
+    </Opening>
+    <Spread label="Public trust in AI" title="More people are concerned about AI"
+      intro={<p>Understanding a tool is only part of AI literacy. People also need to know who made a decision, how to raise a concern and when a person will review it.</p>}>
+      <DataExhibit title="Concern grew among US adults" subject="US adults more concerned than excited about AI in daily life"
+        rows={[{ label: "More concerned than excited", period: "2021", percent: 37 }, { label: "More concerned than excited", period: "June 22 to 28, 2026", percent: 52 }]}
+        href="https://www.pewresearch.org/chart/americans-have-grown-more-concerned-about-ai-over-time/"
+        publisher="Pew Research Center, August 18, 2026. US adults asked about the increased use of AI in daily life." />
+    </Spread>
+    <Spread tone="dark" label="Who Decides?" title="What happens to your question?"
+      intro={<p>We start with a decision people face. A public discussion can bring different experiences to light and give institutions a specific question to answer.</p>}>
+      <Passage items={[
+        ["Listen", "Residents, students and workers explain what the decision means for them."],
+        ["Recommend", "Participants identify a safeguard they want an institution to consider."],
+        ["Follow up", "We plan to publish the questions and recommendations and request a response."],
+      ]} />
+    </Spread>
+    <Spread label="Take part" title="Bring a question or host a conversation"
+      intro={<><p>Forum dates and locations will be announced when confirmed. Sponsors can support participation, access and publication. Funding never buys a conclusion.</p>
+      <a href="/support">Sponsor a forum</a></>} action={["Offer to host", "/partner"]}>
+      <Passage items={[["Forum", "AI, learning and work in Albany, New York State."], ["Roadshow", "A public discussion at a campus or workplace."], ["Fireside", "A conversation about AI in health and public services."]]} />
+      <a href="/events">Explore events</a>
+    </Spread>
+    <FormSpread id="interest" label="Register interest" title="What should the next forum address?"
+      intro="You do not need a technical background. We will share dates and places once they are confirmed.">
       <EngagementForm kind="Participation" />
-    </FormSection>
-  </div>;
+    </FormSpread>
+  </>;
 }
 
-/* AI Lab */
 export function AiLabPage() {
-  return <div className="ns ns-lab">
-    <Hero
-      id="lab-title"
-      crumb={["Our Work", "/platforms"]}
-      title="Ready for what AI does next."
-      lede="Free weekly AI sessions for individuals. AI enablement for mission driven organizations. One platform neutral standard."
-      actions={<><Btn href={`${AI_LAB}individuals/`}>For individuals</Btn><More href={`${AI_LAB}organizations/`}>For organizations</More></>}
-      panelLabel="Free sessions every Tuesday at 6:30 pm in the Beacon Bank community room, Albany, New York State, since May 2026."
-      panel={<div className="ns-panel-stat"><b>Tuesdays</b><b style={{ color: "var(--chart-2)" }}>6:30 pm</b><p style={{ color: "var(--ice-2)" }}>Beacon Bank community room, Albany, New York State</p></div>}
-    />
-    <Sec labelledBy="do-title">
-      <Head id="do-title" eyebrow="Two programs" title="One standard for people and the organizations that serve them." />
-      <ul className="ns-grid g3">
-        <li className="ns-tile"><span className="lab">Individuals</span><span><span className="ttl">Free AI sessions, every Tuesday</span><span className="sub">Agents, voice, AI video and app building, for any background.</span></span></li>
-        <li className="ns-tile"><span className="lab">Organizations</span><span><span className="ttl">AI enablement for mission driven teams</span><span className="sub">Activation, train the trainer certification and AI governance.</span></span></li>
-        <li className="ns-tile"><span className="lab">Standard</span><span><span className="ttl">Platform neutral, human judgment first</span><span className="sub">ChatGPT, Claude, Copilot, Gemini, Grok and open models, with results published.</span></span></li>
-      </ul>
-    </Sec>
-    <Band tone="ice" title="Bring the AI Lab to your organization." line="A ninety day activation path, certified trainers and AI governance, as a sponsored cohort or a direct engagement." action={<Btn href={`${AI_LAB}organizations/#inquiry`}>Book a readiness call</Btn>} />
-  </div>;
+  return <>
+    <Opening label={<a href="/platforms">Our Work</a>} title="Ready for what AI does next."
+      intro="Free weekly AI sessions for individuals. AI enablement for mission driven organizations. One platform neutral standard."
+      action={["For individuals", AI_LAB + "individuals/"]} secondary={["For organizations", AI_LAB + "organizations/"]}>
+      <div role="group" className="stack" aria-label="Free sessions every Tuesday at 6:30 pm in the Beacon Bank community room, Albany, New York State, since May 2026.">
+        <p className="display">Tuesdays<br /><em>6:30 pm</em></p><p>Beacon Bank community room, Albany, New York State</p>
+      </div>
+    </Opening>
+    <Spread label="Two programs" title="One standard for people and the organizations that serve them.">
+      <Passage items={[
+        ["Individuals", <><p>Free AI sessions, every Tuesday</p><p>Agents, voice, AI video and app building, for any background.</p></>],
+        ["Organizations", <><p>AI enablement for mission driven teams</p><p>Activation, train the trainer certification and AI governance.</p></>],
+        ["Standard", <><p>Platform neutral, human judgment first</p><p>ChatGPT, Claude, Copilot, Gemini, Grok and open models, with results published.</p></>],
+      ]} />
+    </Spread>
+    <ActionBand title="Bring the AI Lab to your organization." action={["Book a readiness call", AI_LAB + "organizations/#inquiry"]}>
+      A ninety day activation path, certified trainers and AI governance, as a sponsored cohort or a direct engagement.
+    </ActionBand>
+  </>;
 }
+
+export const programRoutes = {
+  "/platforms": OurWorkPage,
+  "/platforms/health": HealthPage,
+  "/workforce": WorkforcePage,
+  "/ai-society": AiSocietyPage,
+  "/platforms/ai-lab": AiLabPage,
+};
