@@ -50,3 +50,18 @@ test("each audible film carries its own audio stream and English cues", () => {
     if (["foundation", "society"].includes(key)) assert.match(caption, /artificial intelligence/);
   }
 });
+
+test("only the homepage asks for the matching loop poster ahead of the fonts", () => {
+  const home = readFileSync(root + "/index.html", "utf8");
+  const tags = home.match(/<link rel="preload" as="image"[^>]*home-(?:mobile|desktop)\.webp[^>]*>/g);
+  assert.equal(tags?.length, 2);
+  const breakpoint = home.match(/<source media="([^"]+)"[^>]*home-mobile\.webp/)[1];
+  for (const [layout, media] of [["mobile", breakpoint], ["desktop", "not all and " + breakpoint]]) {
+    const tag = tags.find(s => s.includes("home-" + layout + ".webp"));
+    assert.ok(tag?.includes('media="' + media + '"'));
+    assert.ok(home.indexOf(tag) < home.indexOf('as="font"'));
+  }
+  for (const { path } of Object.values(films)) {
+    if (path !== "/") assert.doesNotMatch(readFileSync(root + path + ".html", "utf8"), /home-(mobile|desktop)\.webp/);
+  }
+});

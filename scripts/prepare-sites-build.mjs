@@ -101,6 +101,14 @@ async function routeHtml(route) {
   const page = design ? createElement(DesignPage) : await screen(route);
   let html = replaceTitle(design ? designHtml : baseHtml, seo.title);
   html = html.replace('<div id="root"></div>', () => `<div id="root">${renderToString(page)}</div>`);
+  if (route === "/") {
+    // Request just the matching first frame before fonts and below the fold posters.
+    const frames = [
+      '<link rel="preload" as="image" fetchpriority="high" href="/media/films/home-mobile.webp" media="(max-width: 55rem)" />',
+      '<link rel="preload" as="image" fetchpriority="high" href="/media/films/home-desktop.webp" media="not all and (max-width: 55rem)" />',
+    ].join("\n    ");
+    html = html.replace(/<meta name="viewport"[^>]*>/u, tag => tag + "\n    " + frames);
+  }
   html = upsertCanonical(html, seo.canonicalUrl);
   html = upsertMeta(html, "name", "description", seo.description);
   html = upsertMeta(html, "name", "keywords", seo.keywords);
