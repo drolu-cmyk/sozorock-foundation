@@ -1,0 +1,41 @@
+body { margin: 0; }
+.sr .views {
+  display: flex;
+  position: absolute;
+  bottom: max(1rem, 4svh);
+  left: max(var(--gutter), (100% - var(--width)) / 2);
+  align-items: center;
+  background: var(--paper);
+  gap: .25rem;
+  border-radius: 2rem;
+}
+.sr .views button { padding: .75rem 1rem; min-height: 2.75rem; font: var(--small); font-weight: 620; border-radius: 2rem; }
+.sr .views button[aria-pressed="true"] { color: var(--navy); background: var(--ice-2); }
+.sr .views button:hover { color: var(--navy); background: var(--white); }
+.sr .guide > :first-child, .sr .forms .grid > :first-child { grid-column: 1/6; }
+.sr .guide nav, .sr .forms .grid > :last-child { grid-column: 7/13; }
+.sr .guide nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+.sr .guide nav a { padding-block: .5rem; width: fit-content; }
+.sr .type-intro { margin-bottom: 4rem; }
+.sr .type-intro h2 { grid-column: 1/5; }
+.sr .type-intro p { grid-column: 5/12; }
+.sr .scale > div + div { margin-top: 2.25rem; }
+.sr .scale dt { grid-column: 1/5; }
+.sr .scale dt strong { display: block; font: var(--label); color: var(--ink); }
+.sr .scale dd { grid-column: 5/13; max-width: var(--measure); color: var(--navy); }
+.sr .scale em { color: var(--cobalt); font-weight: 460; }
+.sr .palette { list-style: none; padding: 0; margin-top: 4rem; display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); }
+.sr .palette span { display: block; height: 5.25rem; margin-bottom: .75rem; }
+.sr .forms .grid { align-items: start; }
+.sr .forms .grid + .grid { margin-top: var(--space); }
+@media (max-width: 55rem) {
+  .sr .views { position: relative; order: 2; left: auto; bottom: auto; margin: .5rem var(--gutter) 1.25rem; width: fit-content; flex-wrap: wrap; }
+  .sr .views button { padding-inline: .8rem; }
+  .sr :is(.guide,.forms .grid,.type-intro,.scale > div) { display: flex; flex-direction: column; align-items: stretch; gap: 2rem; }
+  .sr .scale > div { gap: .5rem; }
+  .sr .scale dt strong { display: inline; margin-right: .75rem; }
+  .sr .palette { grid-template-columns: repeat(4, minmax(0,1fr)); row-gap: 1.5rem; }
+}
+@media (max-width: 24rem) {
+  .sr .palette { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}

@@ -9,6 +9,12 @@ export const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
 export const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
 
 const routeSeo = {
+  "/design": {
+    title: "Design system | The SozoRock Foundation",
+    description: "Explore The SozoRock Foundation’s typography, color, data exhibits, media and accessible page components.",
+    pageType: "WebPage",
+    robots: "noindex, nofollow, noarchive",
+  },
   "/ai-society": {
     title: "AI & Society | Who Decides? | The SozoRock Foundation",
     description: "Who Decides? is a developing public process for participation, human review, decision records and institutional response when AI affects learning or work.",
