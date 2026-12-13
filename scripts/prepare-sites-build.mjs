@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { createServer } from "vite";
+import { build, createServer } from "vite";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { fileURLToPath } from "node:url";
@@ -53,9 +53,21 @@ mkdirSync(path.join(dist, ".openai"), { recursive: true });
 copyFileSync(worker, path.join(dist, "server", "index.js"));
 copyFileSync(hosting, path.join(dist, ".openai", "hosting.json"));
 
+// Compile the guide separately so a design change cannot split or invalidate
+// the existing application bundle. Public assets were copied by the site build.
+await build({
+  build: {
+    emptyOutDir: false,
+    copyPublicDir: false,
+    rolldownOptions: { input: "design.html" },
+  },
+});
+
 const baseHtml = readFileSync(index, "utf8");
 const renderServer = await createServer({ server: { middlewareMode: true, warmup: { clientFiles: [] }, watch: null }, optimizeDeps: { noDiscovery: true, include: [] }, appType: "custom" });
 const { App } = await renderServer.ssrLoadModule("/src/App.jsx");
+const { DesignPage } = await renderServer.ssrLoadModule("/src/design/DesignPage.jsx");
+const designHtml = readFileSync(path.join(dist, "client", "design.html"), "utf8");
 
 function escapeAttribute(value) {
   return String(value)
@@ -85,8 +97,10 @@ function upsertCanonical(html, href) {
 
 function routeHtml(route) {
   const seo = getSeoForPath(route);
-  let html = replaceTitle(baseHtml, seo.title);
-  html = html.replace('<div id="root"></div>', () => `<div id="root">${renderToString(createElement(App, { initialPath: route }))}</div>`);
+  const design = route === "/design";
+  const Page = design ? DesignPage : App;
+  let html = replaceTitle(design ? designHtml : baseHtml, seo.title);
+  html = html.replace('<div id="root"></div>', () => `<div id="root">${renderToString(createElement(Page, { initialPath: route }))}</div>`);
   html = upsertCanonical(html, seo.canonicalUrl);
   html = upsertMeta(html, "name", "description", seo.description);
   html = upsertMeta(html, "name", "keywords", seo.keywords);
@@ -139,6 +153,8 @@ function routeHtml(route) {
 }
 
 writeFileSync(index, routeHtml("/"));
+// The guide is a standalone preview entry, outside the permanent production routes.
+writeFileSync(path.join(dist, "client", "design.html"), routeHtml("/design"));
 
 let notFoundHtml = routeHtml("/__not-found");
 notFoundHtml = upsertMeta(notFoundHtml, "name", "robots", "noindex, follow, noarchive");

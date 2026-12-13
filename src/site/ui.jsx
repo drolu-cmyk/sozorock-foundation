@@ -60,6 +60,17 @@ export function Tile({ href, label, title, sub, tone = "", className = "", child
   </Go>;
 }
 
+export function RoundtableAccount() {
+  return <figure className="ns-fig">
+    <p className="ns-eyebrow">A local perspective</p>
+    <p className="line">At the 2025 Health Equity Roundtable in Western New York, New York State, a public health director reported 12,000 residents per primary care clinician.</p>
+    <figcaption className="ns-src" style={{ marginTop: 16, fontSize: 15 }}>
+      The Foundation has not independently verified the ratio.{" "}
+      <Link href="/publication/rebs-v1-2025" style={{ color: "inherit", textDecoration: "underline" }}>The SozoRock Foundation, October 2025, pages 13 and 24.</Link>
+    </figcaption>
+  </figure>;
+}
+
 export function Fig({ value, size = "n96", line, source, viz, label, tone = "" }) {
   return <figure className="ns-fig" role={label ? "img" : undefined} aria-label={label}>
     <div className={`ns-num ${size} ${tone}`} aria-hidden={label ? true : undefined}>{value}</div>

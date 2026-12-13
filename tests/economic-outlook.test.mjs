@@ -55,7 +55,7 @@ test("December article is crawlable, citable, and opens the approved full report
   assert.doesNotMatch(html, /nine-page|Nine pages|October 2027/);
   assert.match(html, new RegExp(`property="og:title" content="${outlook.shareTitle}"`));
   assert.match(html, /citation_author" content="Adeyemo, Oluwabiyi"/);
-  assert.match(html, /0009-0008-5215-5609/);
+  assert.doesNotMatch(html, /orcid|0009-0008-5215-5609/i);
   assert.doesNotMatch(html, /citation_doi|citation_pdf_url/);
   assert.ok(html.includes(outlook.socialImage));
   assert.ok(existsSync(`public${outlook.socialImage}`));
