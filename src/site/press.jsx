@@ -21,6 +21,7 @@ export function Frame({ children }) {
       {!reduced && <div className="motion-switch dark">
         <button type="button" onClick={() => pause(!paused)}>{paused ? "Resume motion" : "Pause motion"}</button>
       </div>}
+      <div className="endpaper">
       <aside className="wrap subscription" id="briefing" aria-label="Newsletter">
         <details>
           <summary>Subscribe to The SozoRock Briefing</summary>
@@ -31,6 +32,7 @@ export function Frame({ children }) {
         </details>
       </aside>
       <Footer />
+      </div>
     </div>
   </Still.Provider>;
 }

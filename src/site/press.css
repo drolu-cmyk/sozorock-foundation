@@ -1,6 +1,7 @@
 body {margin:0}
 html:has(.press) {scroll-behavior:auto}
-.press {position:relative}
+.press {position:relative;background-color:var(--navy)}
+.press main,.press .endpaper {background-color:var(--white)}
 .press .opening {background:var(--paper);color:var(--copy)}
 .press .opening>.grid {min-height:94svh;padding-block:max(9rem,18svh) max(6rem,11svh)}
 .press .opening.compact>.grid {min-height:0;padding-block:10rem 5.5rem}
