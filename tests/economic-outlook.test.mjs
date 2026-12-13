@@ -1,3 +1,4 @@
+import { webEdition } from "../src/site/briefs.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createHash } from "node:crypto";
@@ -30,7 +31,9 @@ test("the newest outlook leads and every edition keeps its own page", () => {
 test("December article is crawlable, citable, and opens the approved full report", () => {
   const html = readFileSync(`dist/client${outlook.path}.html`, "utf8");
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
-  assert.ok(html.includes(outlook.abstract));
+  const edition = webEdition(outlook);
+  assert.ok(html.includes(edition.summary));
+  assert.ok(html.includes(outlook.bibliographicTitle));
   const pdfPath = "/media/outlooks/december-2026/sozorock-outlook-december-2026.pdf";
   assert.equal(outlook.publicPdf, pdfPath);
   const pdf = readFileSync(`dist/client${pdfPath}`);
@@ -48,10 +51,22 @@ test("December article is crawlable, citable, and opens the approved full report
       assert.doesNotMatch(page, /name="deliveryConsent"|Free PDF with email verification/);
     }
   }
-  for (const section of outlook.article.sections) assert.ok(html.includes(section.heading));
+  for (const record of economicOutlooks) {
+    const summary = webEdition(record);
+    const page = readFileSync("dist/client" + record.path + ".html", "utf8");
+    assert.deepEqual(summary.sections.map(s => s.exhibit), record.article.sections.map(s => s.exhibit));
+    assert.equal((page.match(/<table>/gu) || []).length, tableCount(record));
+    for (const section of summary.sections) {
+      for (const title of [section.heading, section.finding]) {
+        assert.ok(page.includes(title), title);
+        assert.ok(title.split(/\s+/u).length <= 8, title);
+      }
+      for (const paragraph of section.paragraphs) assert.ok(paragraph.split(/\s+/u).length <= 45, paragraph);
+    }
+  }
   assert.equal((html.match(/<table>/g) || []).length, tableCount(outlook));
   assert.ok(html.includes("Open the report"));
-  assert.ok(html.includes(outlook.article.outlook_heading));
+  assert.ok(html.includes(edition.outlook_heading));
   assert.doesNotMatch(html, /nine-page|Nine pages|October 2027/);
   assert.match(html, new RegExp(`property="og:title" content="${outlook.shareTitle}"`));
   assert.match(html, /citation_author" content="Adeyemo, Oluwabiyi"/);

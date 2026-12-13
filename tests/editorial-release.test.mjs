@@ -82,7 +82,7 @@ test('every volume identifies its author, scope and verification requirement bef
   const cover=html.indexOf('class="volume"');
   assert.ok(title>=0 && title<access && access<cover && cover<abstract,slug);
   assert.ok(html.includes(report.bibliographicTitle),slug);
-  assert.ok(html.includes(report.abstract),slug);
+  assert.ok(visible(html).includes(report.abstract),slug);
   assert.match(html,/<meta name="citation_author" content="Adeyemo, Oluwabiyi"/);
   assert.doesNotMatch(html,/<meta name="citation_pdf_url"/);
  }

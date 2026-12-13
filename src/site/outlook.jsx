@@ -1,3 +1,4 @@
+import { webEdition } from "./briefs";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "../router";
 import { Opening } from "./press";
@@ -37,12 +38,12 @@ function exhibitTables(exhibit) {
   }));
 }
 
-function Exhibit({ outlook, number, label }) {
+function Exhibit({ outlook, number, label, finding, context }) {
   const exhibit = outlook.exhibits[number];
   return <figure className="outlook-exhibit exhibit stack" aria-labelledby={`exhibit-${number}-title`}>
-    <figcaption><p className="outlook-label">Exhibit {label}</p><h3 id={`exhibit-${number}-title`}>{exhibit.headline}</h3><p>{exhibit.metric}</p></figcaption>
+    <figcaption><p className="outlook-label">Exhibit {label}</p><h3 id={`exhibit-${number}-title`}>{finding || exhibit.headline}</h3><p>{exhibit.metric}</p></figcaption>
     <OutlookPlot number={Number(number)} exhibit={exhibit} december={Boolean(outlook.publicPdf)} />
-    <p className="outlook-source">{exhibit.note}</p>
+    <p className="outlook-source">{context || exhibit.note}</p>
     <Sources outlook={outlook} ids={exhibit.sources} />
     <p className="outlook-exhibit-mark"><span>The SozoRock Foundation · {outlook.date}</span>{" · "}<span>Exhibit {exhibit.reportNumber || number} in the full report</span></p>
     <details><summary>View exhibit data</summary>{exhibitTables(exhibit).map(table => <div key={table.key} className="outlook-table" role="region" tabIndex={0} aria-label={`Exhibit ${label} data`}><table><caption>{table.caption}</caption><thead><tr>{table.cols.map(col => <th scope="col" key={col}>{table.labels[col] || columnLabels[col] || col}</th>)}</tr></thead><tbody>{table.rows.map((row, i) => <tr key={i}>{table.cols.map((col, j) => j === 0 ? <th scope="row" key={col}>{row[col]}</th> : <td key={col}>{typeof row[col] === "number" ? row[col].toLocaleString("en-US") : row[col]}</td>)}</tr>)}</tbody></table></div>)}</details>
@@ -97,7 +98,7 @@ export function ShareTools({ outlook, variant = "row" }) {
 }
 
 export function OutlookPage({ outlook }) {
-  const article = outlook.article;
+  const article = webEdition(outlook);
   const direct = outlook.publicPdf;
   return <article className="reader">
     <Opening label={<a href="/publications">{outlook.series} · {outlook.date}</a>}
@@ -112,11 +113,12 @@ export function OutlookPage({ outlook }) {
       <h2>{outlook.bibliographicTitle || outlook.displayTitle}</h2>
       <p className="small"><Link href="/leadership">{outlook.author}</Link> · The SozoRock Foundation · {outlook.date}</p>
       <ShareTools outlook={outlook} />
-      <p className="lead">{outlook.abstract}</p>
+      <p className="label">Web summary</p>
+      <p className="lead">{article.summary || outlook.abstract}</p>
       {article.intro !== outlook.abstract && <p>{article.intro}</p>}
       <Sources outlook={outlook} ids={article.intro_sources} />
-      {article.sections.map((section, i) => <section key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map(p => <p key={p}>{p}</p>)}<Sources outlook={outlook} ids={section.sources} /><Exhibit outlook={outlook} number={section.exhibit} label={i + 1} /></section>)}
-      <section><h2>{article.outlook_heading || "The outlook through October 2027"}</h2><p>{article.outlook}</p>{article.watch && <div className="outlook-watch"><p className="outlook-label">{article.watch_intro}</p><ul>{article.watch.map(w => <li key={w.what}><span>{w.what}</span><span>{w.when} · <a href={outlook.sources[w.source].url}>{outlook.sources[w.source].organization}</a></span></li>)}</ul></div>}<div className="outlook-download">
+      {article.sections.map((section, i) => <section key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map(p => <p key={p}>{p}</p>)}<Sources outlook={outlook} ids={section.sources} /><Exhibit outlook={outlook} number={section.exhibit} finding={section.finding} context={section.context} label={i + 1} /></section>)}
+      <section><h2>{article.outlook_heading || "The outlook through October 2027"}</h2><p>{article.outlook}</p>{article.watch && <div className="outlook-watch"><p className="outlook-label">Release calendar at publication · {outlook.date}</p><ul>{article.watch.map(w => <li key={w.what}><span>{w.what}</span><span>{w.when.replace("Quarterly; next", "Quarterly. Next")} · <a href={outlook.sources[w.source].url}>{outlook.sources[w.source].organization}</a></span></li>)}</ul></div>}<div className="outlook-download">
         {direct ? <a className="action" href={direct}>Open the December report</a> : <a className="action" href={outlook.accessPath}>Get the October report</a>}
       </div></section>
       <section className="outlook-about"><h2>About this analysis</h2><p>{article.methods}</p><h3>About the author</h3><AuthorProfile outlook={outlook} /><h3>Cite this outlook</h3><p>{outlook.citation}</p><div className="outlook-citation-links"><CopyText text={`${outlook.citation} ${outlook.canonicalUrl}`}>Copy citation</CopyText><a href={`${outlook.assetBase}/citation.ris`} download>RIS</a><a href={`${outlook.assetBase}/citation.bib`} download>BibTeX</a></div></section>
