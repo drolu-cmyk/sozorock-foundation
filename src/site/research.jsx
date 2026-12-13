@@ -104,6 +104,17 @@ function SeriesPage() {
   </>;
 }
 
+// Keep the registered abstract in order, breaking only between sentences.
+function Abstract({ text }) {
+  const paragraphs = [];
+  for (const sentence of text.split(/(?<=\.) (?=[A-Z])/u)) {
+    const last = paragraphs.at(-1);
+    if (last && (last + " " + sentence).split(/\s+/u).length <= 45) paragraphs[paragraphs.length - 1] += " " + sentence;
+    else paragraphs.push(sentence);
+  }
+  return paragraphs.map(block => <p key={block}>{block}</p>);
+}
+
 function PublicationPage({ publication: p }) {
   const info = seriesInfo[p.slug];
   return <>
@@ -116,7 +127,7 @@ function PublicationPage({ publication: p }) {
       <p>{p.author}</p>{p.contributor && <p>{"Contributor: " + p.contributor}</p>}
       <Source>{p.publisher || "The SozoRock Foundation, Inc."} · {p.date}</Source>
       <a href="#citation">Find the citation</a></>}>
-      <div className="ns-abstract stack"><h3>Abstract</h3><p>{p.abstract}</p></div>
+      <div className="ns-abstract stack"><h3>Abstract</h3><Abstract text={p.abstract} /></div>
     </Spread>
     <Spread tone="pale" title="Where the findings apply" label="Scope" intro={<p>{info.scope}</p>}>
       <Passage items={[["Who can use it", info.who], ["What it informs", info.informs]]} />

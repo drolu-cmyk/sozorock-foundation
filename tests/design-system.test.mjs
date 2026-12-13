@@ -56,14 +56,16 @@ test("the AI Lab example preserves the class account and caption text", async ()
   assert.equal(plain(section.split("Transcript</summary>")[1]), text);
 });
 
-test("no byline or schema links to ORCID and both roundtable accounts identify the source", async () => {
+test("no byline or schema links to ORCID and both primary care exhibits identify the source", async () => {
   for (const route of APP_ROUTES) {
     const page = await readFile(built((route.slice(1) || "index") + ".html"), "utf8");
     assert.doesNotMatch(page, /orcid\.org/iu, route);
     if (["/platforms/health", "/events"].includes(route)) {
-      assert.match(page, /2025 Health Equity Roundtable.*a public health director reported 12,000 residents per primary care clinician/u);
-      assert.match(page, /has not independently verified the ratio/u);
-      assert.doesNotMatch(page, /12,000\+/u);
+      assert.match(page, /Orleans County, New York State.*13,400/u);
+      assert.match(page, /Genesee County, New York State.*3,210/u);
+      assert.match(page, /2025-2030-gow-cha_chip_csp_fullnarrative-updated#page=98/u);
+      assert.match(page, /2025-2030-gow-cha_chip_csp_fullnarrative-updated#page=41/u);
+      assert.doesNotMatch(page, /12,000|independently verified the ratio/u);
     }
   }
 });

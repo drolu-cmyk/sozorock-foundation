@@ -31,7 +31,7 @@ export function PartnerForm() {
       if (!response.ok) throw new Error(body.error || "We could not send this right now.");
       form.reset();
       setStatus("sent");
-      setMessage("Thank you. We have your note and will be in touch.");
+      setMessage("Thank you. We received your message and will be in touch.");
     } catch (error) {
       setStatus("error");
       setMessage(error.message || "We could not send this right now. Email contact@sozorockfoundation.org.");
