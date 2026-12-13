@@ -76,7 +76,7 @@
 .sr .stat .value { color: var(--accent); font: var(--display); letter-spacing: -.025em; }
 .sr .series { display: grid; gap: 1.5rem; }
 .sr .measure { display: flex; align-items: end; justify-content: space-between; gap: .75rem; }
-.sr .measure strong { color: var(--accent); font: var(--h3); }
+.sr .measure strong { flex: none; white-space: nowrap; color: var(--accent); font: var(--h3); }
 .sr .exhibit svg { margin-block: .5rem; height: 1.5rem; }
 .sr summary { color: var(--accent); font: var(--label); padding-block: .75rem; width: fit-content; }
 .sr summary:hover { text-decoration: underline; }

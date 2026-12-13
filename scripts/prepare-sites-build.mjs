@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { createServer } from "vite";
+import { build, createServer } from "vite";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { fileURLToPath } from "node:url";
@@ -52,6 +52,16 @@ mkdirSync(path.join(dist, "server"), { recursive: true });
 mkdirSync(path.join(dist, ".openai"), { recursive: true });
 copyFileSync(worker, path.join(dist, "server", "index.js"));
 copyFileSync(hosting, path.join(dist, ".openai", "hosting.json"));
+
+// Compile the guide separately so a design change cannot split or invalidate
+// the existing application bundle. Public assets were copied by the site build.
+await build({
+  build: {
+    emptyOutDir: false,
+    copyPublicDir: false,
+    rolldownOptions: { input: "design.html" },
+  },
+});
 
 const baseHtml = readFileSync(index, "utf8");
 const renderServer = await createServer({ server: { middlewareMode: true, warmup: { clientFiles: [] }, watch: null }, optimizeDeps: { noDiscovery: true, include: [] }, appType: "custom" });
