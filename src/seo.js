@@ -1,3 +1,4 @@
+import { films } from "./site/films.js";
 import { economicOutlooks } from "./outlooks.js";
 import { securityReviews } from "./reviews.js";
 import { leaders, publications } from "./siteData.js";
@@ -370,6 +371,18 @@ export function getSeoForPath(inputPathname = "/") {
           publisher: { "@id": ORGANIZATION_ID },
         }
       : null,
+    ...Object.entries(films).filter(([, film]) => film.path === pathname).map(([name, film]) => ({
+      "@type": "VideoObject",
+      "@id": canonicalUrl + "/#film-" + name,
+      name: film.title,
+      description: film.script[0],
+      thumbnailUrl: [SITE_ORIGIN + "/media/films/" + name + ".webp"],
+      contentUrl: SITE_ORIGIN + (name === "foundation" ? "/media/foundation-film-1080.mp4" : "/media/films/" + name + ".mp4"),
+      duration: "PT" + film.duration + "S",
+      uploadDate: "2026-12-13",
+      publisher: { "@id": ORGANIZATION_ID },
+      inLanguage: "en-US",
+    })),
     publication ? publicationSchema(publication, canonicalUrl) : null,
     pathname === "/leadership"
       ? {

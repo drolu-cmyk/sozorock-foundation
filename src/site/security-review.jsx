@@ -1,3 +1,4 @@
+import { Film } from "./Film";
 import { Fragment } from "react";
 import { Link } from "../router";
 import { CopyText, ShareTools } from "./outlook";
@@ -112,6 +113,7 @@ export function SecurityReviewPage({ review: original }) {
     </Opening>
     <div className="outlook-reading" id="review-analysis">
       <h2>{review.displayTitle}</h2>
+      {review.slug === "security-review-no-1" && <Film name="security-review" />}
       <p className="small">Web briefing · <Link href="/leadership">{review.author}</Link> · The SozoRock Foundation · {review.date}</p>
       <ShareTools outlook={review} />
       {review.sections.map(section => <Section key={section.id} review={review} section={section} />)}

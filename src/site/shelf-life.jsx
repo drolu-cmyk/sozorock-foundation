@@ -1,3 +1,4 @@
+import { Film } from "./Film";
 import { useState } from "react";
 import { ActionBand, Source } from "../design/Components";
 import { Opening, Spread } from "./press";
@@ -73,6 +74,7 @@ export function ShelfLifePage() {
     <Spread id="shelf-life-why-title" label="Post quantum readiness" title="A record can outlast its protection"
       tone="pale" intro={<><p>Encrypted information collected today could still be sensitive when future technology can read it. Replacing encryption also takes time.</p>
       <Source href="https://www.nist.gov/cybersecurity/what-post-quantum-cryptography">National Institute of Standards and Technology, accessed December 12, 2026</Source></>}>
+      <Film name="shelf-life" />
       <h3>How the comparison works</h3>
       <p>Based on Mosca’s inequality, a shortfall occurs when privacy time plus the time to change encryption exceeds the time available. Equal totals leave no margin.</p>
       <Source href="https://docbox.etsi.org/Workshop/2024/05_QuantumSafeCryptoConference/EXECUTIVE_TRACK/IQC_MOSCA.pdf">Michele Mosca, ETSI Quantum Safe Cryptography Conference, 2024</Source>

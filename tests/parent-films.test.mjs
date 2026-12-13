@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import { readFileSync, statSync } from "node:fs";
+import test from "node:test";
+import { films } from "../src/site/films.js";
+
+const root = "dist/client";
+for (const [key, film] of Object.entries(films)) {
+  test("film, captions and public record stay together for " + key, () => {
+    const html = readFileSync(root + (film.path === "/" ? "/index" : film.path) + ".html", "utf8");
+    const prefix = "/media/films/" + key;
+    const src = key === "foundation" ? "/media/foundation-film-1080.mp4" : prefix + ".mp4";
+    for (const path of [src, prefix + ".webm", prefix + ".webp", prefix + ".vtt"]) {
+      assert.ok(html.includes(path), path);
+      const bytes = statSync(root + path).size;
+      assert.ok(bytes > 0 && bytes < (path.endsWith(".webp") ? 150000 : 25000000), path);
+    }
+    const track = readFileSync(root + prefix + ".vtt", "utf8");
+    const words = track.trim().split(/\r?\n/).filter(line => line && line !== "WEBVTT" && !line.includes("-->"));
+    assert.equal(words.join(" "), film.script.join(" "));
+    assert.ok(html.includes("Transcript"));
+    assert.ok(html.includes("PT" + film.duration + "S"));
+  });
+}
+test("both opening crops have lightweight posters and video fallbacks", () => {
+  for (const layout of ["desktop", "mobile"]) {
+    for (const ext of ["mp4", "webm", "webp"]) {
+      const file = root + "/media/films/home-" + layout + "." + ext;
+      const bytes = statSync(file).size;
+      assert.ok(bytes > 0 && bytes < (ext === "webp" ? 150000 : layout === "mobile" ? 3000000 : 25000000));
+    }
+  }
+});

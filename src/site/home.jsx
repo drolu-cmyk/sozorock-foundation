@@ -1,3 +1,4 @@
+import { Film } from "./Film";
 import { Action, ActionBand, Hero, Source, Stat } from "../design/Components";
 import { ClassExample } from "../design/ClassExample";
 import { Spread } from "./press";
@@ -41,9 +42,9 @@ export function HomePage() {
   return <>
     <Hero title={<><span>Healthier communities.</span>{" "}<span>Stronger systems.</span>{" "}<em>A say in what's next.</em></>}
       intro="We help people reach primary care, train teams to protect health systems and involve communities in AI decisions."
-      action={["Explore our work", "/platforms"]} art="counties" alt="The map shows county boundaries across the contiguous United States." />
+      action={["Explore our work", "/platforms"]} art="counties" loop="home" alt="The map shows county boundaries across the contiguous United States." />
     <Spread id="why" label="Primary care access" title="A nearby clinic can still feel far"
-      intro={<p>A parent may have to choose between a shift and an appointment. Even with a ride, finding a provider who can see the family can take time.</p>}>
+      intro={<><p>A parent may have to choose between a shift and an appointment. Even with a ride, finding a provider who can see the family can take time.</p><Film name="foundation" /></>}>
       <Stat value="102 million" source={<Source href="https://data.hrsa.gov/Default/GenerateHPSAQuarterlyReport">Health Resources and Services Administration, September 30, 2026. Rounded to the nearest million.</Source>}>
         people lived in US areas with a designated shortage of primary care professionals.
       </Stat>
