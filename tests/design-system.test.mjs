@@ -16,7 +16,7 @@ test("the design guide is a separate, prerendered, unindexed page", async () => 
   assert.match(html, /src="\/assets\/design-[^"]+\.js"/u);
   assert.equal(plain(html.match(/<h1[^>]*>(.*?)<\/h1>/u)[1]), "Healthier communities. Stronger systems. A say in what's next.");
   assert.equal(html.match(/<fieldset disabled=""/gu)?.length, 2, "forms are inert without hydration");
-  assert.doesNotMatch(await readFile(built("index.html"), "utf8"), /\/assets\/design-|\/design-media\//u);
+  assert.doesNotMatch(await readFile(built("index.html"), "utf8"), /\/assets\/design-|id="foundations"/u);
 });
 
 test("all six approved stills stay within the poster budget", async () => {

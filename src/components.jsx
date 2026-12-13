@@ -142,23 +142,23 @@ export function EngagementForm({ kind }) {
         </div>
       ) : (
         <>
-          <p className="form-note">Required fields are marked *.</p>
+          <p className="form-note full">Required fields are marked *.</p>
           <div className="field-row">
             <label>First name *<input name="firstName" autoComplete="given-name" required /></label>
             <label>Last name *<input name="lastName" autoComplete="family-name" required /></label>
           </div>
           <label>Email *<input type="email" name="email" autoComplete="email" required /></label>
           {!participation && <label>Organization or affiliation *<input name="organization" maxLength="180" autoComplete="organization" required /></label>}
-          {participation ? <label>Your perspective<select name="perspective" required defaultValue=""><option value="" disabled>Select an option</option>{["Student / learner", "Educator", "Worker", "Job seeker", "Employer / workforce professional", "Researcher", "Community organization", "Government / public sector", "Technology practitioner", "Other"].map(role => <option key={role}>{role}</option>)}</select></label> : <label>Organization type *<select name="role" required defaultValue=""><option value="" disabled>Select an option</option>{roles.map((role) => <option key={role}>{role}</option>)}</select></label>}
+          {participation ? <label>Your perspective (optional)<select name="perspective" defaultValue=""><option value="" disabled>Select an option</option>{["Student / learner", "Educator", "Worker", "Job seeker", "Employer / workforce professional", "Researcher", "Community organization", "Government / public sector", "Technology practitioner", "Other"].map(role => <option key={role}>{role}</option>)}</select></label> : <label>Organization type *<select name="role" required defaultValue=""><option value="" disabled>Select an option</option>{roles.map((role) => <option key={role}>{role}</option>)}</select></label>}
           {!participation && <><label>Role or job title *<input name="jobTitle" autoComplete="organization-title" maxLength="100" required /></label><label>Subject *<input name="subject" maxLength="120" required /></label></>}
           <label>City, state, or region *<input name="location" maxLength="160" autoComplete="address-level1" required /></label>
           {!participation && <label>Area of interest *<select name="interest" required defaultValue=""><option value="" disabled>Select an option</option>{options.map((option) => <option key={option} value={option}>{optionLabels[option] || option}</option>)}</select></label>}
-          <label>{participation ? "What AI-related question deserves attention?" : "Message *"}<textarea name="message" rows="5" minLength="20" maxLength="600" required /></label>
+          <label>{participation ? "What question about AI deserves attention? *" : "Message *"}<textarea name="message" rows="5" minLength="20" maxLength="600" required /></label>
           {participation && <label>Interested in a future Fireside or deliberation? (optional)<select name="futureParticipation" defaultValue=""><option value="">Select an option</option><option>Yes</option><option>I would like more information</option><option>Not at this time</option></select></label>}
           <div className="access-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex="-1" autoComplete="off" /></label></div>
           <label className="check-field"><input name="consent" type="checkbox" value="yes" required /><span>I agree that The SozoRock Foundation, Inc. may use this information to respond to my inquiry. I have read the <Link href="/privacy">Privacy Notice</Link>.</span></label>
-          <p className="form-note" id="engagement-note">Do not submit patient, student, employee, financial, legal, account, or other sensitive information.</p>
-          <button className="button button-primary" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : participation ? "Send expression of interest" : `Send ${kind.toLowerCase()} inquiry`}</button>
+          <p className="form-note full" id="engagement-note">Do not submit patient, student, employee, financial, legal, account, or other sensitive information.</p>
+          <button className="button button-primary action" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : participation ? "Register interest" : `Send ${kind.toLowerCase()} inquiry`}</button>
           <p id="engagement-status" className={`access-status ${status === "error" ? "is-error" : ""}`} role="status" aria-live="polite">{message}</p>
         </>
       )}

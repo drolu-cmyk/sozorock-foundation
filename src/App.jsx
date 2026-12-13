@@ -1,3 +1,5 @@
+import "./styles.css";
+import "./site-2026.css";
 import { useEffect } from "react";
 
 import { NotFoundPage } from "./Pages";
@@ -9,8 +11,6 @@ import { securityReviews } from "./reviews";
 import { SecurityReviewPage } from "./site/security-review";
 import { useCurrentPath } from "./router";
 import { getSeoForPath } from "./seoRuntime";
-import { HomePage } from "./site/home";
-import { AiLabPage, AiSocietyPage, HealthPage, OurWorkPage, WorkforcePage } from "./site/work";
 import { AccessPage, PublicationPage, ResearchPage } from "./site/research";
 import { ShelfLifePage } from "./site/shelf-life";
 import { AboutPage, ContactPage, EventsPage, LeadershipPage, LegalPage, PartnerPage, SupportPage, legalPages } from "./site/about";
@@ -19,12 +19,6 @@ import { AboutPage, ContactPage, EventsPage, LeadershipPage, LegalPage, PartnerP
 export const retiredRoutes = { "/platforms/applied-learning": "/workforce", "/platforms/institute": "/publications", "/insights": "/publications", "/shelf-life-test": "/shelf-life" };
 
 const pages = {
-  "/": HomePage,
-  "/platforms": OurWorkPage,
-  "/platforms/health": HealthPage,
-  "/workforce": WorkforcePage,
-  "/ai-society": AiSocietyPage,
-  "/platforms/ai-lab": AiLabPage,
   "/events": EventsPage,
   "/about": AboutPage,
   "/leadership": LeadershipPage,

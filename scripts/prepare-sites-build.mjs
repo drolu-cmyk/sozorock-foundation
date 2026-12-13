@@ -65,7 +65,7 @@ await build({
 
 const baseHtml = readFileSync(index, "utf8");
 const renderServer = await createServer({ server: { middlewareMode: true, warmup: { clientFiles: [] }, watch: null }, optimizeDeps: { noDiscovery: true, include: [] }, appType: "custom" });
-const { App } = await renderServer.ssrLoadModule("/src/App.jsx");
+const { screen } = await renderServer.ssrLoadModule("/src/screens.jsx");
 const { DesignPage } = await renderServer.ssrLoadModule("/src/design/DesignPage.jsx");
 const designHtml = readFileSync(path.join(dist, "client", "design.html"), "utf8");
 
@@ -95,12 +95,12 @@ function upsertCanonical(html, href) {
     : html.replace("</head>", `    ${tag}\n  </head>`);
 }
 
-function routeHtml(route) {
+async function routeHtml(route) {
   const seo = getSeoForPath(route);
   const design = route === "/design";
-  const Page = design ? DesignPage : App;
+  const page = design ? createElement(DesignPage) : await screen(route);
   let html = replaceTitle(design ? designHtml : baseHtml, seo.title);
-  html = html.replace('<div id="root"></div>', () => `<div id="root">${renderToString(createElement(Page, { initialPath: route }))}</div>`);
+  html = html.replace('<div id="root"></div>', () => `<div id="root">${renderToString(page)}</div>`);
   html = upsertCanonical(html, seo.canonicalUrl);
   html = upsertMeta(html, "name", "description", seo.description);
   html = upsertMeta(html, "name", "keywords", seo.keywords);
@@ -152,11 +152,11 @@ function routeHtml(route) {
   return html.replace("</head>", `    <script id="site-schema" type="application/ld+json">${schema}</script>\n  </head>`);
 }
 
-writeFileSync(index, routeHtml("/"));
+writeFileSync(index, await routeHtml("/"));
 // The guide is a standalone preview entry, outside the permanent production routes.
-writeFileSync(path.join(dist, "client", "design.html"), routeHtml("/design"));
+writeFileSync(path.join(dist, "client", "design.html"), await routeHtml("/design"));
 
-let notFoundHtml = routeHtml("/__not-found");
+let notFoundHtml = await routeHtml("/__not-found");
 notFoundHtml = upsertMeta(notFoundHtml, "name", "robots", "noindex, follow, noarchive");
 notFoundHtml = notFoundHtml.replace(/<link\s+rel="canonical"[^>]*>\s*/u, "");
 writeFileSync(path.join(dist, "client", "404.html"), notFoundHtml);
@@ -164,7 +164,7 @@ writeFileSync(path.join(dist, "client", "404.html"), notFoundHtml);
 for (const route of permanentRoutes) {
   const routeFile = path.join(dist, "client", `${route.slice(1)}.html`);
   mkdirSync(path.dirname(routeFile), { recursive: true });
-  writeFileSync(routeFile, routeHtml(route));
+  writeFileSync(routeFile, await routeHtml(route));
 }
 
 console.log(`Prepared CloudFront build with ${permanentRoutes.length} crawler-ready route entries and the dynamic React runtime.`);

@@ -3,7 +3,7 @@ import { EngagementForm } from "../components";
 import { Link } from "../router";
 import { leaders } from "../siteData";
 import { Band, Btn, Fig, FormSection, Go, Head, Hero, More, RoundtableAccount, Sec, Steps, Tile } from "./ui";
-import { UpcomingTiles } from "./home";
+import { UpcomingTiles } from "./agenda";
 
 const ROLES = ["Individual or family", "Community organization", "Licensed provider or health organization", "County, state, or public agency", "University or researcher", "Foundation or funder", "Corporate organization", "Other"];
 const TOPICS = ["Rural health transformation, Capital Region", "Rural health workforce and care delivery", "Who Decides? Forum on AI, learning and work", "All of these"];
