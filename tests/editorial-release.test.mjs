@@ -40,13 +40,13 @@ test('approved pages retain the core programs and claim boundaries',()=>{
   const work=visible(page('platforms'));
   for(const term of ['Three gaps we work to close.','Health Equity Hubs','Primary Care Access Program','Nike Oye','Jordan Hare','Anthony Abraham','Dr. Oluwabiyi Adeyemo','Funding never buys a conclusion.']) assert.ok(work.includes(term),term);
   const health=visible(page('platforms/health'));
-  for(const term of ['libraries, community centers and homes','Library Health Equity Hub','Community Health Equity Hub','Home Health Equity Hub','Health Access Day','Clinical care remains with the licensed provider.','Membership is not health insurance.','Participant reported context']) assert.ok(health.includes(term),term);
+  for(const term of ['libraries, community centers and homes','Library Health Equity Hub','Community Health Equity Hub','Home Health Equity Hub','Health Access Day','Clinical care remains with the licensed provider.','Membership is not health insurance.','2025 Health Equity Roundtable in Western New York, New York State','a public health director reported 12,000 residents per primary care clinician','The Foundation has not independently verified the ratio.']) assert.ok(health.includes(term),term);
   const support=visible(page('support'));
   for(const term of ['Clinical care remains with the licensed provider.','Membership is not health insurance.']) assert.ok(support.includes(term),term);
   const events=visible(page('events'));
   assert.doesNotMatch(events,/industry, county and academic leaders|providers, public health, educators and communities/i);
   assert.doesNotMatch(home,/12 months|two hours|founder/i);
-  for(const term of ['Western New York preplanning roundtable','Dates are announced as they are confirmed.','Date to be announced','Participant reported context']) assert.ok(events.includes(term),term);
+  for(const term of ['Western New York preplanning roundtable','Dates are announced as they are confirmed.','Date to be announced','2025 Health Equity Roundtable in Western New York, New York State','a public health director reported 12,000 residents per primary care clinician','The Foundation has not independently verified the ratio.']) assert.ok(events.includes(term),term);
 });
 test('all approved routes have one heading, unique canonical metadata, and working internal destinations',()=>{
  const paths=JSON.parse(readFileSync('src/approved-metadata.json','utf8'));

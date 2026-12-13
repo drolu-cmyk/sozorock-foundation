@@ -1,6 +1,6 @@
 import { EngagementForm } from "../components";
 import { PartnerForm } from "./forms";
-import { AI_LAB, EVIDENCE, HEALTH, Band, Btn, Bullets, Fig, FormSection, Gantt, Go, Head, Hero, Meter, More, Sec, Segs, Steps, Tile } from "./ui";
+import { AI_LAB, EVIDENCE, HEALTH, Band, Btn, Bullets, Fig, FormSection, Gantt, Go, Head, Hero, Meter, More, RoundtableAccount, Sec, Segs, Steps, Tile } from "./ui";
 import { upcoming } from "./home";
 
 const people = {
@@ -158,7 +158,7 @@ export function HealthPage() {
       <Head id="hwhy-title" eyebrow="Why it matters" title="Too many people cannot get the primary care they need." />
       <div className="ns-grid g2 wide">
         <Fig size="n104" value="1 in 4" viz={<Segs on={1} of={4} />} line="New Yorkers live where primary care is short." source="5.29M of 19.9M residents. HRSA, Sep 2026; Census ACS 2024." />
-        <Fig size="n104" tone="navy" value="12,000+" line="residents per primary care clinician, as reported by a regional public health director at our 2025 Western New York roundtable." source="Participant reported context, not an independently verified estimate. Documented in the Rural Equity Blueprint Series, Volume 1." />
+        <RoundtableAccount />
       </div>
     </Sec>
 

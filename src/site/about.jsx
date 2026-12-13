@@ -2,7 +2,7 @@ import { useState } from "react";
 import { EngagementForm } from "../components";
 import { Link } from "../router";
 import { leaders } from "../siteData";
-import { Band, Btn, Fig, FormSection, Go, Head, Hero, More, Sec, Steps, Tile } from "./ui";
+import { Band, Btn, Fig, FormSection, Go, Head, Hero, More, RoundtableAccount, Sec, Steps, Tile } from "./ui";
 import { UpcomingTiles } from "./home";
 
 const ROLES = ["Individual or family", "Community organization", "Licensed provider or health organization", "County, state, or public agency", "University or researcher", "Foundation or funder", "Corporate organization", "Other"];
@@ -84,11 +84,10 @@ export function EventsPage() {
           </dl>
           <div className="ns-actions" style={{ marginTop: 40 }}><Btn href="/publication/rebs-v1-2025" tone="light">Read the findings</Btn></div>
         </div>
-        <figure style={{ background: "var(--royal)", borderRadius: 4, padding: 56 }}>
-          <div className="ns-num n96" style={{ color: "#fff" }}>12,000+</div>
-          <p style={{ marginTop: 16, fontSize: 19, lineHeight: 1.45 }}>residents per primary care clinician, reported by a regional public health director.</p>
-          <figcaption className="ns-src" style={{ marginTop: 14 }}>Participant reported context, not an independently verified estimate. Documented in REBS, Volume 1. Participation does not imply endorsement.</figcaption>
-        </figure>
+        <div>
+          <RoundtableAccount />
+          <p className="ns-src" style={{ marginTop: 16, fontSize: 15 }}>Participation does not imply endorsement.</p>
+        </div>
       </div>
     </Sec>
     <FormSection id="register" eyebrow="Register interest" title="Be first to hear when dates are set." lede="Choose the conversations you care about. We will email you when a date and place are confirmed.">
