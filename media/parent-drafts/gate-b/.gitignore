@@ -1,0 +1,9 @@
+*.mp4
+node_modules/
+states.json
+crossing.txt
+scripts.json
+out/
+check/
+fonts/
+cues/
