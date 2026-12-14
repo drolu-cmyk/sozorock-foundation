@@ -1,0 +1,7 @@
+const fs=require('fs'),u=require('us-atlas/states-albers-10m.json'),f=require('topojson-client').feature(u,u.objects.states)
+fs.writeFileSync('states.json',JSON.stringify(f.features.map(s=>[s.id,(s.geometry.type==='Polygon'?[s.geometry.coordinates]:s.geometry.coordinates).map(p=>p[0].map(q=>q.map(Math.round)))])))
+for(let dir of ['out','check','cues','fonts'])fs.mkdirSync(dir,{recursive:true})
+for(let name of ['bold','sans'])fs.copyFileSync('../gate-a/intro/film/'+name+'.ttf','fonts/'+name+'.ttf')
+fs.copyFileSync('../prep/crossing.txt','crossing.txt')
+fs.copyFileSync('../scripts.json','scripts.json')
+;['foundation','health-access','workforce','society','shelf-life','security-review','outlook'].forEach((f,i)=>fs.copyFileSync('../../../public/media/films/'+f+'.vtt','cues/'+['F2','F3','F4','F5','F6','F7a','F7b'][i]+'.vtt'))
