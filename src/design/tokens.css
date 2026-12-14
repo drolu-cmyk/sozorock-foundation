@@ -54,8 +54,8 @@
   --width: 86rem;
   --space: clamp(4rem, 7.5vw, 8rem);
   --quick: 200ms;
-  --enter: 330ms;
-  --ease: cubic-bezier(.22, .61, .36, 1);
+  --enter: 760ms;
+  --ease: cubic-bezier(.32, .72, 0, 1);
   font: var(--body);
   color: var(--copy);
   background: var(--paper);

@@ -1,3 +1,4 @@
+import { ProgramMap } from "../design/Motion";
 import { Film } from "./Film";
 import { Action, ActionBand, Feature, Hero, ProgramFeature, Source } from "../design/Components";
 import { DataExhibit } from "../design/Evidence";
@@ -63,6 +64,7 @@ export function HealthPage() {
       intro={<><p>The program plans to sponsor 12 months of primary care for up to 25 people in New York State starting in January 2027. Funding must be confirmed before enrollment.</p>
         <p>Applicants must be 64 or younger, have financial need and live with a chronic condition. One person per household may participate, in any county in New York State.</p>
         <Source>The SozoRock Foundation, program terms, December 2026</Source></>} action={["Ask about eligibility", HEALTH]}>
+      <ProgramMap />
       <h3>What sponsorship covers</h3>
       <p>Access to direct primary care with Dr. Michael Purcell at Purcell Integrative Osteopathic Care, ongoing telehealth, transportation assistance and health education.</p>
       <p>Clinical care remains with the licensed provider. Membership is not health insurance.</p>
@@ -149,32 +151,9 @@ export function AiSocietyPage() {
   </>;
 }
 
-export function AiLabPage() {
-  return <>
-    <Opening label={<a href="/platforms">Our Work</a>} title="Ready for what AI does next."
-      intro="Free weekly AI sessions for individuals. AI enablement for mission driven organizations. One platform neutral standard."
-      action={["For individuals", AI_LAB + "individuals/"]} secondary={["For organizations", AI_LAB + "organizations/"]}>
-      <div role="group" className="stack" aria-label="Free sessions every Tuesday at 6:30 pm in the Beacon Bank community room, Albany, New York State, since May 2026.">
-        <p className="display">Tuesdays<br /><em>6:30 pm</em></p><p>Beacon Bank community room, Albany, New York State</p>
-      </div>
-    </Opening>
-    <Spread label="Two programs" title="One standard for people and the organizations that serve them.">
-      <Passage items={[
-        ["Individuals", <><p>Free AI sessions, every Tuesday</p><p>Agents, voice, AI video and app building, for any background.</p></>],
-        ["Organizations", <><p>AI enablement for mission driven teams</p><p>Activation, train the trainer certification and AI governance.</p></>],
-        ["Standard", <><p>Platform neutral, human judgment first</p><p>ChatGPT, Claude, Copilot, Gemini, Grok and open models, with results published.</p></>],
-      ]} />
-    </Spread>
-    <ActionBand title="Bring the AI Lab to your organization." action={["Book a readiness call", AI_LAB + "organizations/#inquiry"]}>
-      A ninety day activation path, certified trainers and AI governance, as a sponsored cohort or a direct engagement.
-    </ActionBand>
-  </>;
-}
-
 export const programRoutes = {
   "/platforms": OurWorkPage,
   "/platforms/health": HealthPage,
   "/workforce": WorkforcePage,
   "/ai-society": AiSocietyPage,
-  "/platforms/ai-lab": AiLabPage,
 };

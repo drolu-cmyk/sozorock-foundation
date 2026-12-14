@@ -8,7 +8,11 @@ export async function screen(path) {
     const { HomePage } = await import("./site/home");
     return <Frame><HomePage /></Frame>;
   }
-  if (["/platforms", "/platforms/health", "/platforms/ai-lab", "/workforce", "/ai-society"].includes(key)) {
+  if (key === "/platforms/ai-lab") {
+    const { AiLabPage } = await import("./site/lab");
+    return <Frame><AiLabPage /></Frame>;
+  }
+  if (["/platforms", "/platforms/health", "/workforce", "/ai-society"].includes(key)) {
     const { programRoutes } = await import("./site/work");
     const Program = programRoutes[key];
     return <Frame><Program /></Frame>;

@@ -1,3 +1,5 @@
+import { Method } from "../design/Motion";
+import { Reveal } from "../design/Components";
 import { Film } from "./Film";
 import { Action, ActionBand, Hero, Source, Stat } from "../design/Components";
 import { ClassExample } from "../design/ClassExample";
@@ -42,20 +44,21 @@ export function HomePage() {
   return <>
     <Hero title={<><span>Healthier communities.</span>{" "}<span>Stronger systems.</span>{" "}<em>A say in what's next.</em></>}
       intro="We help people reach primary care, train teams to protect health systems and involve communities in AI decisions."
-      action={["Explore our work", "/platforms"]} art="counties" loop="home" alt="The map shows county boundaries across the contiguous United States." />
+      action={["Explore our work", "/platforms"]} art="counties" loop="home" alt="A shuttle crosses a suspension bridge." />
     <Spread id="why" label="Primary care access" title="A nearby clinic can still feel far"
       intro={<><p>A parent may have to choose between a shift and an appointment. Even with a ride, finding a provider who can see the family can take time.</p><Film name="foundation" /></>}>
       <Stat value="102 million" source={<Source href="https://data.hrsa.gov/Default/GenerateHPSAQuarterlyReport">Health Resources and Services Administration, September 30, 2026. Rounded to the nearest million.</Source>}>
         people lived in US areas with a designated shortage of primary care professionals.
       </Stat>
+      <Method id="visit-arc" />
     </Spread>
     <section id="programs" aria-label="Our programs">
       <div className="section dark">
         <div className="wrap flows">
-          {programs.map(([area, name, copy, path]) => <div className="grid" key={area}>
+          {programs.map(([area, name, copy, path]) => <Reveal className="grid" key={area}>
             <div className="stack"><p className="label">{area}</p><h2><a href={path}>{name}</a></h2></div>
             <p>{copy}</p>
-          </div>)}
+          </Reveal>)}
         </div>
       </div>
       <ClassExample />

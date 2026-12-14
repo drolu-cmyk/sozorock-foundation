@@ -1,3 +1,4 @@
+import { Count } from "./Motion";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 
 export const Still = createContext(false);
@@ -19,7 +20,7 @@ export function Reveal({ as: Tag = "div", children, ...props }) {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const css = getComputedStyle(el);
       flight = el.animate(
-        [{ transform: "translateY(9px)" }, { transform: "translateY(0)" }],
+        [{ transform: "translateY(12px)", opacity: 0 }, { transform: "translateY(0)" }],
         { duration: parseFloat(css.getPropertyValue("--enter")), easing: css.getPropertyValue("--ease").trim() },
       );
     });
@@ -112,7 +113,7 @@ function Loop({ name, alt, still }) {
       </video>}
     </div>
     {active && <button type="button" className="pause" onClick={() => setPaused(value => !value)}
-      aria-label={paused ? "Play the map animation" : "Pause the map animation"}>{paused ? "Play" : "Pause"}</button>}
+      aria-label={paused ? "Play the bridge animation" : "Pause the bridge animation"}>{paused ? "Play" : "Pause"}</button>}
   </>;
 }
 
@@ -142,7 +143,7 @@ export function Source({ href, children }) {
 
 export function Stat({ value, children, source }) {
   return <figure className="stat stack">
-    <Reveal as="p" className="value">{value}</Reveal>
+    <Count value={value} />
     <figcaption className="stack"><p>{children}</p>{source}</figcaption>
   </figure>;
 }

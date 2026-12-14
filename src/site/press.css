@@ -181,3 +181,44 @@ html:has(.press) {scroll-behavior:auto}
 @media(max-width:55rem) and (max-height:47rem) {
   .press .hero .pause {top:5rem;bottom:auto;right:var(--gutter);padding-inline:.75rem}
 }
+
+/* Keep live copy on the unlit part of the scene, even on wide monitors. */
+.press .hero:has(.relief) .hero-copy {max-width:47%;background:var(--relief-paper,var(--navy))}
+.press .hero:has(.relief) .display {font:660 clamp(2.4rem,4.1vw,4rem)/1.12 var(--sans);letter-spacing:-.04em}
+.press .hero:has(.relief) em {font-style:normal;font-weight:660}
+.press .hero .pause,.press .action {border-radius:4rem}
+.press .relief :is(img,video) {object-position:right center}
+.press .count-space {display:inline-grid;font-variant-numeric:tabular-nums}
+.press .count-space span {grid-area:1/1}
+.press .count-width {visibility:hidden}
+.press .read-value {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.press .method {width:min(100%,27rem);margin-inline:auto}
+.press .method svg {display:block;width:100%;height:auto;font-family:var(--sans)}
+.press .method figcaption {text-align:center;max-width:35ch;margin:1rem auto 0}
+.press .map-stage {position:relative;isolation:isolate;aspect-ratio:975/610;perspective:55rem;margin-block:1.5rem}
+.press .map-stage img {width:100%;height:100%;position:absolute;inset:0}
+.press .map-stage>img,.press .depth {transform:rotateX(12deg) rotateY(var(--turn));transition:transform 700ms var(--ease)}
+.press .map-stage>img {z-index:1}
+.press .depth {position:absolute;inset:0;transform-style:preserve-3d;opacity:.54}
+.press .turn {min-height:3rem}
+.press .turn:not([hidden]) {display:flex;gap:.5rem;flex-wrap:wrap}
+.press .turn button {padding:.65rem .9rem;border-radius:3rem;background:var(--ice);color:var(--navy);min-height:44px;font:var(--small)}
+.press .turn button:disabled {background:var(--chart-2)}
+.press .turn button:hover:not(:disabled) {background:white}
+.press .location {padding-bottom:2rem}
+.press .flows a {transition:color 210ms var(--ease)}
+.press .flows a:is(:hover,:focus-visible) {color:var(--chart-2)}
+@media(max-width:55rem){
+  .press .hero:has(.relief) .hero-copy {max-width:none;padding-top:6.5rem}
+  .press .hero:has(.relief) .display {font-size:clamp(2.125rem,9.9vw,2.5rem);line-height:1.15}
+  .press .relief :is(img,video) {width:100%;transform:translate(-50%,-56%)}
+  .press .hero .pause {top:auto;bottom:.75rem}
+}
+@media(prefers-reduced-motion:reduce){.press .map-stage>img {transform:none}}
+@media(max-width:23rem) and (max-height:40rem) {
+  .press .hero:has(.relief) .hero-copy {padding-top:5.25rem}
+  .press .hero:has(.relief) .display {font-size:2rem;line-height:1.08}
+  .press .hero:has(.relief) .lead {font-size:1.0625rem;line-height:1.45;margin-block:.65rem 1rem}
+  .press .hero:has(.relief) .relief {flex-basis:13rem}
+  .press .hero:has(.relief) .relief :is(img,video) {transform:translate(-50%,-62%)}
+}

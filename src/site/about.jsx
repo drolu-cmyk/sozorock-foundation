@@ -1,3 +1,4 @@
+import { Method } from "../design/Motion";
 import { useState, useEffect } from "react";
 import { EngagementForm } from "../components";
 import { Link } from "../router";
@@ -108,7 +109,7 @@ export function AboutPage() {
       intro={<><p>A nearby clinic can still be out of reach. At a planning session in Western New York, New York State, participants raised questions about primary care access.</p>
         <p>The discussion informed Access Day, a framework for rural health equity. It asks what people need before a visit and who can help.</p><SessionSource /></>}
       action={["Read Access Day", volume]}>
-      <img className="volume" src="/media/rebs-cover.webp" width="1100" height="1407" loading="lazy" alt="The cover of Access Day introduces a framework for rural health equity." />
+      <Method id="about-arc" />
     </Spread>
     <Spread id="leaders-title" tone="pale" label="Leadership" title="Who is responsible for the work?"
       intro={<><p>The Foundation organizes learning, convenes discussions and publishes research. Licensed providers make clinical decisions. Universities supervise academic work and assign grades.</p>
