@@ -126,8 +126,8 @@ function model(id,u,k){
  }}
  if(id==='clock'){actors[0].rotation.z=.92-3.61*v;if(i===7&&k===1)view(.01,-.1,12,0,0,0);else view(3,-6,5.7,0,.3,0,42)}
  if(id==='doors'){
- let shut=i===5||k===3||k===5;actors[0].position.x=3.19*(shut?1-v:k===1&&i!==4?v:1)
- if(i===4&&k===2)view(4.4-v,-6,5,0,0,1.5,45);else if(i===5&&k===0)view(4,-6,4,0,0,1.55,39)
+ let shut=i===5&&k!==5||k===3||k===5&&i!==5;actors[0].position.x=3.19*(shut?1-v:i===5&&k===5?v:1)
+ if(i===5&&k===5)view(-1,-7,2.6,0,0,1.5,39);else if(i===4&&k===2)view(4.4-v,-6,5,0,0,1.5,45);else if(i===5&&k===0)view(4,-6,4,0,0,1.55,39)
  else view(k%2?.8:0,-7+(shut?0:2.35*v),1.36,0,0,1.76,46)
  }
  if(id==='table'){
@@ -182,10 +182,10 @@ const storyboard={
  2:[['clock','Your shift starts Tuesday.'],['ride','So does your appointment.'],['doors','Who can open your record?'],['table','Who can question a decision?'],['cycle',''],['wide','Discuss a project']],
  3:[['town','The bus arrives too late.'],['town','What will the trip cost?'],['clock','What should I bring?'],['town','A closer place to connect'],['ride','Licensed providers deliver care.'],['wide','Find help with care']],
  4:[['doors','A staff member changes roles.'],['doors','Test the old login.'],['doors','Can the record still open?'],['doors','Can a mentor verify the fix?'],['work','Cybersecurity for health systems'],['work','Host a cohort']],
- 5:[['doors','Imagine a course application stalls.'],['table','Did a person check?'],['table','Can I ask for a review?'],['table','Who decides?'],['table','Put the answer in writing.'],['table','Bring your question.']],
+ 5:[['doors','Imagine a course application stalls.'],['table','Did a person check?'],['table','Can I ask for a review?'],['table','Who decides?'],['table','Put the answer in writing.'],['doors','Bring your question.']],
  6:[['archive','What must stay private?'],['archive','Someone could keep a copy.'],['bars',''],['bars',''],['bars',''],['archive','Try the Shelf Life Test']],
  7:[['clock','An update is out.'],['clock','Attempts within a day'],['doors','Who confirms the fix?']],
- 8:[['jobs','Who is adding jobs?'],['bars',''],['jobs','Read the December Outlook']]
+ 8:[['jobs','Health care added jobs.'],['bars',''],['jobs','Read the December Outlook']]
 }
 function movie(t){
  let k=plan.shots.findIndex(a=>a.end>t),s=plan.shots[k],u=(t-s.start)/(s.end-s.start),[id,title]=storyboard[i][k]
@@ -214,7 +214,7 @@ function movie(t){
  text(section,50,upper?37:368,23,L,'left',465)
  if(credit)text(credit,908,upper?37:368,21,L,'right',390,false)
  text(title,48,upper?86:421,45,W,'left',856)
- if(id==='work'){rect(0,381,960,59,N);['Cloud','Security','Identity','Governance'].forEach((a,j)=>text(a,229+j*168,416,25,L,'center'))}
+ if(id==='work'){rect(0,381,960,59,N);let j=Math.min(3,Math.floor(u*7));center(['Cloud','Security','Identity','Governance','Cloud   /   Security   /   Identity   /   Governance'][u>.65?4:j],419,28,L)}
  }
  }
  rect(0,441,960,99,N)
@@ -273,7 +273,7 @@ function short(t){
  ['SozoRock Outlook','Health care accounted for more hiring','Read the December Outlook.','']
  ][n]
  if(i===8){
- bars(.65,true,1);rect(0,442,960,98,N);center(t<5?'SozoRock Outlook':'Read the December Outlook.',504,35);return
+ bars(.65,true,1);if(t>3.3){let f=ease((t-3.3)/.83);c.save();c.globalAlpha=f;rect(62,164,141,37,M);c.restore()}rect(0,442,960,98,N);center(t<5?'SozoRock Outlook':'Read the December Outlook.',504,35);return
  }
  if(i===2)span(.25+.58*ease(u),'ride')
  else model(['','town','doors','table','archive','clock'][n],.16+.74*u,[0,3,3,3,1,1][n])
