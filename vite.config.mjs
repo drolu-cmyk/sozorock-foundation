@@ -9,8 +9,9 @@ export default defineConfig({
     include: ["react", "react-dom/client"],
   },
   server: {
-    host: "0.0.0.0",
-    allowedHosts: ["terminal.local"],
+    // Local only. Exposing the dev server to the network (CVE-2026-140097) lets
+    // anyone who can reach it read files and run code on this machine.
+    host: "127.0.0.1",
     warmup: {
       clientFiles: ["./src/main.jsx"],
     },
