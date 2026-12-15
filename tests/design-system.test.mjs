@@ -47,7 +47,9 @@ test("the AI Lab example preserves the class account and caption text", async ()
   const section = html.match(/<section id="film".*?<\/section>/u)[0];
   const story = plain(section.split('<div class="feature-media">')[0]);
   assert.ok(story.startsWith("SozoRock AI Lab Eric is 85."));
-  assert.ok(home.includes(story));
+  assert.ok(!home.includes(story));
+  const lab = plain((await readFile(built("platforms/ai-lab.html"), "utf8")).replaceAll("↗", ""));
+  assert.ok(lab.includes(story));
   for (const ext of ["-720.mp4", "-1080.mp4", "-poster.webp", ".vtt"]) {
     assert.ok(section.includes("/media/ai-lab/ai-lab-film" + ext));
   }

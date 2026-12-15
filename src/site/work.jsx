@@ -1,3 +1,4 @@
+import { ProgramMap } from "../design/Motion";
 import { Film } from "./Film";
 import { Action, ActionBand, Feature, Hero, ProgramFeature, Source } from "../design/Components";
 import { DataExhibit } from "../design/Evidence";
@@ -11,12 +12,12 @@ export function OurWorkPage() {
   return <>
     <Hero art="counties" alt="A relief map shows county boundaries across the contiguous United States."
       eyebrow="Our Work" title="Start with what your community needs"
-      intro="Find help reaching care, give students a project or bring a public question about AI to a forum."
+      intro="Use local evidence to plan health services, give students a project or bring a public question about AI to a forum."
       action={["Choose a program", "#programs"]} />
     <section id="programs" aria-label="Programs">
-      <ProgramFeature tone="dark blue" id="access" label="Access" title="Help people reach primary care"
-        image="/design-media/crossing.webp" description="A road crosses a suspension bridge." action={["Explore Health Access", "/platforms/health"]}>
-        <p>Health Equity Hubs help people prepare for visits. The Primary Care Access Program helps cover costs. Licensed providers make clinical decisions.</p>
+      <ProgramFeature tone="dark blue" id="access" label="Access" title="Plan for gaps in primary care"
+        image="/media/health-access.webp" description="Two people use a tablet in a library." action={["Explore Health Access", "/platforms/health"]}>
+        <p>SozoRock Health helps counties compare physician supply, preventive care and barriers to access. The Access Day framework connects those findings to decisions about staffing, training and local responsibility.</p>
         <p>Nike Oye leads health partnerships. Jordan Hare leads health education.</p>
       </ProgramFeature>
       <Spread id="capacity" label="Capacity" title="Give learners a real project" action={["Explore Workforce Capacity", "/workforce"]}
@@ -41,21 +42,22 @@ export function OurWorkPage() {
 
 export function HealthPage() {
   return <>
-    <Hero art="crossing" alt="Vehicles travel across a suspension bridge." eyebrow="Health Access"
-      title={<>A ride can put care <span>within reach.</span></>}
-      intro="We help people manage costs, arrange transportation and use technology to reach licensed providers."
-      action={["Find help with care", HEALTH]} />
-    <Spread label="Health equity" title="What gets in the way of care?"
-      intro={<p>For someone managing a chronic condition, travel, cost and confusing health information can interrupt care. A device alone cannot answer a question or earn someone’s trust.</p>}>
-      <Film name="health-access" />
+    <Hero art="counties" alt="County boundaries in the contiguous United States." eyebrow="Health Access"
+      title={<>Where is primary care in short supply?</>}
+      intro="SozoRock Health helps counties compare local needs and plan services with providers, libraries and community organizations."
+      action={["Explore SozoRock Health", HEALTH]} />
+    <Spread label="County planning" title="How many people share one primary care physician?"
+      intro={<><p>Orleans County has more than four times as many residents per primary care physician as neighboring Genesee County. What would it take to staff another clinic, and which communities would it serve?</p>
+        <p>In Western New York, public health and university participants helped shape Access Day. The framework asks which services residents need, who can provide them and how local leaders will measure progress.</p></>}
+      action={["Read Access Day", "/publication/rebs-v1-2025"]}>
       <RoundtableAccount />
     </Spread>
-    <Spread tone="pale" id="hubs" label="Health Equity Hubs" title="Find help preparing for a visit"
-      intro={<><p>We design support for libraries, community centers and homes. We reserve spaces when available. Check the schedule before traveling.</p>
-        <p>Health Access Day brings practical health information and help using technology into the same session.</p></>} action={["Offer a space", "/partner"]}>
+    <Spread tone="pale" id="hubs" label="Health Equity Hubs" title="A private place for a virtual visit"
+      intro={<><p>Our Health Equity Initiative works through libraries, community centers and homes. A private room, a device and an internet connection can make a virtual visit possible.</p>
+        <p>Health Access Day brings health education, interpretation and screenings by licensed providers together. The provider keeps the clinical record.</p></>} action={["Offer a space", "/partner"]}>
       <Passage items={[
         ["Library Health Equity Hub", "A reserved space for a scheduled session."],
-        ["Community Health Equity Hub", "Help preparing questions and using a device when a session is scheduled."],
+        ["Community Health Equity Hub", "Device access and digital skills practice at scheduled events."],
         ["Home Health Equity Hub", "Support at home is still in development."],
       ]} />
     </Spread>
@@ -63,6 +65,7 @@ export function HealthPage() {
       intro={<><p>The program plans to sponsor 12 months of primary care for up to 25 people in New York State starting in January 2027. Funding must be confirmed before enrollment.</p>
         <p>Applicants must be 64 or younger, have financial need and live with a chronic condition. One person per household may participate, in any county in New York State.</p>
         <Source>The SozoRock Foundation, program terms, December 2026</Source></>} action={["Ask about eligibility", HEALTH]}>
+      <ProgramMap />
       <h3>What sponsorship covers</h3>
       <p>Access to direct primary care with Dr. Michael Purcell at Purcell Integrative Osteopathic Care, ongoing telehealth, transportation assistance and health education.</p>
       <p>Clinical care remains with the licensed provider. Membership is not health insurance.</p>
@@ -79,17 +82,17 @@ export function HealthPage() {
         ]} href="https://data.cdc.gov/resource/swc5-untb.json?locationid=36001"
         publisher="Centers for Disease Control and Prevention, PLACES, 2025 release. Modeled estimates for Albany County, New York State, in 2023." />
     </Spread>
-    <ActionBand title="Help a resident reach care" action={["Explore sponsorship", "/support"]}>Support transportation, coordination and access to a licensed provider.</ActionBand>
+    <ActionBand title="Sponsor a year of primary care" action={["Explore sponsorship", "/support"]}>Help fund a year of care with a licensed provider for New Yorkers with chronic conditions.</ActionBand>
   </>;
 }
 
 export function WorkforcePage() {
   return <>
     <Opening label="Workforce Capacity" title="Give learners real systems to protect"
-      intro="Students practice cloud security and governance on supervised projects for the cybersecurity workforce in health systems."
+      intro="Students practice cloud security and governance on supervised projects with universities and host organizations."
       action={["Host a cohort", "#partner"]}><Timeline /></Opening>
     <Spread id="model" label="Health workforce" title="What should a project deliver?"
-      intro={<><p>Who can see a patient record, and who checks that access? Workforce Capacity leads our cybersecurity work for health systems.</p>
+      intro={<><p>Suppose a hospital employee changes roles. Can they still open records they no longer need? A student team can test that question with sample data and show a mentor what it found.</p>
         <p>Dr. Oluwabiyi Adeyemo mentors learners in cloud security, access management, risk assessment and AI governance.</p></>}>
       <Film name="workforce" />
       <Passage items={[
@@ -129,7 +132,7 @@ export function AiSocietyPage() {
         publisher="Pew Research Center, August 18, 2026. US adults asked about the increased use of AI in daily life." />
     </Spread>
     <Spread tone="dark" label="Who Decides?" title="What happens to your question?"
-      intro={<p>We start with a decision people face. A public discussion can bring different experiences to light and give institutions a specific question to answer.</p>}>
+      intro={<p>If a school uses AI to flag an assignment, students and educators may disagree about what counts as evidence. A forum can ask the school who reviews the flag and how a student can appeal.</p>}>
       <Passage items={[
         ["Listen", "Residents, students and workers explain what the decision means for them."],
         ["Recommend", "Participants identify a safeguard they want an institution to consider."],
@@ -149,32 +152,9 @@ export function AiSocietyPage() {
   </>;
 }
 
-export function AiLabPage() {
-  return <>
-    <Opening label={<a href="/platforms">Our Work</a>} title="Ready for what AI does next."
-      intro="Free weekly AI sessions for individuals. AI enablement for mission driven organizations. One platform neutral standard."
-      action={["For individuals", AI_LAB + "individuals/"]} secondary={["For organizations", AI_LAB + "organizations/"]}>
-      <div role="group" className="stack" aria-label="Free sessions every Tuesday at 6:30 pm in the Beacon Bank community room, Albany, New York State, since May 2026.">
-        <p className="display">Tuesdays<br /><em>6:30 pm</em></p><p>Beacon Bank community room, Albany, New York State</p>
-      </div>
-    </Opening>
-    <Spread label="Two programs" title="One standard for people and the organizations that serve them.">
-      <Passage items={[
-        ["Individuals", <><p>Free AI sessions, every Tuesday</p><p>Agents, voice, AI video and app building, for any background.</p></>],
-        ["Organizations", <><p>AI enablement for mission driven teams</p><p>Activation, train the trainer certification and AI governance.</p></>],
-        ["Standard", <><p>Platform neutral, human judgment first</p><p>ChatGPT, Claude, Copilot, Gemini, Grok and open models, with results published.</p></>],
-      ]} />
-    </Spread>
-    <ActionBand title="Bring the AI Lab to your organization." action={["Book a readiness call", AI_LAB + "organizations/#inquiry"]}>
-      A ninety day activation path, certified trainers and AI governance, as a sponsored cohort or a direct engagement.
-    </ActionBand>
-  </>;
-}
-
 export const programRoutes = {
   "/platforms": OurWorkPage,
   "/platforms/health": HealthPage,
   "/workforce": WorkforcePage,
   "/ai-society": AiSocietyPage,
-  "/platforms/ai-lab": AiLabPage,
 };

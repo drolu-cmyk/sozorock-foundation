@@ -35,9 +35,9 @@ export const seriesInfo = {
 };
 
 const questions = {
-  "hsa-v1-2026": ["What evidence supports digital health decisions?", "Connect obligations, controls and exceptions to evidence that a health system can review."],
-  "rrg-v1-2025": ["How can counties plan across departments?", "A case in Delaware County, New York State connects staffing, spending and public priorities."],
-  "rebs-v1-2025": ["Why is nearby care still hard to reach?", "Access Day examines how transport, health information and local capacity affect rural health equity."],
+  "hsa-v1-2026": ["What evidence supports digital health decisions?", "A policy says who may see a record. What evidence shows whether the system enforced that rule, and who reviewed exceptions?"],
+  "rrg-v1-2025": ["How can counties plan across departments?", "The Delaware County, New York, case examines how staffing, budgets and community priorities shape what public agencies can deliver."],
+  "rebs-v1-2025": ["Why is nearby care still hard to reach?", "The Access Day framework links local services, workforce training and public accountability. It asks who will deliver care and how a community will know whether access improved."],
 };
 
 function Cover({ publication, lead = false }) {

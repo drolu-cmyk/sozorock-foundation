@@ -1,10 +1,11 @@
+import { Exhibit } from "../design/Motion";
 // The bars share a scale within each measure. Labels wrap in HTML and the
 // numeric values never shrink on narrow screens. Every exhibit retains its table.
 export function Bars({ rows, label, percent = false, dollars = false }) {
   const max = percent ? 100 : Math.max(1, ...rows.map(([, n]) => Math.abs(n)));
   const signed = rows.some(([, n]) => n < 0);
   const unit = (n) => (dollars ? "$" : "") + n.toLocaleString("en-US") + (percent ? "%" : "");
-  return <div className="series" role="group" aria-label={label}>
+  return <Exhibit role="group" aria-label={label}>
     {rows.map(([name, n]) => {
       const width = Math.abs(n) / max * (signed ? 50 : 100);
       const x = signed ? (n < 0 ? 50 - width : 50) : 0;
@@ -16,7 +17,7 @@ export function Bars({ rows, label, percent = false, dollars = false }) {
         </svg>
       </div>;
     })}
-  </div>;
+  </Exhibit>;
 }
 
 export function Sequence({ pairs }) {

@@ -21,15 +21,6 @@ for (const [key, film] of Object.entries(films)) {
     assert.ok(html.includes("PT" + film.duration + "S"));
   });
 }
-test("both opening crops have lightweight posters and video fallbacks", () => {
-  for (const layout of ["desktop", "mobile"]) {
-    for (const ext of ["mp4", "webm", "webp"]) {
-      const file = root + "/media/films/home-" + layout + "." + ext;
-      const bytes = statSync(file).size;
-      assert.ok(bytes > 0 && bytes < (ext === "webp" ? 150000 : layout === "mobile" ? 3000000 : 25000000));
-    }
-  }
-});
 
 test("each audible film carries its own audio stream and English cues", () => {
   for (const [key, film] of Object.entries(films)) {
@@ -51,17 +42,15 @@ test("each audible film carries its own audio stream and English cues", () => {
   }
 });
 
-test("only the homepage asks for the matching loop poster ahead of the fonts", () => {
+test("the Foundation opens with its mission and keeps the class film on its program page", () => {
   const home = readFileSync(root + "/index.html", "utf8");
-  const tags = home.match(/<link rel="preload" as="image"[^>]*home-(?:mobile|desktop)\.webp[^>]*>/g);
-  assert.equal(tags?.length, 2);
-  const breakpoint = home.match(/<source media="([^"]+)"[^>]*home-mobile\.webp/)[1];
-  for (const [layout, media] of [["mobile", breakpoint], ["desktop", "not all and " + breakpoint]]) {
-    const tag = tags.find(s => s.includes("home-" + layout + ".webp"));
-    assert.ok(tag?.includes('media="' + media + '"'));
-    assert.ok(home.indexOf(tag) < home.indexOf('as="font"'));
-  }
-  for (const { path } of Object.values(films)) {
-    if (path !== "/") assert.doesNotMatch(readFileSync(root + path + ".html", "utf8"), /home-(mobile|desktop)\.webp/);
-  }
+  const lab = readFileSync(root + "/platforms/ai-lab.html", "utf8");
+  const preload = home.indexOf('<link rel="preload" as="image" fetchpriority="high" href="/media/rrg-cover.webp"');
+  assert.ok(preload >= 0 && preload < home.indexOf('as="font"'));
+  assert.doesNotMatch(home, /ai-lab-film|films\/forum|Eric is 85/);
+  assert.doesNotMatch(home.match(/<main[\s\S]*?<\/main>/)[0], /AI Lab|ai-lab/);
+  assert.ok(lab.includes("ai-lab-film-1080.mp4"));
+  const map = readFileSync(root + "/sitemap.xml","utf8");
+  const record = map.match(/<url>[^\n]*<video:video>[^\n]*<\/url>/)[0];
+  assert.ok(record.includes("/platforms/ai-lab</loc>"));
 });

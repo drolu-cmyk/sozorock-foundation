@@ -70,7 +70,7 @@
 .sr .edition { max-width: min(100%, 32rem); }
 .sr .section:has(.program) { overflow: clip; }
 .sr .feature-media:has(.program) { align-self: stretch; position: relative; }
-.sr .program { position: absolute; top: calc(-1 * var(--space)); height: calc(100% + 2 * var(--space)); width: 50vw; max-width: none; object-fit: cover; object-position: left center; }
+.sr .program { position: absolute; top: calc(-1 * var(--space)); height: calc(100% + 2 * var(--space)); width: calc(50vw - var(--gap) / 2); max-width: none; object-fit: cover; object-position: left center; }
 .sr .quote blockquote { font: var(--h1); max-width: 28ch; text-wrap: balance; }
 .sr .quote figcaption { font: var(--label); margin-top: 1.5rem; }
 .sr .stat .value { color: var(--accent); font: var(--display); letter-spacing: -.025em; }

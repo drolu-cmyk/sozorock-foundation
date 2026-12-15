@@ -157,27 +157,80 @@ html:has(.press) {scroll-behavior:auto}
   .press .policy {display:flex;flex-direction:column;gap:3.5rem}
 }
 
-/* Keep the entire headline zone on the flat navy field. The footage carries
-   its own empty space. Poster and film use the very same image geometry. */
-.press .hero:has(.relief) {background:var(--relief-paper,var(--navy))}
-.press .relief {position:absolute;inset:0;z-index:-1;overflow:hidden}
-.press .relief :is(img,video) {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
-.press .relief video:not([data-playing]) {visibility:hidden}
-.press .hero .pause {z-index:1;min-height:44px;background:var(--cobalt);color:var(--white)}
-.press .hero .pause:hover,.press .hero .pause:focus-visible {color:var(--navy);background:var(--ice-2)}
 .press .film summary {cursor:pointer;min-height:44px;padding-block:.55rem;font:var(--label)}
 .press .film video::cue {color:white;background:var(--navy)}
 .press .film video:focus-visible {outline:3px solid var(--accent);outline-offset:4px}
 .press .outlook-reading>.film {margin-block:2.2rem}
-@media(max-width:55rem) {
-  .press .hero:has(.relief) {min-height:100svh}
-  .press .relief {position:relative;order:2;flex:1 0 min(82vw,24rem);margin-top:.375rem}
-  .press .relief :is(img,video) {top:50%;left:50%;bottom:auto;right:auto;transform:translate(-50%,-69%);height:auto;width:min(100%,32rem);aspect-ratio:9/16}
-  .press .hero .pause {bottom:.65rem;right:1rem;padding:.5rem 1rem}
-}
-@media(min-width:55.001rem) and (max-aspect-ratio:3/2) {
-  .press .relief :is(img,video) {object-position:60% center}
-}
-@media(max-width:55rem) and (max-height:47rem) {
-  .press .hero .pause {top:5rem;bottom:auto;right:var(--gutter);padding-inline:.75rem}
+.press .count-space {display:inline-grid;font-variant-numeric:tabular-nums}
+.press .count-space span {grid-area:1/1}
+.press .count-width {visibility:hidden}
+.press .read-value {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.press .method {width:min(100%,27rem);margin-inline:auto}
+.press .method svg {display:block;width:100%;height:auto;font-family:var(--sans)}
+.press .method figcaption {text-align:center;max-width:35ch;margin:1rem auto 0}
+.press .map-stage {position:relative;isolation:isolate;aspect-ratio:975/610;perspective:55rem;margin-block:1.5rem}
+.press .map-stage img {width:100%;height:100%;position:absolute;inset:0}
+.press .map-stage>img,.press .depth {transform:rotateX(12deg) rotateY(var(--turn));transition:transform 700ms var(--ease)}
+.press .map-stage>img {z-index:1}
+.press .depth {position:absolute;inset:0;transform-style:preserve-3d;opacity:.54}
+.press .turn {min-height:3rem}
+.press .turn:not([hidden]) {display:flex;gap:.5rem;flex-wrap:wrap}
+.press .turn button {padding:.65rem .9rem;border-radius:3rem;background:var(--ice);color:var(--navy);min-height:44px;font:var(--small)}
+.press .turn button:disabled {background:var(--chart-2)}
+.press .turn button:hover:not(:disabled) {background:white}
+.press .location {padding-bottom:2rem}
+.press .flows a {transition:color 210ms var(--ease)}
+.press .flows a:is(:hover,:focus-visible) {color:var(--chart-2)}
+@media(prefers-reduced-motion:reduce){.press .map-stage>img {transform:none}}
+.press .action {border-radius:4rem}
+/* Foundation overview */
+.press:has(.foundation) .head {position:relative;background:white;--copy:var(--navy);--focus:var(--cobalt)}
+.press:has(.foundation) .bar {padding-block:1.4rem;--accent:var(--navy)}
+.press:has(.foundation) .bar nav {margin-left:auto}
+.press:has(.foundation) .bar .action {margin-left:0;background:var(--cobalt);color:white}
+.press:has(.foundation) .bar .mark {color:var(--navy)}
+.press:has(.foundation) .bar .mark strong {color:var(--cobalt)}
+.press .foundation {--edge:max(var(--gutter), (100vw - var(--width)) / 2)}
+.press .landscape {display:grid;grid-template-columns:55% 45%;align-items:stretch}
+.press .mission {padding:clamp(4rem,7vw,8rem) 1rem clamp(4rem,7vw,8rem) var(--edge);align-self:center}
+.press .mission h1 {font:660 clamp(2rem,4.28vw,4.65rem)/1.075 var(--sans);letter-spacing:-.055em;text-wrap:wrap}
+.press .mission h1 span {display:block}
+.press .mission h1 span:last-child {color:var(--cobalt)}
+.press .mission p {margin-top:1.6rem;max-width:41ch;font:var(--lead);color:var(--text)}
+.press .mission .actions {margin-top:2rem}
+.press .foundation a:not(.action) {text-underline-offset:.28em}
+/* Frame only the landscape photograph printed between 43.6% and 91.8% of the cover. */
+.press .valley {position:relative;overflow:hidden;isolation:isolate}
+.press .valley img {position:absolute;top:50%;left:50%;width:100%;height:225%;max-width:none;object-fit:cover;object-position:center 68%;transform:translate(-50%,-68%)}
+.press .priorities {display:grid;grid-template-columns:repeat(3,1fr);background:var(--navy);padding-inline:var(--edge);gap:clamp(1.5rem,4.6vw,5rem)}
+.press .priorities a {padding-block:clamp(2rem,3.7vw,4rem);color:white;text-decoration:none;--focus:white}
+.press .priorities strong {display:flex;align-items:center;justify-content:space-between;font:620 clamp(1.3rem,1.9vw,2rem)/1.2 var(--sans);letter-spacing:-.03em}
+.press .priorities span {width:.42em;height:.42em;border:solid var(--chart-2);border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:.2em}
+.press .priorities p {font-size:1.04rem;line-height:1.5;color:var(--ice-2);margin-top:.8rem;max-width:32ch}
+.press .priorities a:hover strong,.press .studies a:hover h3 {text-decoration:underline}
+.press .journal-heading {display:flex;justify-content:space-between;align-items:end;gap:1.25rem;flex-wrap:wrap}
+.press .foundation h2 {font:560 clamp(1.9rem,3.1vw,3.15rem)/1.12 var(--sans);letter-spacing:-.04em}
+.press .journal-heading h2 {margin-top:.7rem}
+.press .studies {display:grid;grid-template-columns:repeat(3,1fr);gap:2.9rem;margin-top:3.75rem}
+.press .studies a {text-decoration:none}
+.press .studies h3 {font:500 clamp(1.5rem,2.15vw,2.25rem)/1.22 var(--serif);margin-top:.9rem}
+.press .county .wrap,.press .dispatches {display:grid;grid-template-columns:repeat(2,1fr);gap:7vw}
+.press .county strong {font:620 clamp(3rem,7vw,7.5rem)/1.1 var(--sans);letter-spacing:-.06em;color:var(--chart-2)}
+.press .county figcaption {margin-block:1rem 1.5rem;max-width:37ch;font:var(--lead)}
+.press .county .small {display:block;max-width:45ch}
+.press .dispatches a {align-self:start}
+@media(max-width:55rem){
+  .press:has(.foundation) .bar .action {margin-left:auto}
+  .press .landscape {display:block}
+  .press .mission {padding:2.6rem var(--gutter) 3rem}
+  .press .mission h1 {font-size:clamp(1.8rem,8.32vw,4rem)}
+  .press .mission p {margin-top:1.2rem}
+  .press .mission .actions {gap:1rem;margin-top:1.5rem}
+  .press .mission .action {padding-inline:1.15rem}
+  .press .valley {height:clamp(13rem,55vw,23rem)}
+  .press .priorities,.press .studies,.press .county .wrap,.press .dispatches {grid-template-columns:1fr;gap:2rem}
+  .press .priorities {padding-block:2.5rem}
+  .press .priorities a {padding:0}
+  .press .priorities p {max-width:42ch;margin-top:.45rem}
+  .press .studies {margin-top:2.5rem}
 }

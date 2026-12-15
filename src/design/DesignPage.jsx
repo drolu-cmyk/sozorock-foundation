@@ -10,14 +10,14 @@ const openings = [
   {
     name: "Home", art: "counties", alt: "Raised county boundaries form a map of the contiguous United States.",
     title: <><span>Healthier communities.</span>{" "}<span>Stronger systems.</span>{" "}<em>A say in what's next.</em></>,
-    intro: "We help people reach primary care, train teams to protect health systems and involve communities in AI decisions.",
+    intro: "We open doors to primary care, build the people who run and protect health systems, and give communities a voice on AI.",
     action: ["Explore our work", "/platforms"],
   },
   {
-    name: "Health", art: "crossing", alt: "Cars cross a suspension bridge.", eyebrow: "Health Access",
-    title: <>A ride can put care <span>within reach.</span></>,
-    intro: "We help people manage costs, arrange transportation and use technology to reach licensed providers.",
-    action: ["Find help with care", "https://health.sozorockfoundation.org/"],
+    name: "Health", art: "counties", alt: "County boundaries in the contiguous United States.", eyebrow: "Health Access",
+    title: <>Where is primary care in short supply?</>,
+    intro: "SozoRock Health helps counties compare local needs, works with libraries to expand access to technology and seeks sponsors for a year of primary care.",
+    action: ["Explore SozoRock Health", "https://health.sozorockfoundation.org/"],
   },
   {
     name: "Research", art: "edition", alt: "The December 2026 SozoRock Outlook examines health care costs in 2027.", eyebrow: "Research",
@@ -45,7 +45,7 @@ const parts = [
 const scale = [
   ["Display", "display", "64/72", "40/46", <>Healthier <em>communities.</em></>],
   ["Page title", "h1", "52/60", "34/40", "A say in what's next."],
-  ["Section", "h2", "38/46", "28/34", "A ride can put care within reach."],
+  ["Section", "h2", "38/46", "28/34", "Where is primary care in short supply?"],
   ["Subheading", "h3", "26/34", "26/34", "What gets in the way of care?"],
   ["Lead", "lead", "22/32", "19/29", "A care plan starts with a way to get there."],
   ["Body", "body", "19/30", "17/27", "An appointment across town can be out of reach for someone without a car."],
@@ -130,10 +130,10 @@ export function DesignPage() {
         <Openings />
         <Foundations paused={paused} reduced={reduced} toggle={() => setPaused(value => !value)} />
         <Evidence />
-        <ProgramFeature id="programs" tone="dark" label="Health Access" title="The appointment is only part of care"
-          image="/design-media/crossing.webp" description="A road crosses a suspension bridge."
+        <ProgramFeature id="programs" tone="dark" label="Health Access" title="Where could a library make a difference?"
+          image="/media/health-access.webp" description="Two people use a tablet in a library."
           action={["Explore Health Access", "/platforms/health"]}>
-          <p>A person can have an appointment and no way to get there. SozoRock helps people find transportation, understand costs and reach licensed providers.</p>
+          <p>SozoRock Health helps counties compare local needs, works with libraries to expand access to technology and seeks sponsors for a year of primary care.</p>
         </ProgramFeature>
         <ResearchFeature id="research" label="SozoRock Outlook" title="What will care cost in 2027?"
           cover="/design-media/edition-small.webp" description="The December edition of SozoRock Outlook examines health care costs."

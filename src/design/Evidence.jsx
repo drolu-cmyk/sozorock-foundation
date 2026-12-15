@@ -1,3 +1,4 @@
+import { Exhibit } from "./Motion";
 import { useId } from "react";
 import { Source } from "./Components";
 
@@ -6,7 +7,7 @@ export function DataExhibit({ title, subject, rows, publisher, href }) {
   const id = useId();
   return <figure className="exhibit stack" aria-labelledby={id}>
     <h3 id={id}>{title}</h3>
-    <div className="series">
+    <Exhibit>
       {rows.map(({ label, period, percent }, i) => <div key={label + period}>
         <div className="measure"><span>{label}</span><strong>{percent}%</strong></div>
         <svg role="img" aria-labelledby={`${id}-bar-${i}`} width="100%" height="24">
@@ -16,7 +17,7 @@ export function DataExhibit({ title, subject, rows, publisher, href }) {
         </svg>
         <p className="small">{period}</p>
       </div>)}
-    </div>
+    </Exhibit>
     <figcaption className="stack">
       <Source href={href}>{publisher}</Source>
       <details>
