@@ -8,3 +8,5 @@ dist/
 *.log
 .npm-cache/
 /public/media/outlooks/december-2026/sozorock-outlook-december-2026.pdf*
+/public/media/outlooks/october-2026/sozorock-outlook-october-2026.pdf*
+/public/media/publications/*.pdf*

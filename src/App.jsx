@@ -116,6 +116,7 @@ export function App({ initialPath }) {
       citation_language: seo.publication?.languageCode,
       citation_abstract: seo.publication?.minimalMetadata ? null : seo.publication?.abstract || seo.publication?.description,
       citation_doi: seo.publication?.doi,
+      citation_pdf_url: seo.publication?.publicPdf ? `https://www.sozorockfoundation.org${seo.publication.publicPdf}` : null,
     };
     Object.entries(citationMeta).forEach(([name, content]) => setMeta(name, content));
 

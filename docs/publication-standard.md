@@ -17,7 +17,7 @@ McKinsey is an editorial and design benchmark. The approved SozoRock edition is 
 1. Cover: Foundation wordmark, economic research label, the series label "SozoRock Outlook", the title "Access, Capacity and Trust", the edition month in blue serif below it, a short deck, author, and the original geometric cover.
 2. Opening assessment: main argument, one material finding, and a short explanation of the evidence base.
 3. Six analytical pages: one finding per page, supporting prose, one numbered exhibit, units and source notes, and implications.
-4. Final page: the next six to twelve months, institutional choices, conditions to monitor, methods, author, ORCID, and suggested citation.
+4. Final page: the next six to twelve months, institutional choices, conditions to monitor, methods, author, and suggested citation.
 
 Each chart states a finding in its headline. Identify units, population, period, and denominators. Keep annual rates, annualized quarterly rates, percentages, and percentage points distinct. State limitations only where they change interpretation. Do not treat adoption as effectiveness, expectations as forecasts, correlations as causes, or separate survey responses as mutually exclusive groups. Use authoritative primary sources and check the exact release vintage before publication. Do not describe secondary analysis as an original survey.
 
@@ -39,13 +39,13 @@ The implementation in build.py is the measurement reference. Preserve the visual
 
 ## Attribution and metadata
 
-Author: Dr. Oluwabiyi Adeyemo. Publisher: The SozoRock Foundation, Inc. ORCID: https://orcid.org/0009-0008-5215-5609. Use the approved Foundation role where relevant; do not describe the author as founder.
+Author: Dr. Oluwabiyi Adeyemo. Publisher: The SozoRock Foundation, Inc. Use the approved Foundation role where relevant; do not describe the author as founder.
 
 PDF document properties contain only Title, Author, and Creator. The title is the publication title, author is Dr. Oluwabiyi Adeyemo, and creator is The SozoRock Foundation, Inc. Do not add software producer names, tool identifiers, production keywords, or XMP. Preserve actual research content, including discussion of artificial intelligence. No DOI is assigned to these outlooks.
 
 ## Publication and distribution
 
-Article pages carry a tool row under the byline: a Share button that opens a menu (LinkedIn, X, Facebook, Email, Copy link) and Print. On wide screens the same tools follow the reader in a rail beside the text once the byline has scrolled away. The byline links to the author's Foundation profile; ORCID stays in citation metadata and appears in the report as plain text, never as a link. Charts embed their font subsets so they render in the report typeface everywhere.
+Article pages carry a tool row under the byline: a Share button that opens a menu (LinkedIn, X, Facebook, Email, Copy link) and Print. On wide screens the same tools follow the reader in a rail beside the text once the byline has scrolled away. The byline links to the author's Foundation profile. No ORCID identifier appears on the site, in metadata or in new reports. Charts embed their font subsets so they render in the report typeface everywhere.
 
 Give every edition one permanent Foundation article URL. Make the abstract and article publicly readable before the free PDF download. Use the established email-verification service for the PDF. Keep marketing consent separate and optional. Include readable citations and author attribution, a canonical URL, a search sitemap entry, and accurate social previews. Do not promise indexing or citations.
 

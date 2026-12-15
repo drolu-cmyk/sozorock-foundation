@@ -20,9 +20,8 @@ test("the newest outlook leads and every edition keeps its own page", () => {
     for (const n of Object.keys(o.exhibits)) assert.ok(existsSync(`public${o.assetBase}/exhibit-${n}.svg`), `${o.slug} exhibit ${n}`);
   }
   const october = readFileSync(`dist/client${economicOutlooks[1].path}.html`, "utf8");
-  assert.ok(october.includes("Download the nine-page report"));
-  assert.ok(october.includes(`href="${economicOutlooks[1].accessPath}"`));
-  assert.ok(october.includes("Free PDF with email verification."));
+  assert.ok(october.includes(`href="${economicOutlooks[1].publicPdf}"`));
+  assert.doesNotMatch(october, /Free PDF with email verification|name="deliveryConsent"/);
   assert.ok(!october.includes(outlook.publicPdf));
   assert.ok(october.includes("The outlook through October 2027"));
 });
@@ -55,8 +54,9 @@ test("December article is crawlable, citable, and opens the approved full report
   assert.doesNotMatch(html, /nine-page|Nine pages|October 2027/);
   assert.match(html, new RegExp(`property="og:title" content="${outlook.shareTitle}"`));
   assert.match(html, /citation_author" content="Adeyemo, Oluwabiyi"/);
-  assert.match(html, /0009-0008-5215-5609/);
-  assert.doesNotMatch(html, /citation_doi|citation_pdf_url/);
+  assert.doesNotMatch(html, /orcid|0009-0008-5215-5609/i);
+  assert.doesNotMatch(html, /citation_doi/);
+  assert.match(html, new RegExp(`citation_pdf_url" content="https://www.sozorockfoundation.org${pdfPath}"`));
   assert.ok(html.includes(outlook.socialImage));
   assert.ok(existsSync(`public${outlook.socialImage}`));
   assert.ok(readFileSync("public/sitemap.xml", "utf8").includes(outlook.canonicalUrl));

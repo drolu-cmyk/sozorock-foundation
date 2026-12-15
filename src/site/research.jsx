@@ -112,8 +112,8 @@ export function PublicationPage({ publication }) {
             <h2 className="ns-eyebrow">Abstract</h2>
             <p className="ns-body">{publication.abstract || publication.description}</p>
           </div>
-          <div className="ns-actions" style={{ marginTop: 32 }}><Btn href={publication.accessPath}>Continue to free PDF</Btn><More href="#citation">Copy citation</More></div>
-          <p className="ns-src" style={{ marginTop: 16 }}>Email verification is required to open the PDF.</p>
+          <div className="ns-actions" style={{ marginTop: 32 }}><Btn href={publication.publicPdf}>Read the free PDF</Btn><a className="ns-more" href={publication.publicPdf} download>Download PDF</a><More href="#citation">Copy citation</More></div>
+          <p className="ns-src" style={{ marginTop: 16 }}>Open to every reader. Free to read, share and cite.</p>
         </div>
         <div className="ns-panel p-ice ns-publication-cover" style={{ aspectRatio: "4 / 5", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <img src={publication.cover} alt={`${info.series}, ${publication.volume} cover`} width="600" height="776" decoding="async" fetchPriority="high" style={{ width: "62%", height: "auto", boxShadow: "0 24px 52px rgba(7,29,59,.28)" }} />
@@ -139,11 +139,13 @@ export function PublicationPage({ publication }) {
         </div>
       </div>
     </Sec>
-    <Band tone="ice" title="Read the full volume, free." line="Verify your email and we will send your access link." action={<Btn href={publication.accessPath}>Continue to free PDF</Btn>} />
+    <Band tone="ice" title="Read the full volume, free." line="Open to every reader. Download it, share it and cite it." action={<Btn href={publication.publicPdf}>Read the free PDF</Btn>} />
   </div>;
 }
 
 export function AccessPage({ publication }) {
+  // Research is open to every reader, so the former access route shows the report itself.
+  if (publication.publicPdf) return <PublicationPage publication={publication} />;
   const info = seriesInfo[publication.slug];
   return <div className="ns ns-access">
     <div className="ns-shell">
