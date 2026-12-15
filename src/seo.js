@@ -357,10 +357,10 @@ export function getSeoForPath(inputPathname = "/") {
       mainEntity: publication ? { "@id": `${canonicalUrl}/#report` } : undefined,
     },
     breadcrumb,
-    pathname === "/"
+    pathname === "/platforms/ai-lab"
       ? {
           "@type": "VideoObject",
-          "@id": `${SITE_ORIGIN}/#ai-lab-film`,
+          "@id": `${SITE_ORIGIN}/platforms/ai-lab#ai-lab-film`,
           name: "Eric is 85. Last week he knew nothing about AI.",
           description: "Eric, 85, a retired immigration lawyer, and Edward, a small business owner, on what they learned at the free weekly classes of the SozoRock AI Lab in Albany, New York State.",
           thumbnailUrl: [`${SITE_ORIGIN}/media/ai-lab/ai-lab-film-poster.jpg`],

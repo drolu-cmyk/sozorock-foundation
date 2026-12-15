@@ -383,12 +383,12 @@ test("ships crawl controls, sitemap, favicon, and social images", async () => {
 });
 
 test("publishes the AI Lab film's release time consistently in video metadata and sitemap", async () => {
-  const html = await readFile(new URL("../dist/client/index.html", import.meta.url), "utf8");
+  const html = await readFile(new URL("../dist/client/platforms/ai-lab.html", import.meta.url), "utf8");
   const schemaText = html.match(/<script id="site-schema" type="application\/ld\+json">([^<]+)<\/script>/u)?.[1];
-  assert.ok(schemaText, "homepage JSON-LD exists");
+  assert.ok(schemaText, "AI Lab JSON-LD exists");
   const schema = JSON.parse(schemaText);
   const video = schema["@graph"].find((item) => item["@type"] === "VideoObject");
-  assert.ok(video, "homepage VideoObject exists");
+  assert.ok(video, "AI Lab VideoObject exists");
   assert.equal(video.uploadDate, "2026-10-28T20:07:20Z");
   const sitemap = await readFile(new URL("../dist/client/sitemap.xml", import.meta.url), "utf8");
   const publicationDate = sitemap.match(/<video:publication_date>([^<]+)<\/video:publication_date>/u)?.[1];

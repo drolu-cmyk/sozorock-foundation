@@ -102,7 +102,7 @@ async function routeHtml(route) {
   let html = replaceTitle(design ? designHtml : baseHtml, seo.title);
   html = html.replace('<div id="root"></div>', () => `<div id="root">${renderToString(page)}</div>`);
   if (route === "/") {
-    const frames = '<link rel="preload" as="image" fetchpriority="high" href="/media/ai-lab/ai-lab-film-poster.webp" />';
+    const frames = '<link rel="preload" as="image" fetchpriority="high" href="/media/rrg-cover.webp" />';
     html = html.replace(/<meta name="viewport"[^>]*>/u, tag => tag + "\n    " + frames);
   }
   html = upsertCanonical(html, seo.canonicalUrl);

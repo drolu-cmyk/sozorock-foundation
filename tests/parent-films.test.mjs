@@ -42,16 +42,15 @@ test("each audible film carries its own audio stream and English cues", () => {
   }
 });
 
-test("the opening prioritizes the class photo and loads the roundtable on demand", () => {
+test("the Foundation opens with its mission and keeps the class film on its program page", () => {
   const home = readFileSync(root + "/index.html", "utf8");
-  const poster = "/media/ai-lab/ai-lab-film-poster.webp";
-  const preload = home.indexOf('<link rel="preload" as="image" fetchpriority="high" href="' + poster);
+  const lab = readFileSync(root + "/platforms/ai-lab.html", "utf8");
+  const preload = home.indexOf('<link rel="preload" as="image" fetchpriority="high" href="/media/rrg-cover.webp"');
   assert.ok(preload >= 0 && preload < home.indexOf('as="font"'));
-  assert.ok(home.includes('src="' + poster + '"'));
-  assert.match(home, /<video[^>]+preload="none"[^>]+forum-0\.mp4/);
-  for (const [name,limit] of [["forum.webp",150000],...Array.from({length:8},(_,i) => ["forum-" + i + ".mp4",350000])]) {
-    const size = statSync(root + "/media/films/" + name).size;
-    assert.ok(size > 0 && size < limit);
-  }
-  assert.equal((home.match(/<article hidden=""/g) || []).length,7);
+  assert.doesNotMatch(home, /ai-lab-film|films\/forum|Eric is 85/);
+  assert.doesNotMatch(home.match(/<main[\s\S]*?<\/main>/)[0], /AI Lab|ai-lab/);
+  assert.ok(lab.includes("ai-lab-film-1080.mp4"));
+  const map = readFileSync(root + "/sitemap.xml","utf8");
+  const record = map.match(/<url>[^\n]*<video:video>[^\n]*<\/url>/)[0];
+  assert.ok(record.includes("/platforms/ai-lab</loc>"));
 });

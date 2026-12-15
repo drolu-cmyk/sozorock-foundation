@@ -32,7 +32,7 @@ const page = route => readFileSync(`dist/client/${route || 'index'}.html`,'utf8'
 const visible = html => html.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
 test('approved pages retain the core programs and claim boundaries',()=>{
   const home=visible(page(''));
-  for(const term of ['Healthier communities. Stronger systems.', 'A say in what&#x27;s next.', 'Explore our work','102 million','Health Access','Workforce Capacity','AI &amp; Society','Eric is 85.', 'free AI sessions every Tuesday in Albany, New York State','Capella University','Athabasca University','Read the Security Review','Read the December Outlook','Fund a year of primary care','The SozoRock Briefing']) assert.ok(home.includes(term),term);
+  for(const term of ['Healthier communities. Stronger systems.', 'A say in what&#x27;s next.', 'Explore our work','102 million','Health Access','Workforce Capacity','AI &amp; Society','Health Systems Assurance','Rural Equity Blueprint','Rethinking Rural Governance','Capella University','Athabasca University','Read the Security Review','Read the December Outlook','Fund a year of primary care','The SozoRock Briefing']) assert.ok(home.includes(term),term);
   assert.doesNotMatch(page('') + page('platforms/health'), /foundation-film-|films\/(foundation|health-access|home-)|program-area\.svg/);
   assert.ok(page('platforms/health').includes('/design-media/program-area.webp'));
   for (const route of publicationAccessMappings) assert.ok(page('').includes('/publication/' + route[0]));

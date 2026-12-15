@@ -183,27 +183,54 @@ html:has(.press) {scroll-behavior:auto}
 .press .flows a:is(:hover,:focus-visible) {color:var(--chart-2)}
 @media(prefers-reduced-motion:reduce){.press .map-stage>img {transform:none}}
 .press .action {border-radius:4rem}
-.press .foundation-opening h1 {font:660 clamp(2.25rem,4.08vw,4.25rem)/1.1 var(--sans);letter-spacing:-.045em}
-.press .foundation-opening h1 :is(span,em) {display:block;font-style:normal}
-.press .foundation-opening .visual {grid-column:7/13}
-.press .witness {display:block;text-decoration:none}
-.press .witness img {width:100%;aspect-ratio:2.65;object-fit:cover;object-position:center 44%}
-.press .witness span {display:block;margin-top:.7rem}
-.press .witness .label {margin-top:1.35rem}
-.press .witness span:last-child {font:var(--small);text-decoration:underline;text-underline-offset:.25em}
-.press .roundtable figure {grid-column:1/7}
-.press .roundtable :is(video,img) {width:100%;aspect-ratio:16/9}
-.press .roundtable figcaption {margin-top:.5rem}
-.press .cases {grid-column:8/13;min-height:27rem}
-.press .cases .actions {margin-top:0}
-.press .cases button {background:var(--navy);color:white;border-radius:50%;width:3rem;height:3rem;font-size:1.45rem}
-.press .cases button:hover {background:var(--cobalt)}
-.press .cases .label {margin-top:1.75rem;color:var(--cobalt)}
-.press .cases h2 {margin:.55rem 0 1.15rem}
-.press .cases article a {display:inline-block;margin-top:1rem;text-decoration:underline}
-@media(max-width:55rem) {
-  .press .foundation-opening .visual,.press .roundtable figure,.press .cases {grid-column:1/-1}
-  .press .foundation-opening>.grid {padding-block:7rem 3rem;min-height:0;gap:2.25rem}
-  .press .foundation-opening h1 {font-size:clamp(1.85rem,9vw,2.75rem)}
-  .press .cases {min-height:0}
+/* Foundation overview */
+.press:has(.foundation) .head {position:relative;background:white;--copy:var(--navy);--focus:var(--cobalt)}
+.press:has(.foundation) .bar {padding-block:1.4rem;--accent:var(--navy)}
+.press:has(.foundation) .bar nav {margin-left:auto}
+.press:has(.foundation) .bar .action {margin-left:0;background:var(--cobalt);color:white}
+.press:has(.foundation) .bar .mark {color:var(--navy)}
+.press:has(.foundation) .bar .mark strong {color:var(--cobalt)}
+.press .foundation {--edge:max(var(--gutter), (100vw - var(--width)) / 2)}
+.press .landscape {display:grid;grid-template-columns:55% 45%;align-items:stretch}
+.press .mission {padding:clamp(4rem,7vw,8rem) 1rem clamp(4rem,7vw,8rem) var(--edge);align-self:center}
+.press .mission h1 {font:660 clamp(2rem,4.28vw,4.65rem)/1.075 var(--sans);letter-spacing:-.055em;text-wrap:wrap}
+.press .mission h1 span {display:block}
+.press .mission h1 span:last-child {color:var(--cobalt)}
+.press .mission p {margin-top:1.6rem;max-width:41ch;font:var(--lead);color:var(--text)}
+.press .mission .actions {margin-top:2rem}
+.press .foundation a:not(.action) {text-underline-offset:.28em}
+/* Frame only the landscape photograph printed between 43.6% and 91.8% of the cover. */
+.press .valley {position:relative;overflow:hidden;isolation:isolate}
+.press .valley img {position:absolute;top:50%;left:50%;width:100%;height:225%;max-width:none;object-fit:cover;object-position:center 68%;transform:translate(-50%,-68%)}
+.press .priorities {display:grid;grid-template-columns:repeat(3,1fr);background:var(--navy);padding-inline:var(--edge);gap:clamp(1.5rem,4.6vw,5rem)}
+.press .priorities a {padding-block:clamp(2rem,3.7vw,4rem);color:white;text-decoration:none;--focus:white}
+.press .priorities strong {display:flex;align-items:center;justify-content:space-between;font:620 clamp(1.3rem,1.9vw,2rem)/1.2 var(--sans);letter-spacing:-.03em}
+.press .priorities span {width:.42em;height:.42em;border:solid var(--chart-2);border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:.2em}
+.press .priorities p {font-size:1.04rem;line-height:1.5;color:var(--ice-2);margin-top:.8rem;max-width:32ch}
+.press .priorities a:hover strong,.press .studies a:hover h3 {text-decoration:underline}
+.press .journal-heading {display:flex;justify-content:space-between;align-items:end;gap:1.25rem;flex-wrap:wrap}
+.press .foundation h2 {font:560 clamp(1.9rem,3.1vw,3.15rem)/1.12 var(--sans);letter-spacing:-.04em}
+.press .journal-heading h2 {margin-top:.7rem}
+.press .studies {display:grid;grid-template-columns:repeat(3,1fr);gap:2.9rem;margin-top:3.75rem}
+.press .studies a {text-decoration:none}
+.press .studies h3 {font:500 clamp(1.5rem,2.15vw,2.25rem)/1.22 var(--serif);margin-top:.9rem}
+.press .county .wrap,.press .dispatches {display:grid;grid-template-columns:repeat(2,1fr);gap:7vw}
+.press .county strong {font:620 clamp(3rem,7vw,7.5rem)/1.1 var(--sans);letter-spacing:-.06em;color:var(--chart-2)}
+.press .county figcaption {margin-block:1rem 1.5rem;max-width:37ch;font:var(--lead)}
+.press .county .small {display:block;max-width:45ch}
+.press .dispatches a {align-self:start}
+@media(max-width:55rem){
+  .press:has(.foundation) .bar .action {margin-left:auto}
+  .press .landscape {display:block}
+  .press .mission {padding:2.6rem var(--gutter) 3rem}
+  .press .mission h1 {font-size:clamp(1.8rem,8.32vw,4rem)}
+  .press .mission p {margin-top:1.2rem}
+  .press .mission .actions {gap:1rem;margin-top:1.5rem}
+  .press .mission .action {padding-inline:1.15rem}
+  .press .valley {height:clamp(13rem,55vw,23rem)}
+  .press .priorities,.press .studies,.press .county .wrap,.press .dispatches {grid-template-columns:1fr;gap:2rem}
+  .press .priorities {padding-block:2.5rem}
+  .press .priorities a {padding:0}
+  .press .priorities p {max-width:42ch;margin-top:.45rem}
+  .press .studies {margin-top:2.5rem}
 }

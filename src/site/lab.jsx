@@ -1,5 +1,6 @@
 import { Opening, Spread, Passage } from "./press";
 import { ActionBand } from "../design/Components";
+import { ClassExample } from "../design/ClassExample";
 import { AI_LAB } from "./ui";
 
 export function AiLabPage() {
@@ -11,6 +12,7 @@ export function AiLabPage() {
         <p className="display">Tuesdays<br /><em>6:30 pm</em></p><p>Beacon Bank community room, Albany, New York State</p>
       </div>
     </Opening>
+    <ClassExample />
     <Spread label="Two programs" title="One standard for people and the organizations that serve them.">
       <Passage items={[
         ["Individuals", <><p>Free AI sessions, every Tuesday</p><p>Agents, voice, AI video and app building, for any background.</p></>],
