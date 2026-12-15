@@ -2,15 +2,15 @@ import { Action, ActionBand } from "../design/Components";
 import { Spread } from "./press";
 
 const programs = [
-  ["Health Access", "Compare county needs and expand access to primary care.", "/platforms/health"],
-  ["Workforce Capacity", "Give students real projects in cloud security and governance.", "/workforce"],
-  ["AI & Society", "Bring the people affected by AI decisions into the discussion.", "/ai-society"],
+  ["Health Access", "Compare local needs with the staff and services available.", "/platforms/health"],
+  ["Workforce Capacity", "See how students test safeguards on supervised projects.", "/workforce"],
+  ["AI & Society", "Help shape how schools, employers and health systems use AI.", "/ai-society"],
 ];
 
 const reports = [
   ["Health Systems Assurance", "How can a hospital tell whether its safeguards work?", "hsa-v1-2026"],
   ["Rethinking Rural Governance", "What can a county deliver with the staff and funding it has?", "rrg-v1-2025"],
-  ["Rural Equity Blueprint", "How can communities bring primary care closer to home?", "rebs-v1-2025"],
+  ["Rural Equity Blueprint", "Who will staff local services, and how will communities measure progress?", "rebs-v1-2025"],
 ];
 
 const terms = [
@@ -47,7 +47,7 @@ export function HomePage() {
     <section className="landscape" aria-label="The SozoRock Foundation">
       <div className="mission">
         <h1><span>Healthier communities.</span>{" "}<span>Stronger systems.</span>{" "}<span>A say in what's next.</span></h1>
-        <p>We open doors to primary care, build the people who run and protect health systems, and give communities a voice on AI.</p>
+        <p>We help counties plan for gaps in care, train students to protect health systems and give communities a say in how institutions use AI.</p>
         <div className="actions"><Action to={["Explore our work", "/platforms"]} /><a href="/partner">Partner with us</a></div>
       </div>
       <div className="valley">

@@ -17,7 +17,7 @@ export function OurWorkPage() {
     <section id="programs" aria-label="Programs">
       <ProgramFeature tone="dark blue" id="access" label="Access" title="Plan for gaps in primary care"
         image="/media/health-access.webp" description="Two people use a tablet in a library." action={["Explore Health Access", "/platforms/health"]}>
-        <p>County data helps communities see where care is scarce. Health Equity Hubs offer technology and privacy. The Primary Care Access Program seeks sponsors to cover a year of care with a licensed provider.</p>
+        <p>SozoRock Health helps counties compare physician supply, preventive care and barriers to access. The Access Day framework connects those findings to decisions about staffing, training and local responsibility.</p>
         <p>Nike Oye leads health partnerships. Jordan Hare leads health education.</p>
       </ProgramFeature>
       <Spread id="capacity" label="Capacity" title="Give learners a real project" action={["Explore Workforce Capacity", "/workforce"]}
@@ -44,11 +44,11 @@ export function HealthPage() {
   return <>
     <Hero art="counties" alt="County boundaries in the contiguous United States." eyebrow="Health Access"
       title={<>Where is primary care in short supply?</>}
-      intro="SozoRock Health helps counties compare local needs, works with libraries to expand access to technology and seeks sponsors for a year of primary care."
+      intro="SozoRock Health helps counties compare local needs and plan services with providers, libraries and community organizations."
       action={["Explore SozoRock Health", HEALTH]} />
     <Spread label="County planning" title="How many people share one primary care physician?"
-      intro={<><p>In neighboring counties, the answer can differ by more than fourfold. The ratio gives planners a reason to look closer. It cannot tell a family how soon a clinician can see them.</p>
-        <p>In Western New York, New York State, public health and university participants helped shape Access Day, a framework for bringing care, workforce development and local decision making together.</p></>}
+      intro={<><p>Orleans County has more than four times as many residents per primary care physician as neighboring Genesee County. What would it take to staff another clinic, and which communities would it serve?</p>
+        <p>In Western New York, public health and university participants helped shape Access Day. The framework asks which services residents need, who can provide them and how local leaders will measure progress.</p></>}
       action={["Read Access Day", "/publication/rebs-v1-2025"]}>
       <RoundtableAccount />
     </Spread>
@@ -82,17 +82,17 @@ export function HealthPage() {
         ]} href="https://data.cdc.gov/resource/swc5-untb.json?locationid=36001"
         publisher="Centers for Disease Control and Prevention, PLACES, 2025 release. Modeled estimates for Albany County, New York State, in 2023." />
     </Spread>
-    <ActionBand title="Sponsor a year of primary care" action={["Explore sponsorship", "/support"]}>Support transportation, coordination and access to a licensed provider.</ActionBand>
+    <ActionBand title="Sponsor a year of primary care" action={["Explore sponsorship", "/support"]}>Help fund a year of care with a licensed provider for New Yorkers with chronic conditions.</ActionBand>
   </>;
 }
 
 export function WorkforcePage() {
   return <>
     <Opening label="Workforce Capacity" title="Give learners real systems to protect"
-      intro="Students practice cloud security and governance on supervised projects for the cybersecurity workforce in health systems."
+      intro="Students practice cloud security and governance on supervised projects with universities and host organizations."
       action={["Host a cohort", "#partner"]}><Timeline /></Opening>
     <Spread id="model" label="Health workforce" title="What should a project deliver?"
-      intro={<><p>Who can see a patient record, and who checks that access? Workforce Capacity leads our cybersecurity work for health systems.</p>
+      intro={<><p>Suppose a hospital employee changes roles. Can they still open records they no longer need? A student team can test that question with sample data and show a mentor what it found.</p>
         <p>Dr. Oluwabiyi Adeyemo mentors learners in cloud security, access management, risk assessment and AI governance.</p></>}>
       <Film name="workforce" />
       <Passage items={[
@@ -132,7 +132,7 @@ export function AiSocietyPage() {
         publisher="Pew Research Center, August 18, 2026. US adults asked about the increased use of AI in daily life." />
     </Spread>
     <Spread tone="dark" label="Who Decides?" title="What happens to your question?"
-      intro={<p>We start with a decision people face. A public discussion can bring different experiences to light and give institutions a specific question to answer.</p>}>
+      intro={<p>If a school uses AI to flag an assignment, students and educators may disagree about what counts as evidence. A forum can ask the school who reviews the flag and how a student can appeal.</p>}>
       <Passage items={[
         ["Listen", "Residents, students and workers explain what the decision means for them."],
         ["Recommend", "Participants identify a safeguard they want an institution to consider."],
