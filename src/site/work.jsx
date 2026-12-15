@@ -12,12 +12,12 @@ export function OurWorkPage() {
   return <>
     <Hero art="counties" alt="A relief map shows county boundaries across the contiguous United States."
       eyebrow="Our Work" title="Start with what your community needs"
-      intro="Find help reaching care, give students a project or bring a public question about AI to a forum."
+      intro="Use local evidence to plan health services, give students a project or bring a public question about AI to a forum."
       action={["Choose a program", "#programs"]} />
     <section id="programs" aria-label="Programs">
-      <ProgramFeature tone="dark blue" id="access" label="Access" title="Help people reach primary care"
-        image="/design-media/crossing.webp" description="A road crosses a suspension bridge." action={["Explore Health Access", "/platforms/health"]}>
-        <p>Health Equity Hubs help people prepare for visits. The Primary Care Access Program helps cover costs. Licensed providers make clinical decisions.</p>
+      <ProgramFeature tone="dark blue" id="access" label="Access" title="Plan for gaps in primary care"
+        image="/media/health-access.webp" description="Two people use a tablet in a library." action={["Explore Health Access", "/platforms/health"]}>
+        <p>County data helps communities see where care is scarce. Health Equity Hubs offer technology and privacy. The Primary Care Access Program seeks sponsors to cover a year of care with a licensed provider.</p>
         <p>Nike Oye leads health partnerships. Jordan Hare leads health education.</p>
       </ProgramFeature>
       <Spread id="capacity" label="Capacity" title="Give learners a real project" action={["Explore Workforce Capacity", "/workforce"]}
@@ -42,21 +42,22 @@ export function OurWorkPage() {
 
 export function HealthPage() {
   return <>
-    <Hero art="crossing" alt="Vehicles travel across a suspension bridge." eyebrow="Health Access"
-      title={<>A ride can put care <span>within reach.</span></>}
-      intro="We help people manage costs, arrange transportation and use technology to reach licensed providers."
-      action={["Find help with care", HEALTH]} />
-    <Spread label="Health equity" title="What gets in the way of care?"
-      intro={<p>For someone managing a chronic condition, travel, cost and confusing health information can interrupt care. A device alone cannot answer a question or earn someone’s trust.</p>}>
-      <Film name="health-access" />
+    <Hero art="counties" alt="County boundaries in the contiguous United States." eyebrow="Health Access"
+      title={<>Where is primary care in short supply?</>}
+      intro="SozoRock Health helps counties compare local needs, works with libraries to expand access to technology and seeks sponsors for a year of primary care."
+      action={["Explore SozoRock Health", HEALTH]} />
+    <Spread label="County planning" title="How many people share one primary care physician?"
+      intro={<><p>In neighboring counties, the answer can differ by more than fourfold. The ratio gives planners a reason to look closer. It cannot tell a family how soon a clinician can see them.</p>
+        <p>In Western New York, New York State, public health and university participants helped shape Access Day, a framework for bringing care, workforce development and local decision making together.</p></>}
+      action={["Read Access Day", "/publication/rebs-v1-2025"]}>
       <RoundtableAccount />
     </Spread>
-    <Spread tone="pale" id="hubs" label="Health Equity Hubs" title="Find help preparing for a visit"
-      intro={<><p>We design support for libraries, community centers and homes. We reserve spaces when available. Check the schedule before traveling.</p>
-        <p>Health Access Day brings practical health information and help using technology into the same session.</p></>} action={["Offer a space", "/partner"]}>
+    <Spread tone="pale" id="hubs" label="Health Equity Hubs" title="A private place for a virtual visit"
+      intro={<><p>Our Health Equity Initiative works through libraries, community centers and homes. A private room, a device and an internet connection can make a virtual visit possible.</p>
+        <p>Health Access Day brings health education, interpretation and screenings by licensed providers together. The provider keeps the clinical record.</p></>} action={["Offer a space", "/partner"]}>
       <Passage items={[
         ["Library Health Equity Hub", "A reserved space for a scheduled session."],
-        ["Community Health Equity Hub", "Help preparing questions and using a device when a session is scheduled."],
+        ["Community Health Equity Hub", "Device access and digital skills practice at scheduled events."],
         ["Home Health Equity Hub", "Support at home is still in development."],
       ]} />
     </Spread>
@@ -81,7 +82,7 @@ export function HealthPage() {
         ]} href="https://data.cdc.gov/resource/swc5-untb.json?locationid=36001"
         publisher="Centers for Disease Control and Prevention, PLACES, 2025 release. Modeled estimates for Albany County, New York State, in 2023." />
     </Spread>
-    <ActionBand title="Help a resident reach care" action={["Explore sponsorship", "/support"]}>Support transportation, coordination and access to a licensed provider.</ActionBand>
+    <ActionBand title="Sponsor a year of primary care" action={["Explore sponsorship", "/support"]}>Support transportation, coordination and access to a licensed provider.</ActionBand>
   </>;
 }
 

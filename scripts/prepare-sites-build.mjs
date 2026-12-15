@@ -102,11 +102,7 @@ async function routeHtml(route) {
   let html = replaceTitle(design ? designHtml : baseHtml, seo.title);
   html = html.replace('<div id="root"></div>', () => `<div id="root">${renderToString(page)}</div>`);
   if (route === "/") {
-    // Request just the matching first frame before fonts and below the fold posters.
-    const frames = [
-      '<link rel="preload" as="image" fetchpriority="high" href="/media/films/home-mobile.webp" media="(max-width: 55rem)" />',
-      '<link rel="preload" as="image" fetchpriority="high" href="/media/films/home-desktop.webp" media="not all and (max-width: 55rem)" />',
-    ].join("\n    ");
+    const frames = '<link rel="preload" as="image" fetchpriority="high" href="/media/ai-lab/ai-lab-film-poster.webp" />';
     html = html.replace(/<meta name="viewport"[^>]*>/u, tag => tag + "\n    " + frames);
   }
   html = upsertCanonical(html, seo.canonicalUrl);

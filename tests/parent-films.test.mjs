@@ -21,15 +21,6 @@ for (const [key, film] of Object.entries(films)) {
     assert.ok(html.includes("PT" + film.duration + "S"));
   });
 }
-test("both opening crops have lightweight posters and video fallbacks", () => {
-  for (const layout of ["desktop", "mobile"]) {
-    for (const ext of ["mp4", "webm", "webp"]) {
-      const file = root + "/media/films/home-" + layout + "." + ext;
-      const bytes = statSync(file).size;
-      assert.ok(bytes > 0 && bytes < (ext === "webp" ? 150000 : layout === "mobile" ? 3000000 : 25000000));
-    }
-  }
-});
 
 test("each audible film carries its own audio stream and English cues", () => {
   for (const [key, film] of Object.entries(films)) {
@@ -51,17 +42,16 @@ test("each audible film carries its own audio stream and English cues", () => {
   }
 });
 
-test("only the homepage asks for the matching loop poster ahead of the fonts", () => {
+test("the opening prioritizes the class photo and loads the roundtable on demand", () => {
   const home = readFileSync(root + "/index.html", "utf8");
-  const tags = home.match(/<link rel="preload" as="image"[^>]*home-(?:mobile|desktop)\.webp[^>]*>/g);
-  assert.equal(tags?.length, 2);
-  const breakpoint = home.match(/<source media="([^"]+)"[^>]*home-mobile\.webp/)[1];
-  for (const [layout, media] of [["mobile", breakpoint], ["desktop", "not all and " + breakpoint]]) {
-    const tag = tags.find(s => s.includes("home-" + layout + ".webp"));
-    assert.ok(tag?.includes('media="' + media + '"'));
-    assert.ok(home.indexOf(tag) < home.indexOf('as="font"'));
+  const poster = "/media/ai-lab/ai-lab-film-poster.webp";
+  const preload = home.indexOf('<link rel="preload" as="image" fetchpriority="high" href="' + poster);
+  assert.ok(preload >= 0 && preload < home.indexOf('as="font"'));
+  assert.ok(home.includes('src="' + poster + '"'));
+  assert.match(home, /<video[^>]+preload="none"[^>]+forum-0\.mp4/);
+  for (const [name,limit] of [["forum.webp",150000],...Array.from({length:8},(_,i) => ["forum-" + i + ".mp4",350000])]) {
+    const size = statSync(root + "/media/films/" + name).size;
+    assert.ok(size > 0 && size < limit);
   }
-  for (const { path } of Object.values(films)) {
-    if (path !== "/") assert.doesNotMatch(readFileSync(root + path + ".html", "utf8"), /home-(mobile|desktop)\.webp/);
-  }
+  assert.equal((home.match(/<article hidden=""/g) || []).length,7);
 });

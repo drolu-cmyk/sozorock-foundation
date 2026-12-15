@@ -105,8 +105,8 @@ export function ProgramMap() {
   const enabled = active && !still;
   return <figure className="location stack" ref={ref}>
     <div className="map-stage" style={{"--turn":enabled ? angle+"deg" : "0deg"}}>
-      <img src="/design-media/program-area.svg" alt="New York State is highlighted on a map of the United States." width="975" height="610" loading="lazy"/>
-      {enabled && <div className="depth" aria-hidden="true">{[1,2,3,4].map(z => <img key={z} style={{transform:`translateZ(-${z*2}px)`}} alt="" src="/design-media/program-area.svg" width="975" height="610"/>)}</div>}
+      <img src="/design-media/program-area.webp" alt="New York State is highlighted on a map of the United States." width="975" height="610" loading="lazy"/>
+      {enabled && <div className="depth" aria-hidden="true">{[1,2,3,4].map(z => <img key={z} style={{transform:`translateZ(-${z*2}px)`}} alt="" src="/design-media/program-area.webp" width="975" height="610"/>)}</div>}
     </div>
     <div className="turn" style={{visibility:enabled?"visible":"hidden"}}>
       <button onClick={()=>setAngle(a=>Math.max(-30,a-15))} disabled={angle<=-30}>Turn left</button>

@@ -106,8 +106,8 @@ export function AboutPage() {
       intro="We bring residents, researchers and practitioners together on health access, workforce capacity and responsible AI."
       action={["Meet our leadership", "/leadership"]} />
     <Spread id="story-title" label="Our work" title="How does a local question become research?"
-      intro={<><p>A nearby clinic can still be out of reach. At a planning session in Western New York, New York State, participants raised questions about primary care access.</p>
-        <p>The discussion informed Access Day, a framework for rural health equity. It asks what people need before a visit and who can help.</p><SessionSource /></>}
+      intro={<><p>In Western New York, New York State, 12 participants met to discuss gaps in primary care. They included representatives from two county public health jurisdictions and two universities.</p>
+        <p>The discussion informed Access Day, a framework for rural health equity. It examines how communities can organize services, train the local workforce and decide who is accountable for follow-up.</p><SessionSource /></>}
       action={["Read Access Day", volume]}>
       <Method id="about-arc" />
     </Spread>

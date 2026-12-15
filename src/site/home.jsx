@@ -1,12 +1,12 @@
 import { Method } from "../design/Motion";
 import { Reveal } from "../design/Components";
-import { Film } from "./Film";
-import { Action, ActionBand, Hero, Source, Stat } from "../design/Components";
+import { Roundtable } from "./Roundtable";
+import { Action, ActionBand, Source, Stat } from "../design/Components";
 import { ClassExample } from "../design/ClassExample";
-import { Spread } from "./press";
+import { Opening, Spread } from "./press";
 
 export const programs = [
-  ["Access", "Health Access", "A clinic can be close and still be hard to reach. We help people understand costs, find a ride and prepare for a visit with a licensed provider.", "/platforms/health"],
+  ["Access", "Health Access", "Counties can compare gaps in primary care. Libraries can offer a private place for virtual visits. Sponsors can help pay for a year of care.", "/platforms/health"],
   ["Capacity", "Workforce Capacity", "Students work on supervised projects in cloud security and AI governance. They practice the skills health systems need to protect patient information.", "/workforce"],
   ["Trust", "AI & Society", "When AI affects a job, a grade or a health decision, people deserve a say. Our public forums start with their questions.", "/ai-society"],
 ];
@@ -31,10 +31,10 @@ export function Timeline() {
 }
 
 export function Participation() {
-  return <Spread id="results" label="Workforce Capacity" title="Students built safeguards for community health"
+  return <Spread id="results" label="Workforce Capacity" title="What students worked on"
     intro={<>
       <p>At Athabasca University in Alberta, Canada, an undergraduate worked on a security framework for community health sites.</p>
-      <p>Graduate students practiced cloud security and access reviews through Capella University, which retains academic oversight and grading.</p>
+      <p>Across two six-month projects, 11 graduate learners practiced cloud security and access reviews through Capella University, which retains academic oversight and grading.</p>
     </>}>
     <Timeline />
   </Spread>;
@@ -42,15 +42,25 @@ export function Participation() {
 
 export function HomePage() {
   return <>
-    <Hero title={<><span>Healthier communities.</span>{" "}<span>Stronger systems.</span>{" "}<em>A say in what's next.</em></>}
-      intro="We help people reach primary care, train teams to protect health systems and involve communities in AI decisions."
-      action={["Explore our work", "/platforms"]} art="counties" loop="home" alt="A shuttle crosses a suspension bridge." />
-    <Spread id="why" label="Primary care access" title="A nearby clinic can still feel far"
-      intro={<><p>A parent may have to choose between a shift and an appointment. Even with a ride, finding a provider who can see the family can take time.</p><Film name="foundation" /></>}>
+    <Opening tone="foundation-opening" title={<><span>Healthier communities.</span>{" "}<span>Stronger systems.</span>{" "}<em>A say in what's next.</em></>}
+      intro="We open doors to primary care, build the people who run and protect health systems, and give communities a voice on AI."
+      action={["Explore our work", "/platforms"]} secondary={["Partner with us", "/partner"]}>
+      <a className="witness" href="#film">
+        <img fetchPriority="high" src="/media/ai-lab/ai-lab-film-poster.webp" alt="Eric and Edward at a SozoRock AI Lab class in Albany, New York State." />
+        <span className="label">SozoRock AI Lab</span>
+        <span className="h3">At 85, Eric used AI to compare roofing estimates.</span>
+        <span>Hear from Eric and Edward ↓</span>
+      </a>
+    </Opening>
+    <Roundtable />
+    <Spread id="why" label="Primary care access" title="What can a county do when there are too few clinicians?"
+      intro={<><p>A shortage designation tells a county it needs more clinicians. It leaves another question open. Which communities are also missing preventive care?</p>
+      <p>With SozoRock Health’s Place Intelligence tool, county teams can compare two counties, check the sources and download the data for local planning.</p>
+      <p><a href="https://health.sozorockfoundation.org/explore">Compare counties</a></p></>}>
       <Stat value="102 million" source={<Source href="https://data.hrsa.gov/Default/GenerateHPSAQuarterlyReport">Health Resources and Services Administration, September 30, 2026. Rounded to the nearest million.</Source>}>
         people lived in US areas with a designated shortage of primary care professionals.
       </Stat>
-      <Method id="visit-arc" />
+      <Method id="county-arc" />
     </Spread>
     <section id="programs" aria-label="Our programs">
       <div className="section dark">
@@ -64,10 +74,11 @@ export function HomePage() {
       <ClassExample />
     </section>
     <Participation />
-    <Spread id="latest" tone="pale" label="Latest research" title="How quickly can institutions respond?"
+    <Spread id="latest" tone="pale" label="SozoRock Global Institute" title="How quickly can institutions respond?"
       intro={<>
         <p>When public services go offline, families can lose access to benefits. The first SozoRock Security Review examines how leaders can test their response before a disruption.</p>
         <Source>The SozoRock Foundation, December 11, 2026</Source>
+        <p><a href="/shelf-life">How long must your data stay private? Try the Shelf Life Test.</a></p>
         <Action to={["Read the Security Review", "/publication/security-review-no-1"]} />
       </>}>
       <div className="reading stack">
@@ -77,7 +88,7 @@ export function HomePage() {
       </div>
     </Spread>
     <ActionBand title="Fund a year of primary care" action={["Support access to care", "/support"]}>
-      Help someone reach a licensed provider and cover the cost of getting there.
+      The Primary Care Access Program seeks sponsors for up to 25 New Yorkers starting in January 2027. Enrollment depends on funding.
     </ActionBand>
   </>;
 }

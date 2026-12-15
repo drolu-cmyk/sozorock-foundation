@@ -1,32 +1,4 @@
 export const films = {
-  "foundation": {
-    "title": "What it takes to keep a visit",
-    "path": "/",
-    "duration": 60,
-    "source": "The SozoRock Foundation, Health Access, Workforce Capacity and AI & Society program descriptions, December 2026.",
-    "script": [
-      "Your appointment is Tuesday. So is your shift. And the person who usually drives you is working, too.",
-      "That’s where SozoRock starts. We help people plan a ride, understand the cost and prepare for a visit with a licensed provider.",
-      "Now think about the record behind that visit. Who can open it? Students work with mentors to test questions like that.",
-      "And if an artificial intelligence system helps decide who gets an appointment, who can question the decision? Our forums start with the people it affects.",
-      "A ride, a protected record and a voice in the decision. When you’re trying to keep an appointment, all three matter.",
-      "What gets in the way where you live? Bring that question to The SozoRock Foundation."
-    ]
-  },
-  "health-access": {
-    "title": "What gets in the way of care?",
-    "path": "/platforms/health",
-    "duration": 45,
-    "source": "The SozoRock Foundation, Health Equity Initiative and Primary Care Access Program terms, December 2026.",
-    "script": [
-      "The clinic is nearby. The next bus gets there after your appointment.",
-      "Even with a ride, you may still have questions. What will it cost?",
-      "What should you bring? Who can help you use the online form?",
-      "SozoRock helps people plan transportation, prepare questions and use the technology they need to reach a licensed provider.",
-      "Our Primary Care Access Program also seeks sponsors to cover a year of access. Licensed providers deliver care.",
-      "Start with the part that’s hardest for you. Find help with care."
-    ]
-  },
   "workforce": {
     "title": "Who can open a record?",
     "path": "/workforce",

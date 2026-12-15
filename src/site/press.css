@@ -157,37 +157,10 @@ html:has(.press) {scroll-behavior:auto}
   .press .policy {display:flex;flex-direction:column;gap:3.5rem}
 }
 
-/* Keep the entire headline zone on the flat navy field. The footage carries
-   its own empty space. Poster and film use the very same image geometry. */
-.press .hero:has(.relief) {background:var(--relief-paper,var(--navy))}
-.press .relief {position:absolute;inset:0;z-index:-1;overflow:hidden}
-.press .relief :is(img,video) {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
-.press .relief video:not([data-playing]) {visibility:hidden}
-.press .hero .pause {z-index:1;min-height:44px;background:var(--cobalt);color:var(--white)}
-.press .hero .pause:hover,.press .hero .pause:focus-visible {color:var(--navy);background:var(--ice-2)}
 .press .film summary {cursor:pointer;min-height:44px;padding-block:.55rem;font:var(--label)}
 .press .film video::cue {color:white;background:var(--navy)}
 .press .film video:focus-visible {outline:3px solid var(--accent);outline-offset:4px}
 .press .outlook-reading>.film {margin-block:2.2rem}
-@media(max-width:55rem) {
-  .press .hero:has(.relief) {min-height:100svh}
-  .press .relief {position:relative;order:2;flex:1 0 min(82vw,24rem);margin-top:.375rem}
-  .press .relief :is(img,video) {top:50%;left:50%;bottom:auto;right:auto;transform:translate(-50%,-69%);height:auto;width:min(100%,32rem);aspect-ratio:9/16}
-  .press .hero .pause {bottom:.65rem;right:1rem;padding:.5rem 1rem}
-}
-@media(min-width:55.001rem) and (max-aspect-ratio:3/2) {
-  .press .relief :is(img,video) {object-position:60% center}
-}
-@media(max-width:55rem) and (max-height:47rem) {
-  .press .hero .pause {top:5rem;bottom:auto;right:var(--gutter);padding-inline:.75rem}
-}
-
-/* Keep live copy on the unlit part of the scene, even on wide monitors. */
-.press .hero:has(.relief) .hero-copy {max-width:47%;background:var(--relief-paper,var(--navy))}
-.press .hero:has(.relief) .display {font:660 clamp(2.4rem,4.1vw,4rem)/1.12 var(--sans);letter-spacing:-.04em}
-.press .hero:has(.relief) em {font-style:normal;font-weight:660}
-.press .hero .pause,.press .action {border-radius:4rem}
-.press .relief :is(img,video) {object-position:right center}
 .press .count-space {display:inline-grid;font-variant-numeric:tabular-nums}
 .press .count-space span {grid-area:1/1}
 .press .count-width {visibility:hidden}
@@ -208,17 +181,29 @@ html:has(.press) {scroll-behavior:auto}
 .press .location {padding-bottom:2rem}
 .press .flows a {transition:color 210ms var(--ease)}
 .press .flows a:is(:hover,:focus-visible) {color:var(--chart-2)}
-@media(max-width:55rem){
-  .press .hero:has(.relief) .hero-copy {max-width:none;padding-top:6.5rem}
-  .press .hero:has(.relief) .display {font-size:clamp(2.125rem,9.9vw,2.5rem);line-height:1.15}
-  .press .relief :is(img,video) {width:100%;transform:translate(-50%,-56%)}
-  .press .hero .pause {top:auto;bottom:.75rem}
-}
 @media(prefers-reduced-motion:reduce){.press .map-stage>img {transform:none}}
-@media(max-width:23rem) and (max-height:40rem) {
-  .press .hero:has(.relief) .hero-copy {padding-top:5.25rem}
-  .press .hero:has(.relief) .display {font-size:2rem;line-height:1.08}
-  .press .hero:has(.relief) .lead {font-size:1.0625rem;line-height:1.45;margin-block:.65rem 1rem}
-  .press .hero:has(.relief) .relief {flex-basis:13rem}
-  .press .hero:has(.relief) .relief :is(img,video) {transform:translate(-50%,-62%)}
+.press .action {border-radius:4rem}
+.press .foundation-opening h1 {font:660 clamp(2.25rem,4.08vw,4.25rem)/1.1 var(--sans);letter-spacing:-.045em}
+.press .foundation-opening h1 :is(span,em) {display:block;font-style:normal}
+.press .foundation-opening .visual {grid-column:7/13}
+.press .witness {display:block;text-decoration:none}
+.press .witness img {width:100%;aspect-ratio:2.65;object-fit:cover;object-position:center 44%}
+.press .witness span {display:block;margin-top:.7rem}
+.press .witness .label {margin-top:1.35rem}
+.press .witness span:last-child {font:var(--small);text-decoration:underline;text-underline-offset:.25em}
+.press .roundtable figure {grid-column:1/7}
+.press .roundtable :is(video,img) {width:100%;aspect-ratio:16/9}
+.press .roundtable figcaption {margin-top:.5rem}
+.press .cases {grid-column:8/13;min-height:27rem}
+.press .cases .actions {margin-top:0}
+.press .cases button {background:var(--navy);color:white;border-radius:50%;width:3rem;height:3rem;font-size:1.45rem}
+.press .cases button:hover {background:var(--cobalt)}
+.press .cases .label {margin-top:1.75rem;color:var(--cobalt)}
+.press .cases h2 {margin:.55rem 0 1.15rem}
+.press .cases article a {display:inline-block;margin-top:1rem;text-decoration:underline}
+@media(max-width:55rem) {
+  .press .foundation-opening .visual,.press .roundtable figure,.press .cases {grid-column:1/-1}
+  .press .foundation-opening>.grid {padding-block:7rem 3rem;min-height:0;gap:2.25rem}
+  .press .foundation-opening h1 {font-size:clamp(1.85rem,9vw,2.75rem)}
+  .press .cases {min-height:0}
 }
