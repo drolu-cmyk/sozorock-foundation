@@ -33,6 +33,7 @@ export const APP_ROUTES = new Set([
   "/nondiscrimination",
   "/terms",
   "/shelf-life",
+  "/publication/security-review-no-2",
   "/publication/security-review-no-1",
   "/publication/economic-outlook-december-2026",
   "/publication/economic-outlook-december-2026/access",
