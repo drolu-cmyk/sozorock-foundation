@@ -118,5 +118,9 @@
   "/publication/security-review-no-1": {
     "title": "Attackers now move in hours. Most institutions still plan in weeks (SozoRock Security Review, No. 1)",
     "description": "NemesIIS and the AI-assisted attacks on 17 state unemployment systems show one root cause, readiness. Analysis by Dr. Oluwabiyi Adeyemo."
+  },
+  "/publication/security-review-no-2": {
+    "title": "Why stopping an AI-driven cyberattack is no longer enough (SozoRock Security Review, No. 2)",
+    "description": "Erie County stopped an AI-linked cyberattack and restored from backup, yet Monday still slowed. What leaders must rehearse. Analysis by Dr. Oluwabiyi Adeyemo."
   }
 }

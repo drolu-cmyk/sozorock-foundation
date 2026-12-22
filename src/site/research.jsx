@@ -54,6 +54,12 @@ export function ResearchPage({ publications }) {
       </details>
     </div>}
     <div className="ns-shell">
+      <Link className="ns-upcoming" href="/publication/security-review-no-2">
+        <span><span className="ns-gap-label">SozoRock Security Review · No. 2</span><span>Why stopping an AI-driven cyberattack is no longer enough.</span></span>
+        <span className="ns-more">Read the analysis&nbsp;→</span>
+      </Link>
+    </div>
+    <div className="ns-shell">
       <Link className="ns-upcoming" href="/publication/security-review-no-1">
         <span><span className="ns-gap-label">SozoRock Security Review · No. 1</span><span>Attackers now move in hours. Most institutions still plan in weeks.</span></span>
         <span className="ns-more">Read the analysis&nbsp;→</span>

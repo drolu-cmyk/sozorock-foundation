@@ -41,6 +41,7 @@ function Section({ review, section }) {
     {section.cases && <div className="review-cases">{section.cases.map(item => <div key={item.label}><h3>{item.label}</h3><p>{item.text}</p></div>)}</div>}
     {section.questions && <ul className="review-questions">{section.questions.map(q => <li key={q}>{q}</li>)}</ul>}
     {section.paragraphs.map(p => <p key={p}><Rich text={p} /></p>)}
+    {section.items && <div className="review-cases">{section.items.map(item => <div key={item.label}><h3>{item.label}</h3><p><Rich text={item.text} /></p></div>)}</div>}
     {section.quote && <blockquote className="review-quote"><p>&ldquo;{section.quote.text}&rdquo;</p><footer><Rich text={section.quote.cite} /></footer></blockquote>}
     {section.after?.map(p => <p key={p}><Rich text={p} /></p>)}
     {section.exhibits?.map(n => <Exhibit key={n} review={review} number={n} />)}
@@ -77,6 +78,12 @@ export function SecurityReviewPage({ review }) {
         <h2 id="review-terms">Plain words behind the keywords</h2>
         <dl className="review-terms">{review.glossary.map(item => <div key={item.term}><dt>{item.term}</dt><dd>{item.text}</dd></div>)}</dl>
       </section>
+      {review.pathways && <section aria-labelledby="review-work">
+        <h2 id="review-work">{review.pathways.heading}</h2>
+        <p>{review.pathways.intro}</p>
+        <div className="review-cases">{review.pathways.items.map(item => <div key={item.label}><h3>{item.label}</h3><p><Rich text={item.text} /></p><p><Link className="outlook-textlink" href={item.href}>{item.action}</Link></p></div>)}</div>
+        <p>{review.pathways.closing}</p>
+      </section>}
       <section className="outlook-about" aria-labelledby="review-about">
         <h2 id="review-about">About this analysis</h2>
         <h3>About the author</h3>

@@ -1,0 +1,971 @@
+{
+  "slug": "security-review-no-2",
+  "path": "/publication/security-review-no-2",
+  "kind": "security-review",
+  "series": "SozoRock Security Review",
+  "issue": "No. 2",
+  "topic": "Erie County",
+  "title": "Why stopping an AI-driven cyberattack is no longer enough",
+  "displayTitle": "Why stopping an AI-driven cyberattack is no longer enough",
+  "bibliographicTitle": "Why stopping an AI-driven cyberattack is no longer enough (SozoRock Security Review, No. 2)",
+  "author": "Dr. Oluwabiyi Adeyemo",
+  "citationAuthor": "Adeyemo, Oluwabiyi",
+  "role": "Director of Strategic Initiatives",
+  "publisher": "The SozoRock Foundation, Inc.",
+  "date": "December 21, 2026",
+  "dateMachine": "2026-12-21",
+  "dateModified": "2026-12-22",
+  "theme": "Security review",
+  "readMinutes": 18,
+  "cover": "/media/security-review/no-2/social-card.png",
+  "socialImage": "/media/security-review/no-2/social-card.png",
+  "assetBase": "/media/security-review/no-2",
+  "imageAlt": "SozoRock Security Review, No. 2. Why stopping an AI-driven cyberattack is no longer enough. By Dr. Oluwabiyi Adeyemo, The SozoRock Foundation.",
+  "abstract": "Erie County stopped a weekend cyberattack that its county executive attributes to an AI tool, restored its network from backup and paid no ransom. By Monday, every employee needed a new password, several Clerk services were unavailable and the county was assuming that data had been taken. Containment and continuity are different achievements, and leadership decides whether the second follows the first.",
+  "description": "Erie County stopped a weekend cyberattack that its county executive attributes to an AI tool, restored its network from backup and paid no ransom. By Monday, every employee needed a new password, several Clerk services were unavailable and the county was assuming that data had been taken. Containment and continuity are different achievements, and leadership decides whether the second follows the first.",
+  "metaDescription": "Erie County stopped an AI-linked cyberattack and restored from backup, yet Monday still slowed. What leaders must rehearse. Analysis by Dr. Oluwabiyi Adeyemo.",
+  "shareTitle": "SozoRock Security Review, No. 2: Why stopping an AI-driven cyberattack is no longer enough",
+  "metadataKeywords": [
+    "SozoRock Security Review",
+    "Erie County cyberattack",
+    "ARTEX",
+    "AI-driven cyberattack",
+    "agentic offensive frameworks",
+    "county government cybersecurity",
+    "cyber resilience",
+    "incident response",
+    "API security",
+    "NY DFS cybersecurity advisory",
+    "UnReady to Lead"
+  ],
+  "canonicalUrl": "https://www.sozorockfoundation.org/publication/security-review-no-2",
+  "glance": [
+    {
+      "label": "The finding",
+      "text": "Stopping an intrusion does not, by itself, keep an institution working. Recovery steps such as a workforce-wide password reset can slow services after defenders have already won."
+    },
+    {
+      "label": "The case",
+      "text": "County Executive Mark Poloncarz said an AI bot tool called ARTEX entered through the county's phone system early on Saturday, December 19, reached 20 of more than 300 servers and accessed employee credentials. The servers were wiped and restored from Friday's backup. The county is working on the assumption that data was taken."
+    },
+    {
+      "label": "The pattern",
+      "text": "The same weekend, Duke University and Carnegie Mellon University cut their own access to contain attacks, and Carnegie Mellon told its campus the attack showed strong signs of AI. Earlier in December, vendor incidents slowed payments on Long Island while local networks stayed clean. On December 21, New York's financial regulator warned that tools like ARTEX are amplifying the risk of insecure application programming interfaces (APIs)."
+    },
+    {
+      "label": "The leadership move",
+      "text": "New York already funds core defenses for counties. What moves an institution up the Public-Sector Cyber Resilience Matrix is named authority, separated systems, rehearsed recovery and plain disclosure, each with a named owner."
+    }
+  ],
+  "sections": [
+    {
+      "id": "monday",
+      "heading": "A Saturday attack, and a Monday bottleneck",
+      "paragraphs": [
+        "In the early hours of Saturday, December 19, 2026, an intruder entered Erie County's network through its voice over internet protocol (VoIP) phone system.[[5]][[6]] County IT staff, New York State and CrowdStrike worked through the weekend to contain it.[[2]] On Monday morning, December 21, Poloncarz disclosed the attack on X at 9:56 AM ET, and the county posted his full written statement minutes later.[[1]][[2]] The attack had been stopped before the network and system were fully compromised, the county had not been ransomed, and the network was back online.[[2]][[3]]",
+        "The same statement recorded the cost of recovery. New passwords had to be issued to every employee, which was delaying employee access to the system.[[2]] Poloncarz's post on X described the new passwords as \"causing service delays,\" while the written statement said the incident had not affected the county's ability to serve residents.[[1]][[2]]",
+        "By Monday afternoon, the picture was fuller. Poloncarz told reporters that the attack came from an AI bot tool called ARTEX.[[5]] He said it moved from the phone system to a server in the County Clerk's Office and into an internal system, where it accessed employee credentials and passwords.[[5]] Twenty of more than 300 servers were reached, and the attackers \"did access our SAP system, which is our ERP system,\" he told WBEN.[[6]] Those servers were wiped, and the county executive's follow-up statement said Friday's backup, taken before the attack, was restored.[[4]] CrowdStrike scans found no trojans.[[5]][[6]] The county's website and internal email stayed up because they run on separate cloud servers, and card payments run through third-party processors, so no card data was accessed.[[5]][[6]]",
+        "Two facts complicate the reassurance. Logs showed the intruder accessing data, and Poloncarz said the county was proceeding on the assumption that the data was taken.[[6]] County Clerk Mickey Kearns said the Auto Bureau was fully operational, while pistol permits, land records, business name filings and actions and proceedings were unavailable.[[5]]",
+        "That sequence is the puzzle this review examines. The county did the hard technical work well. Yet the step that protected the network also slowed the people who run county services, and the second account of the weekend was more serious than the first (Exhibit 1)."
+      ],
+      "exhibits": [
+        1
+      ]
+    },
+    {
+      "id": "account",
+      "heading": "Erie County's account moved from reassurance to assumed data loss in one day",
+      "paragraphs": [
+        "Official statements during an investigation are written to reassure without outrunning the facts. Reading Monday's two accounts side by side shows what changed and what leaders should take from it."
+      ],
+      "items": [
+        {
+          "label": "Cause",
+          "text": "Monday morning named a cyberattack. Monday afternoon named an AI bot tool, ARTEX, on the county executive's account. The county has not published the technical evidence behind that attribution, and this review has not verified it independently."
+        },
+        {
+          "label": "Path",
+          "text": "The morning statement did not say how the attack began. The afternoon account traced it from the VoIP phone system to a Clerk's Office server and on to an internal system."
+        },
+        {
+          "label": "Reach",
+          "text": "The morning statement said the attack was stopped before full compromise. The afternoon account put the reach at 20 of more than 300 servers, including access to the county's SAP enterprise resource planning (ERP) system.[[6]]"
+        },
+        {
+          "label": "Data",
+          "text": "The morning statement said the county had not been ransomed. The afternoon account said employee credentials and passwords were accessed, and that the county assumes data was taken. Card data, held by outside processors, was not."
+        },
+        {
+          "label": "Service",
+          "text": "The written statement said service to residents was unaffected, and Poloncarz said there was no impact on the average resident. On the same day, four Clerk services were unavailable and staff access was slowed by the password reset."
+        }
+      ],
+      "after": [
+        "The credentials finding explains the reset. When responders believe passwords have been exposed, a workforce-wide reset is a standard step. A reset alone does not remove every way an intruder can keep access. Responders usually pair it with revoking sessions and tokens, reviewing privileged and service accounts, and confirming that multi-factor authentication is enforced. Each step takes staff time. When none of it is rehearsed, the remedy becomes the bottleneck (Exhibit 2)."
+      ],
+      "exhibits": [
+        2
+      ]
+    },
+    {
+      "id": "assumptions",
+      "heading": "Four assumptions the weekend overturned",
+      "paragraphs": [
+        "Post-incident reviews tend to split into two camps. Technologists point to no ransom and a fast restore as proof of maturity. Operating leaders point to Monday's delays as proof of failure. Testing four common executive assumptions against December's record shows why both camps miss the cause."
+      ],
+      "items": [
+        {
+          "label": "Assumption 1. Fast containment means recovery",
+          "text": "Erie County wiped and restored its affected servers within about two days. Its workforce still waited for new passwords, and four Clerk services were offline on Monday. Containment time and service time are separate measures, and boards that track only the first will miss the second."
+        },
+        {
+          "label": "Assumption 2. Outsourcing removes the risk",
+          "text": "Outsourcing moves risk rather than removing it. Erie County's outside card processors kept card data off the servers the intruder reached. Yet on December 11, Suffolk County said a cyber incident at a software vendor was slowing the county's payments, while its own firewalls had not been penetrated.[[12]] From December 17, an apparent attack on the payment processor CSG Forte stopped online tax and recreation payments in Southold and in-person card payments at Riverhead Town Hall.[[13]] Outsourcing lowers the data an institution holds and raises its dependence on someone else's uptime."
+        },
+        {
+          "label": "Assumption 3. Trained staff are the front line",
+          "text": "On November 30, GovTech reported that Erie County's IT team had flagged about 1,900 phishing emails in the ten days before Election Day, with a high of 290 in one day. Michael Breeden, the county's director of information and support services, told legislators that \"a lot of other counties in New York State were compromised\" during that wave, and warned that phishing would rise over the Christmas season.[[11]] No public report links that wave to the December 19 attack. Even so, the path Poloncarz described began at a phone system at night, where inbox training does not reach."
+        },
+        {
+          "label": "Assumption 4. Resilience is a budget problem",
+          "text": "Budgets are real constraints, and the next sections show how much of the technical layer New York already funds. The gap that remains is governance."
+        }
+      ]
+    },
+    {
+      "id": "ai-clock",
+      "heading": "AI tools are compressing the time leaders have to decide",
+      "paragraphs": [
+        "The tool named by the county executive has a public record. In a FLASH alert dated November 13, 2026, the FBI described ARTEX as an open-source offensive framework written in Go and driven by large language models. It was released on GitHub in July 2026, and the repository was made unavailable on October 8, 2026. Forks and a paid ARTEX PRO edition followed, and more than 1,600 exposed ARTEX consoles were observed as of early November.[[7]] The FBI said some intrusions reached privileged access in under three hours.[[7]] On November 25, Microsoft Threat Intelligence described ARTEX's planner, worker and reporter agents and said the framework can reach privileged access in a matter of minutes.[[8]]",
+        "On November 30, updated on December 15, CISA said such AI agent frameworks do not change attackers' tactics or the weaknesses they target. They raise the speed and scale of intrusions, and CISA has responded to such incidents in state and local governments. Its first recommended actions include naming system owners, authorizing them in advance to take tested containment steps, and rehearsing response plans for identity compromise.[[10]]",
+        "The cause and effect is direct. Faster spread leaves less time to decide. An institution that waits for a Monday meeting to decide who may isolate a system has already lost the weekend."
+      ]
+    },
+    {
+      "id": "regulator",
+      "heading": "New York's financial regulator now treats AI-speed attacks as a reason to act now",
+      "paragraphs": [
+        "On December 21, the same day Erie County disclosed its attack, the New York State Department of Financial Services (DFS) issued a cybersecurity advisory to the organizations and individuals it regulates, such as banks and insurers. The subject was insecure application programming interfaces (APIs), the connections that let systems exchange information.[[9]]",
+        "DFS said threat actors increasingly target misconfigured or unpatched APIs to reach information systems and nonpublic information, and that after getting in they have disrupted critical operations, committed fraud and taken significant amounts of data. It said advances in AI, including agentic offensive frameworks like ARTEX, are increasing the speed, scale and sophistication of attacks and amplifying these risks. It also warned that traditional vulnerability scans and infrastructure-focused penetration tests often miss API weaknesses, and that undocumented or legacy APIs escape the usual asset discovery tools. DFS advised regulated entities to promptly assess their exposure.[[9]] The advisory points to an earlier DFS alert on active threat campaigns using agentic offensive frameworks, including ARTEX, which DFS updated the same day with more indicators of compromise.[[9]]",
+        "Counties and universities are not regulated by DFS, and no public report ties the three December cases to APIs. The advisory matters because its measures read like a list of the gaps the three cases exposed."
+      ],
+      "items": [
+        {
+          "label": "Know what is connected",
+          "text": "DFS asks for an inventory of APIs, including undocumented, legacy and third-party ones, and for unnecessary ones to be disabled. Erie County's intruder moved from a phone system into a Clerk's Office server and an internal system, a path that only a full map of connections can reveal."
+        },
+        {
+          "label": "Treat credentials as perishable",
+          "text": "DFS asks for least privilege and for API keys, tokens and credentials that are short-lived and regularly rotated. Erie County's workforce-wide reset showed what credential rotation costs when it happens all at once, under pressure."
+        },
+        {
+          "label": "Watch the vendors",
+          "text": "DFS asks firms to build API security into third-party due diligence and monitoring. The Long Island payment outages showed that a vendor's weakness becomes the institution's outage."
+        },
+        {
+          "label": "Rehearse the scenario",
+          "text": "DFS asks firms to add API compromise to their incident response plans, including investigation and containment. That is the same discipline CISA urges and the same gap the matrix measures."
+        }
+      ],
+      "after": [
+        "The regulator's message and the weekend's evidence point the same way. Tools and scans narrow the opening. Inventory, short-lived credentials, vendor oversight and rehearsed response decide how long service stays down."
+      ]
+    },
+    {
+      "id": "universities",
+      "heading": "The same weekend, two universities faced the same trade-off",
+      "paragraphs": [
+        "Erie County was not alone. NBC News reported on December 21 that cyberattacks had interrupted online services at Duke University and Carnegie Mellon University, and that both had restricted access to their own computer systems.[[14]]",
+        "Duke said online access to Duke Stores and the Fuqua School of Business was restricted after a cybersecurity incident over the weekend. The Duke Stores website remained inaccessible as of 10 p.m. Sunday, with no estimated time to resolution. Fuqua-hosted websites, including sites normally open to the public, were limited to users on the Duke network or its virtual private network (VPN).[[15]]",
+        "At Carnegie Mellon, two things happened in sequence, and they should be read separately. On December 7, the university announced a planned change. From December 18, it would block incoming connections from outside the campus network and require the VPN for off-campus access, citing the CISA alert.[[17]] Separately, in a campus-wide email reported by WPXI, the university said an attack it had been working to contain spread to more systems overnight Friday into Saturday. It wrote that \"the speed of compromise and spread, the ability to find and exploit the tiniest of vulnerabilities, and the innovative persistence mechanisms are strong indicators\" of an AI-based attack. WPXI reported that the attacker appeared to be seeking login information and that the university took several networks offline.[[16]]",
+        "Each institution protected itself by cutting its own access (Exhibit 3). Erie County issued every employee a new password. Duke closed public Fuqua sites to anyone off its network. Carnegie Mellon took networks offline. Each choice was sound, and each one shifted the cost of the attack onto the people the institution serves. The causes differ, and only Erie County's leadership has named a tool. Neither university has named a culprit, and the role of AI at Carnegie Mellon rests on its own assessment.",
+        "Both university incidents are still open, so neither is placed on the matrix."
+      ],
+      "exhibits": [
+        3
+      ]
+    },
+    {
+      "id": "matrix",
+      "heading": "The Public-Sector Cyber Resilience Matrix separates four stages of readiness",
+      "paragraphs": [
+        "Comparing incidents is more useful when they sit on a common scale. The Public-Sector Cyber Resilience Matrix uses four stages, defined by two questions. Did leadership prepare before the attack? And did essential services keep running through response and recovery?"
+      ],
+      "items": [
+        {
+          "label": "Stage 1, Reactive Exposure",
+          "text": "No named owner, no tested response plan and warnings left unaddressed. Damage spreads, and recovery takes months."
+        },
+        {
+          "label": "Stage 2, Perimeter-Only Defense",
+          "text": "The institution's own network holds, but services depend on vendors or workarounds nobody prepared. Residents feel the outage even without a breach."
+        },
+        {
+          "label": "Stage 3, Contained-but-Stalled",
+          "text": "Defenders stop the attack or refuse the ransom. Recovery steps or limited capacity still slow services for days or months."
+        },
+        {
+          "label": "Stage 4, Mission-Resilient Governance",
+          "text": "Named authority, separated systems, rehearsed recovery, tested manual fallbacks and vendor outage plans keep essential services running while systems are restored."
+        },
+        {
+          "label": "Suffolk County, September 2022, sits at Stage 1",
+          "text": "Ransomware linked to AlphV/BlackCat entered through a Log4j vulnerability. A legislative committee report found no incident response plan and FBI warnings that had gone unheeded. The county had no chief information security officer and no cyber insurance. The main website was unavailable for five months, 911 operations were temporarily disrupted, personal information of about 470,000 residents and 26,000 current and former employees was exposed, and recovery spending reached about $25.7 million, including multiyear contracts.[[18]]"
+        },
+        {
+          "label": "The Long Island vendor incidents of December 2026 sit at Stage 2",
+          "text": "Suffolk County, Southold and Riverhead did not report a breach of their own networks. Payments still slowed or stopped.[[12]][[13]] The cause sits outside the perimeter, in vendor dependence that continuity planning had not fully covered."
+        },
+        {
+          "label": "Southold, November 2025, and Erie County, December 2026, sit at Stage 3, for different reasons",
+          "text": "Southold was hit by ransomware on November 24, 2025. Staff disconnected systems, contacted the state's cyber division and prepared to work with pen and paper. Its 911 lines stayed up, and the town refused to pay the ransom. Yet its public records portal returned only in June 2026, and its three-person IT department carried the load.[[19]] Southold showed discipline in response and limits in capacity."
+        }
+      ],
+      "after": [
+        "Erie County reached Stage 3 from the other direction. It contained the intrusion, restored from backup and avoided ransom within about two days. Its gaps were narrower but visible. The password reset slowed staff access, four Clerk services were unavailable, and an intruder that entered through a phone system was able to reach a Clerk's Office server, an internal system and the county's ERP. A county can be fast at containment and still be exposed in how its systems connect and how its people return to work.",
+        "None of the four publicly demonstrates Stage 4 (Exhibit 4). That is not a verdict on any one government. It is a measure of how rarely public reporting shows essential services continuing without interruption through response and recovery."
+      ],
+      "exhibits": [
+        4
+      ]
+    },
+    {
+      "id": "assumption",
+      "heading": "The root cause is assumption, and leaders own it",
+      "paragraphs": [
+        "In UnReady to Lead: How America's Leaders Are Built, I describe the cost of assumption. Plans are written and responsibilities assigned, and everyone walks away believing the work is complete, though nothing has been tested under real pressure. The sentence that gives it away is always the same."
+      ],
+      "quote": {
+        "text": "We thought it was handled.",
+        "cite": "UnReady to Lead: How America's Leaders Are Built, p. 31[[27]]"
+      },
+      "after": [
+        "Each stage of the matrix carries a version of that sentence. At Stage 1, warnings were received and assumed to be handled. At Stage 2, the institution's own network was assumed to be the whole service. At Stage 3, containment was assumed to be the end of the incident. In the book I write that unreadiness \"is rarely weakness; it is waiting\" (p. 19).[[27]]",
+        "The causal chain is short. Without a named owner, weekend alerts wait. Without separated systems, a phone system becomes a path to finance records. Without a rehearsed reset, Monday becomes a queue. Without vendor outage plans, residents discover the gap first."
+      ]
+    },
+    {
+      "id": "funding",
+      "heading": "New York already funds the tools, so governance is the gap",
+      "paragraphs": [
+        "County leaders face real constraints. Small and rural counties often run with small IT teams and aging systems. Federal support for the Multi-State Information Sharing and Analysis Center ended after September 30, 2025, and MS-ISAC moved to fee-based membership.[[24]]",
+        "Even so, money explains less than it seems in New York, because the state and federal governments already fund much of the technical layer, each program for a different purpose."
+      ],
+      "items": [
+        {
+          "label": "Detection",
+          "text": "New York's $30 million shared services program, announced in 2022, offered free CrowdStrike endpoint detection and response to all 62 counties and five large cities.[[20]] By 2023, more than 50 of 57 eligible counties had adopted it, with 24/7 monitoring through the Joint Security Operations Center.[[20]][[22]] The program now also offers attack surface management and security event monitoring at no cost.[[21]]"
+        },
+        {
+          "label": "Identity",
+          "text": "On February 2, 2026, Governor Hochul announced $9 million in federal State and Local Cybersecurity Grant Program funds for multi-factor authentication hard tokens across 161 counties, municipalities, school districts and public authorities. Erie County was one of them.[[23]]"
+        },
+        {
+          "label": "Response and scanning",
+          "text": "The state's Division of Homeland Security and Emergency Services offers local governments free incident response, forensics, risk assessments and tabletop exercises. CISA offers free Cyber Hygiene scanning.[[25]]"
+        }
+      ],
+      "after": [
+        "None of these programs buys governance (Exhibit 5). Only leadership can name an owner, grant weekend authority, separate phone and remote-access systems from core records, rehearse a reset and plan for vendor outages."
+      ],
+      "exhibits": [
+        5
+      ]
+    },
+    {
+      "id": "disclosure",
+      "heading": "Plain disclosure protects trust better than early reassurance",
+      "paragraphs": [
+        "Erie County's two Monday accounts show a common credibility problem. The morning message reassured. The afternoon message described credential theft and assumed data loss. Both were honest at the time, yet the gap between them is what residents and staff remember.",
+        "We recommend that leaders report on three tracks from the first public statement."
+      ],
+      "items": [
+        {
+          "label": "System status",
+          "text": "Which systems were restored from clean backups, which remain under review and what evidence exists of data access."
+        },
+        {
+          "label": "Workforce status",
+          "text": "How many staff are back in, how the reset is progressing and how much help desk capacity is available."
+        },
+        {
+          "label": "Service status",
+          "text": "Which public services are running, which use manual workarounds and when each is expected back."
+        }
+      ],
+      "after": [
+        "When logs point to data access, three plain answers matter most. Which systems and kinds of records were touched? What protection is in place for the people affected? When will the next verified update come?"
+      ]
+    },
+    {
+      "id": "governance",
+      "heading": "Four governance moves make readiness outlast any one leader",
+      "paragraphs": [
+        "Closing the gap between Stage 3 and Stage 4 takes standing rules, not one-time fixes. We recommend that boards, legislatures and trustees adopt four.[[25]][[26]]"
+      ],
+      "items": [
+        {
+          "label": "Independent testing on a fixed cycle",
+          "text": "Commission outside testing of identity recovery, backup integrity and system separation, with findings delivered unedited to the oversight body that controls funding."
+        },
+        {
+          "label": "Separation standards for edge systems",
+          "text": "Set a standing policy that phone systems, remote access and other edge devices have no direct path into departmental servers or core finance systems."
+        },
+        {
+          "label": "A readiness scorecard on a set schedule",
+          "text": "Review a short report each quarter on multi-factor authentication coverage, drill results, open audit findings and vendor failover tests."
+        },
+        {
+          "label": "Vendor continuity in every critical contract",
+          "text": "Ask counsel and procurement to include recovery commitments, incident notice and a tested backup payment route in each mission-critical vendor agreement."
+        }
+      ]
+    },
+    {
+      "id": "rhythm",
+      "heading": "A proposed 90-day rhythm builds the habits the matrix rewards",
+      "paragraphs": [
+        "The rhythm below is a recommendation from The SozoRock Foundation, not a standard any government has adopted. Each institution should set its own targets and measure them in the drills."
+      ],
+      "items": [
+        {
+          "label": "Anticipation, Days 0 to 30",
+          "text": "The county executive or chief executive names one accountable owner and an alternate, with authority to isolate systems on a weekend. The CIO confirms enrollment in state and federal services and lists every edge system, API, core system and critical vendor. Department heads print an offline contact list."
+        },
+        {
+          "label": "Accountability, Days 31 to 60",
+          "text": "The CIO enforces multi-factor authentication, confirms 24/7 weekend monitoring, tests offline backups and separates phone and remote-access systems from core records. Counsel and procurement start vendor continuity terms. The legislature or board adopts the testing cycle and the quarterly scorecard."
+        },
+        {
+          "label": "Adaptability, Days 61 to 90",
+          "text": "IT rehearses a workforce-wide password reset with session revocation and help desk surge staffing, and records the hours to full sign-in. Department heads run manual drills for two high-volume services and a payment-processor outage. The leadership team runs a weekend-attack tabletop, including an API compromise scenario, that tests the three-track disclosure."
+        }
+      ],
+      "quote": {
+        "text": "People perform to the level that leadership checks, not the level it assumes",
+        "cite": "UnReady to Lead: How America's Leaders Are Built, p. 30[[27]]"
+      },
+      "after": [
+        "The rhythm works only if someone checks it (Exhibit 6)."
+      ],
+      "exhibits": [
+        6
+      ]
+    },
+    {
+      "id": "cost",
+      "heading": "The cost of delay outweighs the cost of rehearsal",
+      "paragraphs": [
+        "Suffolk County's recovery spending reached about $25.7 million, and its website was down for five months.[[18]] Southold's records portal took until June 2026 to return.[[19]] Erie County has not disclosed a recovery cost, and its disruption was far shorter, yet its own messages record delays for staff and residents.",
+        "The cost of rehearsal is mostly time and coordination. The state's tabletop exercises, risk assessments and incident response are free to local governments. A weekend-attack tabletop, a written reset procedure and a printed contact list are leadership decisions."
+      ]
+    },
+    {
+      "id": "questions",
+      "heading": "Five questions every executive team and board should answer this week",
+      "paragraphs": [
+        "The first three come from the book (p. 32).[[27]] The last two are the tests Erie County's weekend placed in front of every leader. At which stage of the matrix would your institution land?"
+      ],
+      "questions": [
+        "Who makes the first decision in an emergency?",
+        "Who steps in if that person cannot act?",
+        "How will everyone else be informed?",
+        "If every employee had to reset a password on a Monday morning, how many hours would essential services stay slowed?",
+        "If an automated tool entered through a phone system or remote-access gateway at 2 a.m. on a Saturday, what would stop it from reaching your core records?"
+      ]
+    }
+  ],
+  "exhibits": {
+    "1": {
+      "file": "exhibit-1-timeline.png",
+      "width": 1200,
+      "height": 1604,
+      "headline": "Erie County's weekend came inside a busy month for New York local governments",
+      "metric": "Cyber events affecting New York local governments, November 30 to December 21, 2026",
+      "source": "Sources: GovTech; News 12; The Suffolk Times; Newsday; Erie County statement and Mark Poloncarz on X, December 21, 2026; WIVB; WBEN. No public report links these events to one another.",
+      "refs": [
+        1,
+        2,
+        5,
+        6,
+        11,
+        12,
+        13
+      ],
+      "columns": [
+        "Date",
+        "What happened"
+      ],
+      "rows": [
+        [
+          "November 30",
+          "Report shows Erie County flagged about 1,900 phishing emails in the 10 days before Election Day"
+        ],
+        [
+          "December 11",
+          "Suffolk County says a software vendor's cyber incident is slowing county payments"
+        ],
+        [
+          "December 17",
+          "CSG Forte outage stops online payments in Southold and card payments at Riverhead Town Hall"
+        ],
+        [
+          "December 19",
+          "Early Saturday, an intruder enters Erie County's network through its phone system"
+        ],
+        [
+          "December 21, morning",
+          "Network back online, and every employee needs a new password"
+        ],
+        [
+          "December 21, afternoon",
+          "County executive names an AI tool, ARTEX, and says the county assumes data was taken"
+        ]
+      ]
+    },
+    "2": {
+      "file": "exhibit-2-morning-afternoon.png",
+      "width": 1200,
+      "height": 1812,
+      "headline": "By Monday afternoon, Erie County was assuming data had been taken",
+      "metric": "What the county said on Monday, December 21, 2026, morning and afternoon",
+      "source": "Sources: Erie County statement and Mark Poloncarz on X (morning); WIVB, WBEN and Mark Poloncarz on Facebook (afternoon), December 21, 2026; SozoRock Foundation analysis. The ARTEX attribution is the county executive's and has not been verified independently. Card data held by outside processors was not accessed.",
+      "refs": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "columns": [
+        "Topic",
+        "Morning",
+        "Afternoon"
+      ],
+      "rows": [
+        [
+          "Cause",
+          "A cyberattack",
+          "An AI bot tool, ARTEX, on the county executive's account"
+        ],
+        [
+          "Path",
+          "Not stated",
+          "Phone system, then a Clerk's Office server, then an internal system"
+        ],
+        [
+          "Reach",
+          "Stopped before full compromise",
+          "20 of more than 300 servers, including SAP finance. Wiped and restored from Friday's backup"
+        ],
+        [
+          "Data",
+          "Not ransomed",
+          "Staff credentials accessed. County assumes data was taken"
+        ],
+        [
+          "Service",
+          "Residents unaffected. New passwords slowing staff",
+          "Land records, pistol permits, business names, actions and proceedings unavailable"
+        ]
+      ]
+    },
+    "3": {
+      "file": "exhibit-3-weekend-cross-case.png",
+      "width": 1200,
+      "height": 2079,
+      "headline": "One weekend, three institutions cut their own access to contain an attack",
+      "metric": "Erie County, Duke University and Carnegie Mellon University, December 18 to 21, 2026, with agency advice",
+      "source": "Sources: WIVB; WBEN; Duke Today; WPXI; NBC News; Carnegie Mellon Computing Services; FBI FLASH, November 13, 2026; CISA, November 30, 2026; New York State Department of Financial Services, December 21, 2026. Both university incidents remain open. The AI role at Carnegie Mellon rests on its own assessment.",
+      "refs": [
+        5,
+        6,
+        7,
+        9,
+        10,
+        14,
+        15,
+        16,
+        17
+      ],
+      "columns": [
+        "Institution or agency",
+        "Access cut or advice",
+        "Cause named"
+      ],
+      "rows": [
+        [
+          "Erie County, New York State",
+          "New password for every employee. Four Clerk services unavailable Monday",
+          "AI bot tool ARTEX, per the county executive"
+        ],
+        [
+          "Duke University",
+          "Duke Stores offline. Fuqua sites, even public ones, limited to the Duke network or VPN",
+          "Not disclosed"
+        ],
+        [
+          "Carnegie Mellon University",
+          "Several networks taken offline. A separate, planned VPN rule took effect December 18",
+          "Suspected AI-based attack, per a campus email reported by WPXI"
+        ],
+        [
+          "FBI, November 13",
+          "Some ARTEX intrusions reach privileged access in under three hours",
+          ""
+        ],
+        [
+          "CISA, November 30",
+          "Name owners cleared in advance to take tested containment steps",
+          ""
+        ],
+        [
+          "NY DFS, December 21",
+          "Inventory every API, keep credentials short-lived and add API compromise to response plans",
+          ""
+        ]
+      ]
+    },
+    "4": {
+      "file": "exhibit-4-matrix-duration.png",
+      "width": 1200,
+      "height": 2029,
+      "headline": "Preparation, more than tools, decided whether disruption lasted days or months",
+      "metric": "Time for the affected service to return, by case, placed on the Public-Sector Cyber Resilience Matrix",
+      "source": "Sources: Suffolk County Legislature report (2024); North Fork Sun; East End Beacon; The Suffolk Times; Newsday; Erie County statement, December 21, 2026; WIVB. Services differ by case. Stage placements are the author's analysis. Duke and Carnegie Mellon are not placed while their incidents remain open.",
+      "refs": [
+        2,
+        5,
+        12,
+        13,
+        18,
+        19
+      ],
+      "columns": [
+        "Stage",
+        "Case and service",
+        "Time to return"
+      ],
+      "rows": [
+        [
+          "Stage 1, Reactive Exposure",
+          "Suffolk County, 2022, main website",
+          "About 5 months"
+        ],
+        [
+          "Stage 2, Perimeter-Only Defense",
+          "Long Island vendors, December 2026, town payments",
+          "Still disrupted as of December 20"
+        ],
+        [
+          "Stage 3, Contained-but-Stalled",
+          "Southold, 2025, public records portal",
+          "About 7 months"
+        ],
+        [
+          "Stage 3, Contained-but-Stalled",
+          "Erie County, December 2026, internal network",
+          "About 2 days, with staff access and four Clerk services still slowed on Monday"
+        ],
+        [
+          "Stage 4, Mission-Resilient Governance",
+          "No public case yet",
+          "The standard to reach: essential services keep running"
+        ]
+      ]
+    },
+    "5": {
+      "file": "exhibit-5-state-programs.png",
+      "width": 1200,
+      "height": 1735,
+      "headline": "New York already funds the core tools. Governance remains the gap",
+      "metric": "Cyber support available to New York local governments, by purpose",
+      "source": "Sources: GovTech (2022, 2023); NYS DHSES; NYS ITS; Office of Governor Kathy Hochul, February 2, 2026; CISA; CIS. Programs are shown separately because they fund different things.",
+      "refs": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "columns": [
+        "Purpose",
+        "Program",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Detection",
+          "State shared services program, 2022",
+          "$30 million"
+        ],
+        [
+          "Identity",
+          "Federal grant for MFA tokens, 161 entities including Erie County, February 2026",
+          "$9 million"
+        ],
+        [
+          "Response",
+          "DHSES incident response, forensics, assessments and tabletops",
+          "No cost to counties"
+        ],
+        [
+          "Scanning",
+          "CISA Cyber Hygiene scanning of internet-facing systems",
+          "No cost"
+        ],
+        [
+          "Only leadership can build",
+          "One named owner with weekend authority, separated phone and remote-access systems, a rehearsed password reset, vendor outage plans",
+          "Governance"
+        ]
+      ]
+    },
+    "6": {
+      "file": "exhibit-6-readiness-rhythm.png",
+      "width": 1200,
+      "height": 2091,
+      "headline": "A proposed 90-day rhythm turns three habits into readiness",
+      "metric": "A recommendation from The SozoRock Foundation, by owner, built on UnReady to Lead: How America's Leaders Are Built",
+      "source": "Sources: UnReady to Lead: How America's Leaders Are Built, pp. 25 and 26; CISA, November 30, 2026; NY DFS, December 21, 2026; NIST CSF 2.0; CISA CPG 2.0; NYS DHSES. Each institution sets its own targets and measures them in the drills.",
+      "refs": [
+        9,
+        10,
+        21,
+        25,
+        26,
+        27
+      ],
+      "columns": [
+        "Phase",
+        "Owner",
+        "Action"
+      ],
+      "rows": [
+        [
+          "Days 0 to 30, Anticipation",
+          "Chief executive",
+          "Name one owner and an alternate with weekend authority to isolate systems"
+        ],
+        [
+          "Days 0 to 30, Anticipation",
+          "CIO",
+          "Confirm state and federal services. List every edge system, API, core system and vendor"
+        ],
+        [
+          "Days 0 to 30, Anticipation",
+          "Department heads",
+          "Print an offline contact list"
+        ],
+        [
+          "Days 31 to 60, Accountability",
+          "CIO",
+          "Enforce MFA, confirm 24/7 monitoring, test backups, separate phone and remote access from core records"
+        ],
+        [
+          "Days 31 to 60, Accountability",
+          "Counsel and procurement",
+          "Start vendor continuity terms"
+        ],
+        [
+          "Days 31 to 60, Accountability",
+          "Board or legislature",
+          "Adopt the testing cycle and quarterly scorecard"
+        ],
+        [
+          "Days 61 to 90, Adaptability",
+          "IT",
+          "Rehearse a workforce-wide password reset and record the hours to full sign-in"
+        ],
+        [
+          "Days 61 to 90, Adaptability",
+          "Department heads",
+          "Drill two high-volume services and a payment outage by hand"
+        ],
+        [
+          "Days 61 to 90, Adaptability",
+          "Leadership team",
+          "Run a weekend-attack tabletop, including an API compromise"
+        ]
+      ]
+    }
+  },
+  "glossary": [
+    {
+      "term": "Agentic offensive framework",
+      "text": "AI software that automates steps of a cyberattack, such as finding weak points and moving between systems, so an attacker can work faster and at larger scale."
+    },
+    {
+      "term": "VoIP phone system",
+      "text": "A phone system that runs over the internet and the organization's own network, which can make it a doorway into other systems."
+    },
+    {
+      "term": "Application programming interface (API)",
+      "text": "A connection that lets one system request or send information to another, such as a payment portal talking to a bank."
+    },
+    {
+      "term": "Enterprise resource planning (ERP)",
+      "text": "The core system that holds finance, payroll and purchasing records. SAP is one widely used ERP system."
+    },
+    {
+      "term": "Endpoint detection and response",
+      "text": "Security software on servers and computers that spots suspicious behavior and helps responders stop an attack."
+    },
+    {
+      "term": "Multi-factor authentication",
+      "text": "A login check that requires something beyond a password, such as a hardware token."
+    },
+    {
+      "term": "Session and token revocation",
+      "text": "Canceling active logins after a password reset, so an intruder who is already signed in is removed."
+    },
+    {
+      "term": "Third-party vendor risk",
+      "text": "The chance that an outside company, such as a payment processor, suffers an outage that halts services."
+    },
+    {
+      "term": "Tabletop exercise",
+      "text": "A structured rehearsal in which leaders walk through a crisis before it happens."
+    }
+  ],
+  "pathways": {
+    "heading": "Work with The SozoRock Foundation",
+    "intro": "Leaders who want to move their institution toward Mission-Resilient Governance can take one of four next steps with Dr. Oluwabiyi Adeyemo and The SozoRock Foundation.",
+    "items": [
+      {
+        "label": "90-Day Cyber Readiness Diagnostic",
+        "text": "Request the one-page executive scorecard for your county, agency or board, built on the Public-Sector Cyber Resilience Matrix and the 90-day rhythm in Exhibit 6.",
+        "href": "/contact",
+        "action": "Request the scorecard"
+      },
+      {
+        "label": "Cabinet and Board Weekend-Attack Tabletop Briefing",
+        "text": "A confidential 90-minute executive briefing and simulation led by Dr. Oluwabiyi Adeyemo and The SozoRock Foundation, built around a Saturday attack and a Monday recovery.",
+        "href": "/contact",
+        "action": "Request a briefing"
+      },
+      {
+        "label": "Executive Leadership Cohorts, UnReady to Lead",
+        "text": "Leadership readiness workshops and institutional editions of UnReady to Lead: How America's Leaders Are Built for public-sector, healthcare and corporate leadership teams.",
+        "href": "/partner",
+        "action": "Ask about a cohort"
+      },
+      {
+        "label": "SozoRock Security Review subscription",
+        "text": "Executive briefing alerts for every new issue.",
+        "href": "#briefing",
+        "action": "Subscribe"
+      }
+    ],
+    "closing": "Name the step you want when you contact The SozoRock Foundation."
+  },
+  "authorProfile": "Dr. Oluwabiyi Adeyemo is an executive strategist and director of strategic initiatives at The SozoRock Foundation. He is the author of UnReady to Lead: How America's Leaders Are Built (2025), which opens the Leadership Series, and writes on leadership readiness, AI governance and public-sector resilience. He holds a Doctor of Business Administration in strategic management from Liberty University.",
+  "seriesNote": "SozoRock Security Review is a research series from The SozoRock Foundation. Each issue examines a major security or AI governance incident, the leadership decisions behind it and the disciplines that keep institutions running under pressure.",
+  "citation": "Adeyemo, O. (2026). Why stopping an AI-driven cyberattack is no longer enough (SozoRock Security Review, No. 2). The SozoRock Foundation, Inc.",
+  "sources": [
+    {
+      "n": 1,
+      "text": "Erie County Executive Mark Poloncarz, posts on X (parts 1 and 2), December 21, 2026, 9:56 AM ET.",
+      "urls": [
+        "https://x.com/markpoloncarz/status/2135026626538721630",
+        "https://x.com/markpoloncarz/status/2135026628761907548"
+      ]
+    },
+    {
+      "n": 2,
+      "text": "Erie County (@ErieCountyNY), statement from County Executive Mark Poloncarz, December 21, 2026, 10:04 AM ET.",
+      "urls": [
+        "https://x.com/ErieCountyNY/status/2135028607206498607"
+      ]
+    },
+    {
+      "n": 3,
+      "text": "Buffalo Toronto Public Media (BTPM), \"Poloncarz: Erie County subjected to cyberattack over weekend, significant damage avoided,\" December 21, 2026, with the full statement.",
+      "urls": [
+        "https://www.btpm.org/local/2026-12-21/poloncarz-erie-county-subjected-to-cyberattack-over-weekend-significant-damage-avoided"
+      ]
+    },
+    {
+      "n": 4,
+      "text": "Erie County Executive Mark Poloncarz, follow-up statement on the cyberattack, Facebook, December 21, 2026.",
+      "urls": [
+        "https://www.facebook.com/CountyExecutiveMarkPoloncarz/posts/as-a-follow-up-to-my-earlier-statement-regarding-the-cyberattack-against-erie-co/1535222175135645/"
+      ]
+    },
+    {
+      "n": 5,
+      "text": "WIVB News 4, \"Erie County cyberattack stopped 'before significant damage' could occur,\" December 21, 2026.",
+      "urls": [
+        "https://www.wivb.com/news/local-news/erie-county/erie-county-cyberattack-stopped-before-significant-damage-could-occur/"
+      ]
+    },
+    {
+      "n": 6,
+      "text": "WBEN NewsRadio 930, \"Erie County thwarts cyberattack Saturday,\" December 21, 2026.",
+      "urls": [
+        "https://www.audacy.com/wben/news/local/erie-county-thwarts-cyberattack-saturday"
+      ]
+    },
+    {
+      "n": 7,
+      "text": "Federal Bureau of Investigation (FBI), FLASH, \"Threat Overview of ARTEX Autonomous Penetration Testing Framework,\" November 13, 2026.",
+      "urls": [
+        "https://www.ic3.gov/CSA/2026/261113.pdf"
+      ]
+    },
+    {
+      "n": 8,
+      "text": "Microsoft Threat Intelligence, \"What defenders need to know about ARTEX, the agentic AI framework threat actors abuse,\" November 25, 2026.",
+      "urls": [
+        "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/"
+      ]
+    },
+    {
+      "n": 9,
+      "text": "New York State Department of Financial Services (DFS), Industry Letter, \"Cybersecurity Advisory, Cybersecurity Risks Associated with Application Programming Interfaces (APIs),\" December 21, 2026.",
+      "urls": [
+        "https://www.dfs.ny.gov/industry_guidance/industry_letters/il20261221-Cyber-Alert-APIs"
+      ]
+    },
+    {
+      "n": 10,
+      "text": "Cybersecurity and Infrastructure Security Agency (CISA), \"Defending Against Malicious Use of Agentic Offensive Frameworks,\" November 30, 2026, updated December 15, 2026.",
+      "urls": [
+        "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
+      ]
+    },
+    {
+      "n": 11,
+      "text": "GovTech (reprinting The Buffalo News), \"For Erie County, N.Y., an Election Day .Gov Phishing Spike,\" November 30, 2026.",
+      "urls": [
+        "https://www.govtech.com/security/for-erie-county-n-y-an-election-day-gov-phishing-spike"
+      ]
+    },
+    {
+      "n": 12,
+      "text": "News 12 Long Island, \"Suffolk County announces cyber incident involving third-party payment system,\" December 11, 2026; The South Shore Press, December 13, 2026.",
+      "urls": [
+        "https://longisland.news12.com/2026/12/11/suffolk-county-announces-cyber-incident-involving-third-party-payment-system/6YqfxLXDQEW8QMt06Yjmrc",
+        "https://www.southshorepress.com/local/cyber-incident-at-software-vendor-slows-suffolk-county-payments-5a87d3ed"
+      ]
+    },
+    {
+      "n": 13,
+      "text": "The Suffolk Times, \"Southold online tax and recreation payments down after cyber incident,\" December 18, 2026; Newsday, \"Riverhead Town in-person services out after cyberattack, officials say,\" December 20, 2026.",
+      "urls": [
+        "https://suffolktimes.timesreview.com/2026/12/southold-online-tax-and-recreation-payments-down-after-cyber-incident/",
+        "https://www.newsday.com/long-island/suffolk/riverhead-town-cyberattack-yqld9ahg"
+      ]
+    },
+    {
+      "n": 14,
+      "text": "NBC News, \"Cyberattacks disrupt online services at Duke University and Carnegie Mellon University,\" December 21, 2026.",
+      "urls": [
+        "https://www.nbcnews.com/news/us-news/cyberattacks-disrupt-online-services-duke-carnegie-mellon-rcna615772"
+      ]
+    },
+    {
+      "n": 15,
+      "text": "Duke Today, \"Access to Duke Online Resources Restricted Due to Cybersecurity Incident,\" December 2026.",
+      "urls": [
+        "https://today.duke.edu/2026/12/access-duke-online-resources-restricted-due-cybersecurity-incident"
+      ]
+    },
+    {
+      "n": 16,
+      "text": "WPXI, \"Carnegie Mellon University dealing with suspected AI-powered cyberattack, email shows,\" December 20, 2026.",
+      "urls": [
+        "https://www.wpxi.com/news/local/carnegie-mellon-university-dealing-with-suspected-ai-powered-cyberattack-email-shows/Y3U6ARM43FBMTC4YVBVDCWSPQY/"
+      ]
+    },
+    {
+      "n": 17,
+      "text": "Carnegie Mellon University Computing Services, \"VPN Required for Off-Campus Access,\" December 7, 2026.",
+      "urls": [
+        "https://www.cmu.edu/computing/news/2026/vpn_required.html"
+      ]
+    },
+    {
+      "n": 18,
+      "text": "Suffolk County Legislature, Report on the 2021-2022 Cyber Attack on Suffolk County, September 12, 2024; Cybersecurity Dive, September 18, 2024; The Cyber Express, July 22, 2024.  and",
+      "urls": [
+        "https://www.scnylegislature.us/DocumentCenter/View/118502/09122024-Report-On-The-2021-2022-Cyber-Attack-On-Suffolk-County-PDF",
+        "https://www.cybersecuritydive.com/news/suffolk-county-ignored-threat-warnings/727352/",
+        "https://thecyberexpress.com/ransomware-cost-suffolk-county-25-7-million/"
+      ]
+    },
+    {
+      "n": 19,
+      "text": "North Fork Sun, November 24, 2025; East End Beacon, December 2, 2025; The Suffolk Times, \"Southold records portal finally back up after hack, with some 'slowdowns',\" June 16, 2026.  and",
+      "urls": [
+        "https://northforksun.com/southold-officials-investigating-cyber-incident-affecting-towns-servers/",
+        "https://www.eastendbeacon.com/southold-departments-beginning-to-come-back-online-after-cyberattack/",
+        "https://suffolktimes.timesreview.com/2026/06/southold-records-portal-finally-back-up-after-hack-with-some-slowdowns/"
+      ]
+    },
+    {
+      "n": 20,
+      "text": "GovTech, \"$30M Shared Services Program to Defend New York Counties,\" July 27, 2022; and \"New York State's Local Cybersecurity Support Sees Strong Uptake,\" June 2, 2023.",
+      "urls": [
+        "https://www.govtech.com/security/30m-shared-services-program-to-defend-new-york-counties",
+        "https://www.govtech.com/security/new-york-states-local-cybersecurity-support-sees-strong-uptake"
+      ]
+    },
+    {
+      "n": 21,
+      "text": "New York State Division of Homeland Security and Emergency Services (DHSES), Cybersecurity Services.",
+      "urls": [
+        "https://www.dhses.ny.gov/cybersecurity-services"
+      ]
+    },
+    {
+      "n": 22,
+      "text": "New York State Office of Information Technology Services, Joint Security Operations Center (JSOC).",
+      "urls": [
+        "https://its.ny.gov/joint-security-operations-center-jsoc"
+      ]
+    },
+    {
+      "n": 23,
+      "text": "Office of Governor Kathy Hochul, \"Governor Hochul Announces $9 Million Awarded Through the State and Local Cybersecurity Grant Program,\" February 2, 2026.",
+      "urls": [
+        "https://www.governor.ny.gov/news/governor-hochul-announces-9-million-awarded-through-state-and-local-cybersecurity-grant"
+      ]
+    },
+    {
+      "n": 24,
+      "text": "Center for Internet Security, MS-ISAC Membership FAQ.",
+      "urls": [
+        "https://www.cisecurity.org/ms-isac/ms-isac-membership-faq"
+      ]
+    },
+    {
+      "n": 25,
+      "text": "Cybersecurity and Infrastructure Security Agency (CISA), Cyber Hygiene Services and Cross-Sector Cybersecurity Performance Goals 2.0.",
+      "urls": [
+        "https://www.cisa.gov/cyber-hygiene-services",
+        "https://www.cisa.gov/cross-sector-cybersecurity-performance-goals"
+      ]
+    },
+    {
+      "n": 26,
+      "text": "National Institute of Standards and Technology (NIST), The NIST Cybersecurity Framework (CSF) 2.0, February 26, 2024.",
+      "urls": [
+        "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final"
+      ]
+    },
+    {
+      "n": 27,
+      "text": "Oluwabiyi Adeyemo, UnReady to Lead: How America's Leaders Are Built, The SozoRock Foundation, 2025, ISBN 979-8-9936477-2-2.",
+      "urls": []
+    }
+  ],
+  "heroStat": {
+    "value": "20 of 300+",
+    "text": "Erie County servers the intruder reached, all wiped and restored from Friday's backup, according to the county executive",
+    "source": "Erie County Executive Mark Poloncarz",
+    "ref": 6
+  }
+}
