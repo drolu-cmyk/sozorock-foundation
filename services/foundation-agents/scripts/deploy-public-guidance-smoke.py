@@ -42,7 +42,7 @@ else:
         status='308'
         pathlib.Path(arg('--dump-header')).write_text('location: https://www.sozorockfoundation.org/publication/rrg-v1-2025?source=guidance-release\r\n')
     elif url.endswith('/public/v1/navigate'):
-        payload={'knowledgeVersion':'2026-10-19-primary-care-access','answer':'January 2027 Purcell Integrative Osteopathic Care'}
+        payload={'knowledgeVersion':'2026-12-24-website','answer':'Primary Care Access Program, licensed providers'}
         if mode == 'bad-guidance': payload['answer']='obsolete content'
     elif url.endswith('/internal/health'):
         if '--aws-sigv4' in a: payload={'ok':True,'modelConfigured':False,'modelExecutionEnabled':False}

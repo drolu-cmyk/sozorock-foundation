@@ -104,7 +104,7 @@ export default function RuralGovernance() {
         </div>
         <div className="cite">
           <h3>Cite this work</h3>
-          <blockquote>{"Adeyemo, O. (2025). "}<i>Rethinking Rural Governance: Volume 1 – Delaware County, New York — From Compliance to Systems Intelligence</i>{". The SozoRock Foundation. ISBN 979-8-9936477-1-5. "}<a rel="noopener noreferrer" href="https://doi.org/10.65473/rrg-v1-2025">https://doi.org/10.65473/rrg-v1-2025</a></blockquote>
+          <blockquote>{"Dr. Oluwabiyi Adeyemo (2025). "}<i>Rethinking Rural Governance: Volume 1 – Delaware County, New York — From Compliance to Systems Intelligence</i>{". The SozoRock Foundation. ISBN 979-8-9936477-1-5. "}<a rel="noopener noreferrer" href="https://doi.org/10.65473/rrg-v1-2025">https://doi.org/10.65473/rrg-v1-2025</a></blockquote>
           <p className="act"><button className="btn" type="button" data-copy="">Copy the citation</button></p>
           <p className="said" role="status" />
         </div>

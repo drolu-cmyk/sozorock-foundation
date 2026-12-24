@@ -66,7 +66,7 @@ status="$(curl --silent --show-error --max-time 30 --output "$work/answer.json" 
   -H 'content-type: application/json' -H 'origin: https://www.sozorockfoundation.org' \
   --data '{"question":"Tell me about primary care access"}' "${api_endpoint}/public/v1/navigate")"
 test "$status" = '200'
-jq -e '.knowledgeVersion == "2026-10-19-primary-care-access" and (.answer | contains("Purcell Integrative Osteopathic Care")) and (.answer | contains("January 2027"))' "$work/answer.json" >/dev/null
+jq -e '.knowledgeVersion == "2026-12-24-website" and (.answer | contains("Primary Care Access Program")) and (.answer | contains("licensed providers"))' "$work/answer.json" >/dev/null
 
 status="$(curl --silent --show-error --max-time 30 --output "$work/health.json" --write-out '%{http_code}' \
   --aws-sigv4 "aws:amz:${AWS_REGION}:execute-api" --user "${AWS_ACCESS_KEY_ID}:${AWS_SECRET_ACCESS_KEY}" \

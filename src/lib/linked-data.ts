@@ -18,7 +18,7 @@ const labels = Object.fromEntries(groups.flatMap(g => [[g.page, g.label], ...g.i
 export const nameOf = (page: Page): string => page === 'home' ? 'Home' : page === 'work' || page === 'research' || page === 'events' || page === 'about' ? {work: 'Our work', research: 'Insights & Research', events: 'Events', about: 'About us'}[page] : labels[page] ?? (page.endsWith('-full') ? 'Full review' : meta[page][3] ? [meta[page][3]!.series.replace(/ Series$/, ''), meta[page][3]!.no].join(', ') : page === 'get-involved' ? 'Get involved' : page === 'support' ? 'Support our work' : meta[page][0].split(' | ')[0]);
 
 // The films on each page, so search engines can list them.
-const films: Partial<Record<Page, [file: string, name: string, about: string, seconds: number][]>> = {
+export const films: Partial<Record<Page, [file: string, name: string, about: string, seconds: number][]>> = {
   home: [['launch', 'You always knew: The SozoRock Foundation', 'What The SozoRock Foundation does for communities across New York, from health access to workforce skills and AI.', 87]],
   about: [['doors', 'We open doors: The SozoRock Foundation', 'The SozoRock Foundation opens doors to care, skills and a say in AI.', 23]],
   'health-access-day': [['had', 'Health Access Day', 'How Health Access Day brings licensed care, health education and technology to a community.', 65], ['regions', 'Health Access Day in all ten regions of New York', 'The need in each of the ten regions of New York, and what Health Access Day brings.', 36]],

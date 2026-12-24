@@ -50,7 +50,7 @@ export default function Events() {
       <ol className="past-list">
         <li><time dateTime="2025-09-22">September 22, 2025</time><div>
             <small>Working Roundtable</small>
-            <h3>Western New York roundtable</h3>
+            <h3>Western New York planning roundtable</h3>
             <p>Two county public health jurisdictions and two universities took part. What they said shaped the Rural Equity Blueprint.</p>
             <p className="act"><a className="btn" href={to('rural-equity')}>Read the findings</a></p>
           </div><img src={asset('img/a-rebs.webp')} srcSet={asset('img/a-rebs-m.webp 800w, img/a-rebs.webp 1440w')} sizes="(max-width: 819px) 60vw, 1200px" alt="Four large rings, linked together" width="1440" height="1080" loading="lazy" /></li>

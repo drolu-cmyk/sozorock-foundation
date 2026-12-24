@@ -64,8 +64,9 @@ test("every report opens with one click and no form, and keeps its citation reco
 
 test("every film has a poster and both film files", () => {
   let films = 0;
-  for (const route of APP_ROUTES) for (const [, poster, body] of page(route).matchAll(/<video[^>]*poster="([^"]+)"[^>]*>([\s\S]*?)<\/video>/gu)) {
+  for (const route of APP_ROUTES) for (const [film, poster, body] of page(route).matchAll(/<video[^>]*poster="([^"]+)"[^>]*>([\s\S]*?)<\/video>/gu)) {
     films += 1;
+    assert.match(film, /aria-describedby/, 'each film says what it shows');
     for (const file of [poster, ...[...body.matchAll(/src="([^"]+)"/gu)].map((m) => m[1])]) assert.ok(existsSync(new URL(`../dist/client${file}`, import.meta.url)), `${route} ${file}`);
   }
   assert.equal(films, 7);

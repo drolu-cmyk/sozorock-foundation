@@ -22,10 +22,11 @@ test('rejects hostile and missing visitor origins before proxy rewrites',()=>{
     }
   }
 });
-test('preserves the approved same-origin form route and slug mapping',()=>{
-  const response=request('/api/publications/access/hsa-v1-2026','POST','https://www.sozorockfoundation.org');
-  assert.equal(response.uri,'/api/publications/access/health-systems-assurance-volume-1');
+test('passes the contact form from this site and stops the retired report sign-up',()=>{
+  const response=request('/api/contact','POST','https://www.sozorockfoundation.org');
+  assert.equal(response.uri,'/api/contact');
   assert.equal(response.method,'POST');
+  assert.equal(request('/api/publications/access/hsa-v1-2026','POST','https://www.sozorockfoundation.org').statusCode,410);
 });
 test('keeps read-only evidence routes and verification links reachable',()=>{
   assert.equal(request('/api/publications/verify','GET').uri,'/api/publications/verify');

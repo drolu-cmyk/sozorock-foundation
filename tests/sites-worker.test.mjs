@@ -125,116 +125,6 @@ test("does not turn missing API or write requests into the app shell", async () 
   }
 });
 
-const validAccessPayload = {
-  firstName: "Amina",
-  lastName: "Okafor",
-  email: "amina@example.org",
-  organization: "Example University",
-  sector: "University or research",
-  cityOrRegion: "Albany",
-  state: "New York",
-  country: "United States",
-  reason: "Reviewing evidence methods for an academic health systems project.",
-  website: "",
-  deliveryConsent: true,
-  updatesConsent: false,
-};
-
-test("forwards a valid access request to the established Health verification service", async () => {
-  const upstreamCalls = [];
-  const response = await worker.fetch(new Request("https://example.test/api/publications/access/hsa-v1-2026", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(validAccessPayload),
-  }), {
-    UPSTREAM_FETCH: async (url, options) => {
-      upstreamCalls.push({ url, options, body: JSON.parse(options.body) });
-      return Response.json({ accepted: true, verificationSent: true, message: "Your publication is ready to download." }, { status: 202 });
-    },
-  });
-
-  assert.equal(response.status, 200);
-  assert.equal(response.headers.get("cache-control"), "no-store");
-  assert.equal(upstreamCalls.length, 1);
-  assert.equal(upstreamCalls[0].url, "https://health.sozorockfoundation.org/api/publications/access/health-systems-assurance-volume-1");
-  assert.equal(upstreamCalls[0].options.headers.Origin, "https://health.sozorockfoundation.org");
-  assert.equal(upstreamCalls[0].options.headers.Referer, "https://health.sozorockfoundation.org/publications/health-systems-assurance-volume-1/access");
-  assert.equal(upstreamCalls[0].body.email, "amina@example.org");
-  assert.equal(upstreamCalls[0].body.updatesConsent, false);
-  assert.deepEqual(await response.json(), {
-    accepted: true,
-    verificationSent: true,
-    message: "Check your email for a verification link. It expires in 30 minutes.",
-  });
-});
-
-test("does not claim verification was sent when the delivery service reports otherwise", async () => {
-  const response = await worker.fetch(new Request("https://example.test/api/publications/access/hsa-v1-2026", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(validAccessPayload),
-  }), {
-    UPSTREAM_FETCH: async () => Response.json({ accepted: true, verificationSent: false }, { status: 202 }),
-  });
-  assert.equal(response.status, 503);
-  assert.deepEqual(await response.json(), { error: "Email verification is temporarily unavailable. Please try again later." });
-});
-
-test("rejects invalid access requests before contacting the verification service", async () => {
-  let upstreamCalls = 0;
-  const response = await worker.fetch(new Request("https://example.test/api/publications/access/hsa-v1-2026", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...validAccessPayload, email: "not-an-email", deliveryConsent: false }),
-  }), {
-    UPSTREAM_FETCH: async () => { upstreamCalls += 1; return Response.json({}); },
-  });
-
-  assert.equal(response.status, 400);
-  assert.equal(upstreamCalls, 0);
-});
-
-test("quietly accepts honeypot submissions without sending email", async () => {
-  let upstreamCalls = 0;
-  const response = await worker.fetch(new Request("https://example.test/api/publications/access/hsa-v1-2026", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...validAccessPayload, website: "https://spam.example" }),
-  }), {
-    UPSTREAM_FETCH: async () => { upstreamCalls += 1; return Response.json({}); },
-  });
-
-  assert.equal(response.status, 200);
-  assert.equal(upstreamCalls, 0);
-  assert.deepEqual(await response.json(), {
-    accepted: true,
-    verificationSent: true,
-    message: "Check your email for a verification link.",
-  });
-});
-
-test("rejects repeated-character and placeholder form entries", async () => {
-  let upstreamCalls = 0;
-  const response = await worker.fetch(new Request("https://example.test/api/publications/access/hsa-v1-2026", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      ...validAccessPayload,
-      firstName: "The",
-      lastName: "Foundation",
-      organization: "bbb",
-      cityOrRegion: "hhh",
-      state: "nnn",
-      reason: "hbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-    }),
-  }), {
-    UPSTREAM_FETCH: async () => { upstreamCalls += 1; return Response.json({}); },
-  });
-
-  assert.equal(response.status, 400);
-  assert.equal(upstreamCalls, 0);
-});
-
 const validContactPayload = {
   name: "Amina Okafor",
   email: "amina@example.org",
@@ -246,6 +136,20 @@ const validContactPayload = {
   website: "",
   consent: true,
 };
+
+test("the retired report sign-up answers plainly and never contacts the email service", async () => {
+  let upstreamCalls = 0;
+  for (const slug of ["hsa-v1-2026", "rrg-v1-2025", "rebs-v1-2025", "economic-outlook-october-2026"]) {
+    const response = await worker.fetch(new Request(`https://example.test/api/publications/access/${slug}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "amina@example.org" }),
+    }), { UPSTREAM_FETCH: async () => { upstreamCalls += 1; return Response.json({}); } });
+    assert.equal(response.status, 410);
+    assert.equal(response.headers.get("cache-control"), "no-store");
+  }
+  assert.equal(upstreamCalls, 0);
+});
 
 test("forwards valid Partner and Support inquiries to the established Health contact service", async () => {
   const upstreamCalls = [];
@@ -267,6 +171,19 @@ test("forwards valid Partner and Support inquiries to the established Health con
   assert.equal(upstreamCalls[0].options.headers.Referer, "https://health.sozorockfoundation.org/contact");
   assert.equal(upstreamCalls[0].body.role, "University or researcher");
   assert.match(upstreamCalls[0].body.message, /Organization or affiliation: Example University/u);
+});
+
+test("rejects repeated-character and placeholder contact entries", async () => {
+  let upstreamCalls = 0;
+  for (const change of [{ name: "bbb" }, { message: "hbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" }]) {
+    const response = await worker.fetch(new Request("https://example.test/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...validContactPayload, ...change }),
+    }), { UPSTREAM_FETCH: async () => { upstreamCalls += 1; return Response.json({}); } });
+    assert.equal(response.status, 400, JSON.stringify(change));
+  }
+  assert.equal(upstreamCalls, 0);
 });
 
 test("rejects invalid contact submissions and quietly accepts the honeypot", async () => {
