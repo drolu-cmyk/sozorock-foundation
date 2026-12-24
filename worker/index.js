@@ -8,43 +8,36 @@ const ACCESS_ROUTES = new Map([
   ["rebs-v1-2025", "rural-equity-blueprint-volume-1"],
   ["hsa-v1-2026", "health-systems-assurance-volume-1"],
 ]);
-const PRIVATE_PUBLICATION_FILES = new Map([
-  ["/publications/hsa-volume-1-2026.pdf", "/publication/hsa-v1-2026/access"],
-  ["/publications/hsa-volume-1-2026.bib", "/publication/hsa-v1-2026/access"],
-  ["/publications/hsa-volume-1-2026.ris", "/publication/hsa-v1-2026/access"],
-]);
 export const APP_ROUTES = new Set([
-  "/ai-society",
   "/",
-  "/platforms",
-  "/platforms/health",
-  "/platforms/ai-lab",
-  "/workforce",
-  "/publications",
-  "/events",
   "/about",
-  "/leadership",
-  "/partner",
-  "/support",
-  "/contact",
-  "/standards",
-  "/privacy",
   "/accessibility",
+  "/ai-society",
+  "/contact",
+  "/events",
+  "/get-involved",
+  "/health-access-day",
+  "/leadership",
   "/nondiscrimination",
-  "/terms",
-  "/shelf-life",
-  "/publication/security-review-no-2",
-  "/publication/security-review-no-1",
+  "/platforms",
+  "/platforms/ai-lab",
+  "/platforms/health",
+  "/primary-care",
+  "/privacy",
   "/publication/economic-outlook-december-2026",
-  "/publication/economic-outlook-december-2026/access",
   "/publication/economic-outlook-october-2026",
-  "/publication/economic-outlook-october-2026/access",
   "/publication/hsa-v1-2026",
-  "/publication/hsa-v1-2026/access",
-  "/publication/rrg-v1-2025",
-  "/publication/rrg-v1-2025/access",
   "/publication/rebs-v1-2025",
-  "/publication/rebs-v1-2025/access",
+  "/publication/rrg-v1-2025",
+  "/publication/security-review-no-1",
+  "/publication/security-review-no-1/full-review",
+  "/publication/security-review-no-2",
+  "/publication/security-review-no-2/full-review",
+  "/publications",
+  "/shelf-life",
+  "/support",
+  "/terms",
+  "/workforce",
 ]);
 export const LEGACY_ROUTES = new Map([
   ["/about-us", "/about"],
@@ -57,6 +50,15 @@ export const LEGACY_ROUTES = new Map([
   ["/work/health", "/platforms/health"],
   ["/work/ai-lab", "/platforms/ai-lab"],
   ["/shelf-life-test", "/shelf-life"],
+  ["/partner", "/get-involved"],
+  ["/donate", "/support"],
+  ["/standards", "/about#standards"],
+  ["/platforms/cbcap", "https://cbcap.sozorockfoundation.org/"],
+  ["/platforms/cb-cap", "https://cbcap.sozorockfoundation.org/"],
+  ["/publications/hsa-volume-1-2026.pdf", "/publication/hsa-v1-2026.pdf"],
+  ["/publications/hsa-volume-1-2026.bib", "/publication/hsa-v1-2026"],
+  ["/publications/hsa-volume-1-2026.ris", "/publication/hsa-v1-2026"],
+  ["/media/outlooks/december-2026/sozorock-outlook-december-2026.pdf", "/publication/economic-outlook-december-2026.pdf"],
 ]);
 const ALLOWED_SECTORS = new Set([
   "Community organization",
@@ -146,7 +148,7 @@ function isMeaningfulMessage(value) {
   const text = String(value || "").trim();
   const words = text.split(/\s+/u).filter((word) => normalizedCharacters(word).length >= 2);
   const characters = normalizedCharacters(text);
-  return text.length >= 20 && text.length <= 1200 && words.length >= 3 && new Set(characters).size >= 6 && !/(.)\1{3,}/iu.test(text);
+  return text.length >= 20 && text.length <= 2000 && words.length >= 3 && new Set(characters).size >= 6 && !/(.)\1{3,}/iu.test(text);
 }
 
 function validateAccessPayload(input) {
@@ -234,7 +236,7 @@ function validateContactPayload(input) {
     inquiryType: textValue(input.inquiryType, 100),
     stateOrCounty: textValue(input.stateOrCounty, 160),
     role: textValue(input.role, 100),
-    message: textValue(input.message, 1200),
+    message: textValue(input.message, 2000),
     website: textValue(input.website, 200),
     consent: input.consent === true,
   };
@@ -245,7 +247,7 @@ function validateContactPayload(input) {
   if (!CONTACT_INQUIRY_TYPES.has(payload.inquiryType)) return { error: "Select a valid area of interest." };
   if (!CONTACT_ROLES.has(payload.role)) return { error: "Select a valid organization or role." };
   if (!isMeaningfulShortText(payload.stateOrCounty)) return { error: "Enter a valid city, state, or region." };
-  if (!isMeaningfulMessage(payload.message)) return { error: "Describe the outcome in at least three meaningful words (20-1,200 characters)." };
+  if (!isMeaningfulMessage(payload.message)) return { error: "Describe the outcome in at least three meaningful words (20-2,000 characters)." };
   if (!payload.consent) return { error: "Confirm that we may use this information to respond." };
   return { payload };
 }
@@ -295,11 +297,12 @@ async function handleContact(request, env) {
 
 function redirect(url, pathname, status = 308) {
   const destination = new URL(url);
-  destination.pathname = pathname;
+  const external = /^https:/u.test(pathname);
+  const [path, section] = pathname.split("#");
   return new Response(null, {
     status,
     headers: {
-      Location: `${destination.pathname}${destination.search}`,
+      Location: `${path}${external ? "" : destination.search}${section ? `#${section}` : ""}`,
       "Cache-Control": "public, max-age=3600",
     },
   });
@@ -346,32 +349,22 @@ export default {
     const isDocumentRequest = acceptsHtml && ["GET", "HEAD"].includes(request.method);
 
     if (isDocumentRequest && url.pathname.length > 1 && url.pathname.endsWith("/")) {
-      return redirect(url, url.pathname.replace(/\/+$/u, ""));
+      return redirect(url, url.pathname.replace(/\/+$/u, "").replace(/^\/*/u, "/"));
     }
 
     const legacyPath = LEGACY_ROUTES.get(url.pathname);
-    if (isDocumentRequest && legacyPath) {
+    if (["GET", "HEAD"].includes(request.method) && legacyPath) {
       return redirect(url, legacyPath, 301);
     }
 
-    // Known client-side routes must reach the app shell before the static asset
-    // layer can canonicalize an extensionless path back to the site root.
-    if (isDocumentRequest && APP_ROUTES.has(url.pathname)) {
-      return serveHtml(request, env, url.pathname, {
-        noindex: url.pathname === "/publication/hsa-v1-2026/access",
-      });
+    // Every report opens straight from its page. The old sign-up pages lead there.
+    if (isDocumentRequest && /^\/publication\/.+\/access$/u.test(url.pathname)) {
+      return redirect(url, url.pathname.slice(0, -7), 301);
     }
 
-    const privateAccessPath = PRIVATE_PUBLICATION_FILES.get(url.pathname);
-    if (privateAccessPath) {
-      return new Response(null, {
-        status: 302,
-        headers: {
-          Location: privateAccessPath,
-          "Cache-Control": "no-store",
-          "X-Robots-Tag": "noindex, nofollow",
-        },
-      });
+    // Every page is a finished HTML file.
+    if (isDocumentRequest && APP_ROUTES.has(url.pathname)) {
+      return serveHtml(request, env, url.pathname);
     }
 
     const accessMatch = url.pathname.match(/^\/api\/publications\/access\/([^/]+)$/);

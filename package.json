@@ -1,23 +1,28 @@
 {
-  "name": "sozorock-foundation-parent-site",
-  "version": "0.0.0",
+  "name": "sozorock-foundation-site",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "predev": "node scripts/prepare-december-pdf.mjs",
-    "dev": "vite",
-    "prebuild": "node scripts/prepare-december-pdf.mjs",
-    "build": "vite build && node scripts/prepare-sites-build.mjs",
-    "preview": "vite preview",
+    "dev": "next dev",
+    "build": "next build && node scripts/lock-down.mjs",
+    "preview": "node scripts/serve.mjs dist/client 4173",
+    "check": "tsc --noEmit && node scripts/check.mjs",
     "test:sites": "node --test tests/*.test.mjs",
     "test:aws": "node scripts/validate-aws-release.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/instrument-sans": "5.3.0",
-    "@phosphor-icons/react": "2.1.10",
-    "@vitejs/plugin-react": "6.1.2",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "vite": "8.3.7"
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "typescript": "7.1.2"
   }
 }

@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 import vm from "node:vm";
+import { APP_ROUTES, LEGACY_ROUTES } from "../worker/index.js";
 
 const template = (await readFile(new URL("../infra/cloudformation/parent-cloudfront.yml", import.meta.url), "utf8")).replaceAll("\r\n", "\n");
 const marker = "      FunctionCode: |\n";
@@ -29,39 +30,36 @@ test("CloudFront permanently canonicalizes the apex and preserves path/query", (
   assert.equal(result.headers.location.value, "https://www.sozorockfoundation.org/platforms?source=apex");
 });
 
-test("CloudFront rewrites every clean production route to its prebuilt HTML", async () => {
-  const buildScript = await readFile(new URL("../scripts/prepare-sites-build.mjs", import.meta.url), "utf8");
-  const routeList = buildScript.match(/const permanentRoutes = (\[[\s\S]*?\]);/u)?.[1];
-  assert.ok(routeList, "production build declares its permanent routes");
-  const builtRoutes = JSON.parse(routeList.replace(/,\s*\]/u, "]"));
-  for (const route of ["/", ...builtRoutes]) {
-    const result = request(route);
-    assert.equal(result.uri, route === "/" ? "/index.html" : `${route}.html`);
-  }
+test("CloudFront serves every page the build makes, and nothing it does not", async () => {
+  const built = (await readdir(new URL("../dist/client/", import.meta.url), { recursive: true }))
+    .filter((file) => file.endsWith(".html") && !/^(404|_not-found)\.html$/u.test(file))
+    .map((file) => file === "index.html" ? "/" : `/${file.replaceAll("\\", "/").replace(/\.html$/u, "")}`);
+  assert.deepEqual(built.sort(), [...APP_ROUTES].sort());
+  for (const route of built) assert.equal(request(route).uri, route === "/" ? "/index.html" : `${route}.html`);
 });
 
 test("CloudFront preserves unknown paths for a true S3/CloudFront 404", () => {
   assert.equal(request("/not-a-route").uri, "/not-a-route");
 });
 
-test("CloudFront protects private publication files and consolidates legacy routes", () => {
-  const privateFile = request("/publications/hsa-volume-1-2026.pdf");
-  assert.equal(privateFile.statusCode, 302);
-  assert.equal(privateFile.headers.location.value, "/publication/hsa-v1-2026/access");
-
-  for (const [legacyPath, destination] of [
-    ["/about-us", "/about"],
-    ["/programs", "/platforms"],
-    ["/work/global-institute", "/publications"],
-    ["/platforms/institute", "/publications"],
-    ["/platforms/applied-learning", "/workforce"],
-    ["/insights", "/publications"],
-    ["/shelf-life-test", "/shelf-life"],
-  ]) {
-    const legacy = request(legacyPath);
-    assert.equal(legacy.statusCode, 301);
-    assert.equal(legacy.headers.location.value, destination);
+test("CloudFront sends every earlier address to its page and keeps the query", () => {
+  for (const [from, to] of LEGACY_ROUTES) {
+    const moved = request(from, { querystring: { ref: { value: "old" } } });
+    const [path, section] = to.split("#");
+    assert.equal(moved.statusCode, 301, from);
+    assert.equal(moved.headers.location.value, `${path}?ref=old${section ? `#${section}` : ""}`, from);
   }
+  // Reports open directly, so each old sign-up page leads to its report.
+  for (const slug of ["hsa-v1-2026", "rrg-v1-2025", "rebs-v1-2025", "economic-outlook-october-2026", "economic-outlook-december-2026"]) {
+    const moved = request(`/publication/${slug}/access`);
+    assert.equal(moved.statusCode, 301);
+    assert.equal(moved.headers.location.value, `/publication/${slug}`);
+  }
+});
+
+test("a trailing slash can never send a visitor to another website", () => {
+  assert.equal(request("//example.org/").headers.location.value, "/example.org");
+  assert.equal(request("/events/").headers.location.value, "/events");
 });
 
 test("CloudFront maps the public publication slug to the established Health API slug", () => {

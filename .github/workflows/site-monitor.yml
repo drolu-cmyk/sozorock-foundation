@@ -22,7 +22,7 @@ jobs:
         run: |
           set -euo pipefail
           site='https://www.sozorockfoundation.org'
-          for path in / /platforms /platforms/health /workforce /ai-society /platforms/ai-lab /publications /publication/hsa-v1-2026 /publication/rrg-v1-2025 /publication/rebs-v1-2025 /events /about /leadership /partner /support /contact /privacy /sitemap.xml /robots.txt /llms.txt; do
+          for path in / /platforms /platforms/health /health-access-day /primary-care /workforce /ai-society /platforms/ai-lab /publications /shelf-life /publication/security-review-no-2 /publication/economic-outlook-december-2026 /publication/hsa-v1-2026 /publication/rrg-v1-2025 /publication/rebs-v1-2025 /events /about /leadership /get-involved /support /contact /privacy /terms /publication/hsa-v1-2026.pdf /sitemap.xml /robots.txt /llms.txt; do
             code="$(curl --proto '=https' --tlsv1.2 -s -o /dev/null -w '%{http_code}' --max-time 20 "$site$path")"
             echo "$path $code"; test "$code" = '200'
           done
@@ -48,7 +48,7 @@ jobs:
             done
             echo "$origin headers private"
           done
-          for pair in /platforms/applied-learning:/workforce /platforms/institute:/publications /insights:/publications; do
+          for pair in /platforms/applied-learning:/workforce /platforms/institute:/publications /insights:/publications /partner:/get-involved /publication/hsa-v1-2026/access:/publication/hsa-v1-2026; do
             from="${pair%%:*}"; to="${pair##*:}"
             loc="$(curl --proto '=https' --tlsv1.2 -sI --max-time 20 "$site$from" | awk 'tolower($1)=="location:"{print $2}' | tr -d '\r')"
             test "$loc" = "$to" || { echo "$from redirected to '$loc'"; exit 1; }

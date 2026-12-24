@@ -7,4 +7,9 @@ dist/
 !.env.example
 *.log
 .npm-cache/
-/public/media/outlooks/december-2026/sozorock-outlook-december-2026.pdf*
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+audit-output/
+__pycache__/
