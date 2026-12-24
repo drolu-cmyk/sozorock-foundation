@@ -59,3 +59,37 @@ exit 254`);
     assert.equal(result.status, expected, result.stderr);
   }));
 }
+
+const deployWorkflow = readFileSync('.github/workflows/deploy-parent-cloudfront.yml', 'utf8').replaceAll('\r\n', '\n');
+
+test('the alias move has its clean-up in place before it changes DNS, and undoes the move if the clean-up fails', () => {
+  const step = deployWorkflow.slice(deployWorkflow.indexOf('- name: Move and attach'), deployWorkflow.indexOf('- name: Verify production certificates'));
+  assert.ok(step.indexOf('trap finish_alias_move EXIT') < step.indexOf('alias-verification-upsert.json'));
+  const body = step.slice(step.indexOf('finish_alias_move() {'), step.indexOf('trap finish_alias_move EXIT')).replace(/^ {10}/gmu, '');
+  const script = `set -euo pipefail\nmoved=1; complete="$DONE"; RUNNER_TEMP="$FIXTURE_PATH"
+rollback_aliases() { if [[ "$complete" != 1 ]]; then echo rolled-back; fi; }
+restore_verification_records() { echo restored; [[ "$RESTORE" = ok ]]; }
+${body}\ntrap finish_alias_move EXIT\nexit "$CODE"`;
+  for (const [DONE, RESTORE, CODE, status, output] of [
+    ['1', 'ok', '0', 0, 'restored'], ['1', 'bad', '0', 1, 'restored rolled-back'], ['0', 'ok', '7', 7, 'rolled-back restored'],
+  ]) sandbox((dir) => {
+    const result = runShell(script, dir, { DONE, RESTORE, CODE });
+    assert.equal(result.status, status, result.stderr);
+    assert.equal(result.stdout.trim().split('\n').join(' '), output);
+  });
+});
+
+test('a release stops when web DNS points to a target it does not know', () => {
+  const start = deployWorkflow.indexOf("jq -e --arg a \"$target_domain\"");
+  const guard = deployWorkflow.slice(start, deployWorkflow.indexOf(' >/dev/null ||', start)).replace(/^ {10}/gmu, '');
+  const alias = (DNSName) => ({ Name: 'www.example.org.', Type: 'A', AliasTarget: { DNSName } });
+  for (const [records, known] of [
+    [[], true], [[alias('target.cloudfront.net.')], true], [[alias('Source.cloudfront.net.')], true],
+    [[{ Type: 'CNAME', ResourceRecords: [{ Value: 'source.cloudfront.net' }] }], true],
+    [[alias('target.cloudfront.net.'), alias('other.example.net.')], false], [[{ Type: 'A', ResourceRecords: [{ Value: '192.0.2.1' }] }], false],
+  ]) sandbox((dir) => {
+    writeFileSync(join(dir, 'web-records-before.json'), JSON.stringify(records));
+    const result = runShell(`RUNNER_TEMP="$FIXTURE_PATH"; ${guard}`, dir, { target_domain: 'target.cloudfront.net', source_domain: 'source.cloudfront.net', bridge_known: '' });
+    assert.equal(result.status === 0, known, `${JSON.stringify(records)} ${result.stderr}`);
+  });
+});

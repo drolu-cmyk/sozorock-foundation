@@ -102,7 +102,7 @@ export default function OutlookOctober() {
         </div>
         <div className="cite">
           <h3>Cite this work</h3>
-          <blockquote>{"Adeyemo, O. (2026, October). "}<i>Access, Capacity and Trust</i>{" (SozoRock Outlook). The SozoRock Foundation."}</blockquote>
+          <blockquote>{"Dr. Oluwabiyi Adeyemo (2026, October). "}<i>Access, Capacity and Trust</i>{" (SozoRock Outlook). The SozoRock Foundation."}</blockquote>
           <p className="act"><button className="btn" type="button" data-copy="">Copy the citation</button></p>
           <p className="said" role="status" />
         </div>

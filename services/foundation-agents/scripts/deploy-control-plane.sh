@@ -62,6 +62,20 @@ restore_route() {
   fi
 }
 
+# The restored routes still need their permission, so a permission that was there before stays.
+restore_api_permission() {
+  local statement_id="$1" area="$2" had
+  had="$(jq -r --arg id "$statement_id" 'any(.Statement[]?; .Sid == $id)' "$work/original-policy.json" 2>/dev/null || echo false)"
+  aws lambda remove-permission --function-name "$FUNCTION_NAME" --statement-id "$statement_id" >/dev/null 2>&1 || true
+  [[ "$had" = 'true' ]] || return 0
+  aws lambda add-permission \
+    --function-name "$FUNCTION_NAME" \
+    --statement-id "$statement_id" \
+    --action lambda:InvokeFunction \
+    --principal apigateway.amazonaws.com \
+    --source-arn "arn:aws:execute-api:${AWS_REGION}:${ACCOUNT_ID}:${api_id}/*/*/${area}/*" >/dev/null
+}
+
 rollback() {
   local exit_status=$?
   trap - EXIT
@@ -84,8 +98,8 @@ rollback() {
     restore_route run
     restore_route public-navigate
     restore_route public-options
-    aws lambda remove-permission --function-name "$FUNCTION_NAME" --statement-id FoundationAgentsInternalApiInvoke >/dev/null 2>&1 || true
-    aws lambda remove-permission --function-name "$FUNCTION_NAME" --statement-id FoundationAgentsPublicApiInvoke >/dev/null 2>&1 || true
+    restore_api_permission FoundationAgentsInternalApiInvoke internal || exit_status=1
+    restore_api_permission FoundationAgentsPublicApiInvoke public || exit_status=1
     if [[ "$integration_created" = '1' && -n "$integration_id" ]]; then
       aws apigatewayv2 delete-integration --api-id "$api_id" --integration-id "$integration_id" >/dev/null 2>&1 || true
     fi
@@ -160,6 +174,11 @@ snapshot_route 'POST /internal/v1/run' run "$routes_before"
 snapshot_route 'POST /public/v1/navigate' public-navigate "$routes_before"
 snapshot_route 'OPTIONS /public/v1/navigate' public-options "$routes_before"
 
+if ! aws lambda get-policy --function-name "$FUNCTION_NAME" --query Policy --output text > "$work/original-policy.json" 2> "$work/policy-error.txt"; then
+  grep -q ResourceNotFoundException "$work/policy-error.txt"
+  echo '{"Statement":[]}' > "$work/original-policy.json"
+fi
+
 # AWS_REGION is injected by Lambda as a reserved runtime variable.
 jq -n \
   --arg model 'openai.gpt-5.6-sol' \
@@ -207,7 +226,7 @@ for model_region in us-east-2 us-east-1 us-west-2; do
     fi
     probe_code="$(jq -r '.body | fromjson | .failure.providerCode // .errorType // "unknown"' "$work/model-probe-response.json" 2>/dev/null || jq -r '.errorType // "unknown"' "$work/model-probe-response.json")"
     probe_detail="$(jq -r '.body | fromjson | .failure.providerDetail // .errorMessage // "not supplied"' "$work/model-probe-response.json" 2>/dev/null || jq -r '.errorMessage // "not supplied"' "$work/model-probe-response.json")"
-    probe_detail="$(sed -E 's/(bearer|api[_ -]?key|authorization|token)[=: ]+[^ ,;]+/\1=[redacted]/Ig' <<<"$probe_detail" | tr '\r\n\t' ' ' | cut -c1-300)"
+    probe_detail="$(sed -E "s/(authorization)[\"']?[[:space:]]*[=:].*/\1=[redacted]/I; s/(bearer|basic|api[_ -]?key|token|secret)[\"']?[=: ]+[\"']?[^ ,;\"']+/\1=[redacted]/Ig" <<<"$probe_detail" | tr '\r\n\t' ' ' | cut -c1-300)"
     if [[ "$probe_function_error" != 'None' ]]; then
       probe_code="lambda_${probe_function_error}:${probe_code}"
     fi
@@ -258,15 +277,17 @@ upsert_route() {
     aws apigatewayv2 create-route --api-id "$api_id" --route-key "$route_key" --authorization-type "$authorization_type" --target "integrations/${integration_id}" >/dev/null
   fi
 }
+# Set before the first change, so a failure part of the way through is rolled back too.
+routes_changed=1
 upsert_route 'GET /internal/health'
 upsert_route 'GET /internal/v1/graphs'
 upsert_route 'POST /internal/v1/run'
 upsert_route 'POST /public/v1/navigate' NONE
 upsert_route 'OPTIONS /public/v1/navigate' NONE
-routes_changed=1
 
 # API Gateway enforces this shared token bucket across Lambda execution
 # environments. The existing per-client Lambda limiter remains defense in depth.
+stage_changed=1
 jq '(.RouteSettings // {}) | .["POST /public/v1/navigate"] = {
   "DetailedMetricsEnabled": false,
   "ThrottlingBurstLimit": 6,
@@ -276,7 +297,6 @@ aws apigatewayv2 update-stage \
   --api-id "$api_id" \
   --stage-name "$stage_name" \
   --route-settings "file://$work/route-settings.json" >/dev/null
-stage_changed=1
 
 aws lambda remove-permission --function-name "$FUNCTION_NAME" --statement-id FoundationAgentsInternalApiInvoke >/dev/null 2>&1 || true
 aws lambda add-permission \

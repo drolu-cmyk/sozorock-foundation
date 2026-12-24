@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { handler } from "./handler.mjs";
+import { handler, redactSecrets } from "./handler.mjs";
+
+for (const text of ["Authorization: Bearer sk-secret", "authorization=Basic sk-secret rest", "{\"Authorization\":\"AWS4-HMAC-SHA256 Credential=sk-secret, Signature=sk-secret\"}", "api_key: sk-secret", "Bearer sk-secret", "token=sk-secret, retry"]) assert.ok(!redactSecrets(text).includes("sk-secret"), text);
+assert.equal(redactSecrets("model not found"), "model not found");
 
 function event(method, path, body, rawQueryString = "") {
   return {
@@ -67,11 +70,12 @@ assert.equal(JSON.parse(publicGuide.body).links[0].key, "publications");
 const healthGuide = await handler(event("POST", "/public/v1/navigate", { question: "Tell me about primary care access" }));
 assert.equal(healthGuide.statusCode, 200);
 const healthAnswer = JSON.parse(healthGuide.body);
-for (const text of ["Primary Care Access Program", "January 2027", "12 months", "up to 25", "one per household", "64 or younger", "62 counties", "Purcell Integrative Osteopathic Care", "Membership is not health insurance"]) {
+for (const text of ["Primary Care Access Program", "12 months", "one person per household", "64 or younger", "62 counties", "licensed providers", "not health insurance"]) {
   assert.ok(healthAnswer.answer.includes(text), text);
 }
-assert.equal(healthAnswer.links[0].key, "health");
-assert.equal(healthAnswer.knowledgeVersion, "2026-10-19-primary-care-access");
+assert.doesNotMatch(healthAnswer.answer, /membership|January|Purcell|up to 25/iu);
+assert.equal(healthAnswer.links[0].key, "primaryCare");
+assert.equal(healthAnswer.knowledgeVersion, "2026-12-24-website");
 
 const runWithoutModel = await handler(
   event("POST", "/internal/v1/run", { graphId: "foundationSiteAssurance", input: { task: "test" } })

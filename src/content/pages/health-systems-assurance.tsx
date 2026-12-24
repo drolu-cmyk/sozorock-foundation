@@ -101,7 +101,7 @@ export default function HealthSystemsAssurance() {
         </div>
         <div className="cite">
           <h3>Cite this work</h3>
-          <blockquote>{"Adeyemo, O. (2026). "}<i>Health Systems Assurance, Volume 1: From compliance to evidence-based digital assurance</i>. The SozoRock Foundation. ISBN 979-8-9936477-3-9.</blockquote>
+          <blockquote>{"Dr. Oluwabiyi Adeyemo (2026). "}<i>Health Systems Assurance, Volume 1: From compliance to evidence-based digital assurance</i>. The SozoRock Foundation. ISBN 979-8-9936477-3-9.</blockquote>
           <p className="act"><button className="btn" type="button" data-copy="">Copy the citation</button></p>
           <p className="said" role="status" />
         </div>

@@ -62,11 +62,9 @@ test("a trailing slash can never send a visitor to another website", () => {
   assert.equal(request("/events/").headers.location.value, "/events");
 });
 
-test("CloudFront maps the public publication slug to the established Health API slug", () => {
-  assert.equal(
-    request("/api/publications/access/hsa-v1-2026").uri,
-    "/api/publications/access/health-systems-assurance-volume-1",
-  );
+test("the retired report sign-up stops at the edge and the contact form still passes", () => {
+  assert.equal(request("/api/publications/access/hsa-v1-2026").statusCode, 410);
+  assert.equal(request("/api/publications/verify").uri, "/api/publications/verify");
   assert.equal(request("/api/contact").uri, "/api/contact");
 });
 

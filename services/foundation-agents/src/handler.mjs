@@ -80,14 +80,20 @@ function containsPrivateVisitorMaterial(question) {
   );
 }
 
+// Provider messages can quote a request header. Drop the whole authorization value, scheme and credential included.
+export function redactSecrets(text) {
+  return String(text)
+    .replace(/(authorization)["']?\s*[=:][^\r\n]*/giu, "$1=[redacted]")
+    .replace(/(bearer|basic|api[_ -]?key|token|secret)["']?[=: ]+["']?[^\s,;"']+/giu, "$1=[redacted]");
+}
+
 function modelFailureClass(error) {
   const status = Number(error?.status);
   const rawCode = typeof error?.code === "string" ? error.code : typeof error?.type === "string" ? error.type : "";
   const providerCode = /^[a-z0-9_.-]{1,80}$/iu.test(rawCode) ? rawCode : null;
   const message = error instanceof Error ? error.message : "";
   const providerParam = typeof error?.param === "string" && /^[a-z0-9_.\[\]-]{1,120}$/iu.test(error.param) ? error.param : null;
-  const providerDetail = message
-    .replace(/(bearer|api[_ -]?key|authorization|token)[=: ]+[^\s,;]+/giu, "$1=[redacted]")
+  const providerDetail = redactSecrets(message)
     .replace(/[\r\n\t]+/gu, " ")
     .slice(0, 300);
   let category = "unknown";

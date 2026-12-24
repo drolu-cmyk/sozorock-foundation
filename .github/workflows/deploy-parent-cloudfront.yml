@@ -139,6 +139,16 @@ jobs:
               --output json \
               | jq --arg target "$target_id" '[.ConflictingAliasesList.Items[]? | select(.DistributionId != $target)] | length')"
           fi
+          # Never replace web DNS that points somewhere this release does not know.
+          jq -S --arg www "${CANONICAL_HOST}." '[.ResourceRecordSets[] | select(.Name==$www and (.Type=="A" or .Type=="AAAA" or .Type=="CNAME"))]' <<<"$web_records" > "$RUNNER_TEMP/web-records-before.json"
+          source_domain="$(jq -r --arg id "$www_source_id" '[.DistributionList.Items[]? | select(.Id==$id) | .DomainName][0] // ""' <<<"$distributions")"
+          bridge_known="$(aws apigatewayv2 get-domain-name --domain-name "$CANONICAL_HOST" --query 'DomainNameConfigurations[0].ApiGatewayDomainName' --output text 2>/dev/null || true)"
+          jq -e --arg a "$target_domain" --arg b "$source_domain" --arg c "$bridge_known" '
+            def plain: ascii_downcase | rtrimstr(".");
+            [$a,$b,$c] | map(select(. != "" and . != "None") | plain) as $known | $records[0] |
+            all(.[]; [(.AliasTarget.DNSName // empty), (.ResourceRecords[]?.Value)] | length > 0 and all(.[]; plain as $v | $known | index($v) != null))
+          ' -n --slurpfile records "$RUNNER_TEMP/web-records-before.json" >/dev/null || { echo '::error::Web DNS points to a target this release does not know. Nothing was changed.'; exit 1; }
+
           bridge_mode=false
           if [[ "$enable_aliases" != 'true' && "$conflict_count" -gt 0 && -z "$www_source_id" ]]; then
             bridge_mode=true
@@ -244,7 +254,7 @@ jobs:
           publication_status="$(curl --proto '=https' --tlsv1.2 --silent --show-error --output "$RUNNER_TEMP/publication-preflight.json" --write-out '%{http_code}' \
             --request POST --header "Origin: https://${CANONICAL_HOST}" --header 'Content-Type: application/json' --data '{"email":"invalid"}' \
             "https://${distribution_domain}/api/publications/access/hsa-v1-2026")"
-          test "$publication_status" = '400'
+          test "$publication_status" = '410'
           hostile_status="$(curl --proto '=https' --tlsv1.2 --silent --show-error --output /dev/null --write-out '%{http_code}' \
             --request POST --header 'Origin: https://attacker.invalid' --header 'Content-Type: application/json' --data '{}' \
             "https://${distribution_domain}/api/publications/access/hsa-v1-2026")"
@@ -278,35 +288,23 @@ jobs:
             '[.ResourceRecordSets[] | select(.Name==$www and .Type=="TXT")]' \
             <<<"$records" > "$verification_before"
 
-          jq -n \
-            --arg www "_${CANONICAL_HOST}." \
-            --arg value "\"${distribution_domain}\"" \
-            '{Comment:"Temporarily verify ownership for the Foundation CloudFront alias move",Changes:[
-              {Action:"UPSERT",ResourceRecordSet:{Name:$www,Type:"TXT",TTL:60,ResourceRecords:[{Value:$value}]}}
-            ]}' > "$RUNNER_TEMP/alias-verification-upsert.json"
-          verification_change="$(aws route53 change-resource-record-sets \
-            --hosted-zone-id "$HOSTED_ZONE_ID" \
-            --change-batch "file://$RUNNER_TEMP/alias-verification-upsert.json" \
-            --query ChangeInfo.Id --output text)"
-          aws route53 wait resource-record-sets-changed --id "$verification_change"
-
           restore_verification_records() {
             current="$RUNNER_TEMP/alias-verification-current.json"
             restore="$RUNNER_TEMP/alias-verification-restore.json"
             aws route53 list-resource-record-sets --hosted-zone-id "$HOSTED_ZONE_ID" --output json \
               | jq --arg www "_${CANONICAL_HOST}." \
                 '[.ResourceRecordSets[] | select(.Name==$www and .Type=="TXT")]' \
-              > "$current"
+              > "$current" || return 1
             jq -n --slurpfile current "$current" --slurpfile old "$verification_before" '{
               Comment:"Restore Foundation DNS after CloudFront alias ownership verification",
               Changes:(($current[0] | map({Action:"DELETE",ResourceRecordSet:.})) + ($old[0] | map({Action:"CREATE",ResourceRecordSet:.})))
-            }' > "$restore"
+            }' > "$restore" || return 1
             if [[ "$(jq '.Changes | length' "$restore")" -gt 0 ]]; then
               restore_change="$(aws route53 change-resource-record-sets \
                 --hosted-zone-id "$HOSTED_ZONE_ID" \
                 --change-batch "file://$restore" \
-                --query ChangeInfo.Id --output text)"
-              aws route53 wait resource-record-sets-changed --id "$restore_change"
+                --query ChangeInfo.Id --output text)" || return 1
+              aws route53 wait resource-record-sets-changed --id "$restore_change" || return 1
             fi
           }
 
@@ -327,15 +325,38 @@ jobs:
             status=$?
             trap - EXIT
             set +e
-            rollback_aliases
-            rollback_status=$?
-            restore_verification_records
-            restore_status=$?
+            if [[ "$complete" = '1' ]]; then
+              # If the ownership record cannot be put back, this step fails and DNS is not changed,
+              # so the alias has to go back to where the public DNS still points.
+              restore_verification_records
+              restore_status=$?
+              [[ "$restore_status" = '0' ]] || { complete=0; rm -f "$RUNNER_TEMP/foundation-aliases-moved"; }
+              rollback_aliases
+              rollback_status=$?
+            else
+              rollback_aliases
+              rollback_status=$?
+              restore_verification_records
+              restore_status=$?
+            fi
             if [[ "$status" = '0' && "$rollback_status" != '0' ]]; then status="$rollback_status"; fi
             if [[ "$status" = '0' && "$restore_status" != '0' ]]; then status="$restore_status"; fi
             exit "$status"
           }
           trap finish_alias_move EXIT
+
+          # The clean-up above is in place before the first DNS change.
+          jq -n \
+            --arg www "_${CANONICAL_HOST}." \
+            --arg value "\"${distribution_domain}\"" \
+            '{Comment:"Temporarily verify ownership for the Foundation CloudFront alias move",Changes:[
+              {Action:"UPSERT",ResourceRecordSet:{Name:$www,Type:"TXT",TTL:60,ResourceRecords:[{Value:$value}]}}
+            ]}' > "$RUNNER_TEMP/alias-verification-upsert.json"
+          verification_change="$(aws route53 change-resource-record-sets \
+            --hosted-zone-id "$HOSTED_ZONE_ID" \
+            --change-batch "file://$RUNNER_TEMP/alias-verification-upsert.json" \
+            --query ChangeInfo.Id --output text)"
+          aws route53 wait resource-record-sets-changed --id "$verification_change"
 
           conflict_count="$(aws cloudfront list-conflicting-aliases \
             --distribution-id "$distribution_id" \
@@ -443,6 +464,7 @@ jobs:
           records="$(aws route53 list-resource-record-sets --hosted-zone-id "$HOSTED_ZONE_ID" --output json)"
           jq --arg www "${CANONICAL_HOST}." '[.ResourceRecordSets[] | select(.Name==$www and (.Type=="A" or .Type=="AAAA" or .Type=="CNAME"))]' <<<"$records" > "$original"
 
+          cmp <(jq -S . "$original") "$RUNNER_TEMP/web-records-before.json" || { echo '::error::Web DNS changed while this release was running. It was left as it is.'; exit 1; }
           if jq -e --arg target "${live_target}." 'length == 2 and all(.[]; .AliasTarget.DNSName == $target)' "$original" >/dev/null; then
             echo "Production web DNS already points to the ${receipt_mode}."
           else
