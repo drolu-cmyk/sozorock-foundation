@@ -77,7 +77,7 @@ Resources:
       AutoPublish: true
       Name: sozorock-foundation-parent-router-2026
       FunctionConfig:
-        Comment: Canonical host, legacy redirects, private-publication guards, and clean route rewrites
+        Comment: Canonical host, legacy redirects, API guards and clean route rewrites
         Runtime: cloudfront-js-2.0
       FunctionCode: |
         function response(statusCode, location, cacheControl) {
@@ -137,13 +137,6 @@ Resources:
             }
           }
 
-          var privateFiles = {
-            '/publications/hsa-volume-1-2026.pdf': '/publication/hsa-v1-2026/access',
-            '/publications/hsa-volume-1-2026.bib': '/publication/hsa-v1-2026/access',
-            '/publications/hsa-volume-1-2026.ris': '/publication/hsa-v1-2026/access'
-          };
-          if (privateFiles[uri]) return response(302, privateFiles[uri], 'no-store');
-
           var legacy = {
             '/about-us': '/about',
             '/programs': '/platforms',
@@ -154,12 +147,28 @@ Resources:
             '/insights': '/publications',
             '/work/health': '/platforms/health',
             '/work/ai-lab': '/platforms/ai-lab',
-            '/shelf-life-test': '/shelf-life'
+            '/shelf-life-test': '/shelf-life',
+            '/partner': '/get-involved',
+            '/donate': '/support',
+            '/standards': '/about#standards',
+            '/platforms/cbcap': 'https://cbcap.sozorockfoundation.org/',
+            '/platforms/cb-cap': 'https://cbcap.sozorockfoundation.org/',
+            '/publications/hsa-volume-1-2026.pdf': '/publication/hsa-v1-2026.pdf',
+            '/publications/hsa-volume-1-2026.bib': '/publication/hsa-v1-2026',
+            '/publications/hsa-volume-1-2026.ris': '/publication/hsa-v1-2026',
+            '/media/outlooks/december-2026/sozorock-outlook-december-2026.pdf': '/publication/economic-outlook-december-2026.pdf'
           };
-          if (legacy[uri]) return response(301, legacy[uri] + suffix, 'public, max-age=3600');
+          if (legacy[uri]) {
+            var moved = legacy[uri].split('#');
+            return response(301, moved[0] + suffix + (moved[1] ? '#' + moved[1] : ''), 'public, max-age=3600');
+          }
+          // Every report opens straight from its page. The old sign-up pages lead there.
+          if (uri.indexOf('/publication/') === 0 && uri.slice(-7) === '/access') {
+            return response(301, uri.slice(0, -7) + suffix, 'public, max-age=3600');
+          }
 
           if (uri.length > 1 && uri.charAt(uri.length - 1) === '/') {
-            return response(308, uri.replace(/\/+$/, '') + suffix, 'public, max-age=3600');
+            return response(308, uri.replace(/\/+$/, '').replace(/^\/*/, '/') + suffix, 'public, max-age=3600');
           }
 
           var accessSlugs = { 'economic-outlook-october-2026': 'economic-outlook-october-2026', 'hsa-v1-2026': 'health-systems-assurance-volume-1', 'rrg-v1-2025': 'rethinking-rural-governance-volume-1', 'rebs-v1-2025': 'rural-equity-blueprint-volume-1' };
@@ -185,37 +194,35 @@ Resources:
           if (uri.indexOf('/api/') === 0) return request;
 
           var routes = {
-            '/ai-society': true,
             '/': true,
-            '/platforms': true,
-            '/platforms/health': true,
-            '/platforms/ai-lab': true,
-            '/workforce': true,
-            '/publications': true,
-            '/events': true,
             '/about': true,
-            '/leadership': true,
-            '/partner': true,
-            '/support': true,
-            '/contact': true,
-            '/standards': true,
-            '/privacy': true,
             '/accessibility': true,
+            '/ai-society': true,
+            '/contact': true,
+            '/events': true,
+            '/get-involved': true,
+            '/health-access-day': true,
+            '/leadership': true,
             '/nondiscrimination': true,
-            '/terms': true,
-            '/shelf-life': true,
-            '/publication/security-review-no-2': true,
-            '/publication/security-review-no-1': true,
+            '/platforms': true,
+            '/platforms/ai-lab': true,
+            '/platforms/health': true,
+            '/primary-care': true,
+            '/privacy': true,
             '/publication/economic-outlook-december-2026': true,
-            '/publication/economic-outlook-december-2026/access': true,
             '/publication/economic-outlook-october-2026': true,
-            '/publication/economic-outlook-october-2026/access': true,
             '/publication/hsa-v1-2026': true,
-            '/publication/hsa-v1-2026/access': true,
-            '/publication/rrg-v1-2025': true,
-            '/publication/rrg-v1-2025/access': true,
             '/publication/rebs-v1-2025': true,
-            '/publication/rebs-v1-2025/access': true
+            '/publication/rrg-v1-2025': true,
+            '/publication/security-review-no-1': true,
+            '/publication/security-review-no-1/full-review': true,
+            '/publication/security-review-no-2': true,
+            '/publication/security-review-no-2/full-review': true,
+            '/publications': true,
+            '/shelf-life': true,
+            '/support': true,
+            '/terms': true,
+            '/workforce': true
           };
           if (uri === '/') request.uri = '/index.html';
           else if (routes[uri]) request.uri = uri + '.html';

@@ -6,10 +6,12 @@ on:
     paths:
       - src/**
       - public/**
-      - index.html
+      - worker/**
+      - next.config.ts
+      - tsconfig.json
       - package.json
       - package-lock.json
-      - scripts/prepare-sites-build.mjs
+      - scripts/lock-down.mjs
       - scripts/bootstrap-parent-aws.sh
       - scripts/validate-aws-release.mjs
       - scripts/check-tracked-secrets.py
@@ -176,9 +178,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Upload dependencies before HTML; retain hashed assets for open clients.
-          aws s3 sync dist/client/assets/ "s3://${BUCKET_NAME}/assets/" --cache-control 'public,max-age=31536000,immutable'
-          aws s3 sync dist/client/ "s3://${BUCKET_NAME}/" --delete --exclude 'assets/*' --cache-control 'public,max-age=300,must-revalidate'
+          # Scripts, styles, pictures and films go up before the pages that use them. Hashed files stay for visitors with a page already open.
+          aws s3 sync dist/client/_next/static/ "s3://${BUCKET_NAME}/_next/static/" --cache-control 'public,max-age=31536000,immutable'
+          for folder in img media share; do
+            aws s3 sync "dist/client/$folder/" "s3://${BUCKET_NAME}/$folder/" --cache-control 'public,max-age=86400'
+          done
+          aws s3 sync dist/client/ "s3://${BUCKET_NAME}/" --exclude '_next/static/*' --exclude 'img/*' --exclude 'media/*' --exclude 'share/*' --cache-control 'public,max-age=300,must-revalidate'
+          # Files the site no longer uses are removed last. The bucket keeps every earlier version.
+          aws s3 sync dist/client/ "s3://${BUCKET_NAME}/" --delete --size-only --exclude '_next/static/*' --exclude 'assets/*'
 
       - name: Resolve and verify the isolated target
         id: target
@@ -229,7 +236,7 @@ jobs:
             test "$attempt" -lt 30
             sleep 10
           done
-          curl --proto '=https' --tlsv1.2 --fail --silent --show-error "https://${distribution_domain}/platforms" | grep -F 'Three gaps we work to close.' > /dev/null
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error "https://${distribution_domain}/platforms" | grep -F '<link rel="canonical" href="https://www.sozorockfoundation.org/platforms"' > /dev/null
           api_status="$(curl --proto '=https' --tlsv1.2 --silent --show-error --output "$RUNNER_TEMP/api-preflight.json" --write-out '%{http_code}' \
             --request POST --header "Origin: https://${CANONICAL_HOST}" --header 'Content-Type: application/json' --data '{"email":"invalid"}' \
             "https://${distribution_domain}/api/contact")"
@@ -356,7 +363,7 @@ jobs:
           aws cloudfront wait distribution-deployed --id '${{ steps.target.outputs.distribution_id }}'
           target_ip="$(getent ahostsv4 '${{ steps.target.outputs.distribution_domain }}' | awk 'NR==1 {print $1}')"
           test -n "$target_ip"
-          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --resolve "${CANONICAL_HOST}:443:${target_ip}" "https://${CANONICAL_HOST}/platforms" | grep -F 'Three gaps we work to close.' > /dev/null
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --resolve "${CANONICAL_HOST}:443:${target_ip}" "https://${CANONICAL_HOST}/platforms" | grep -F '<link rel="canonical" href="https://www.sozorockfoundation.org/platforms"' > /dev/null
           complete=1
           touch "$RUNNER_TEMP/foundation-aliases-moved"
 
@@ -369,7 +376,7 @@ jobs:
           set -euo pipefail
           target_ip="$(getent ahostsv4 "$DISTRIBUTION_DOMAIN" | awk 'NR==1 {print $1}')"
           test -n "$target_ip"
-          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --resolve "${CANONICAL_HOST}:443:${target_ip}" "https://${CANONICAL_HOST}/platforms" | grep -F 'Three gaps we work to close.' > /dev/null
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --resolve "${CANONICAL_HOST}:443:${target_ip}" "https://${CANONICAL_HOST}/platforms" | grep -F '<link rel="canonical" href="https://www.sozorockfoundation.org/platforms"' > /dev/null
 
       - name: Atomically cut over DNS with automatic rollback
         id: dns

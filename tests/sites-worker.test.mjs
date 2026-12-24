@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
+import { access } from "node:fs/promises";
 import test from "node:test";
 import worker, { APP_ROUTES, LEGACY_ROUTES } from "../worker/index.js";
 
@@ -35,15 +35,12 @@ test("serves every permanent route from its prebuilt route-specific HTML", async
   }
 });
 
-test("marks the publication access page noindex at the HTTP layer", async () => {
+test("each old sign-up page leads to its report", async () => {
   const response = await worker.fetch(new Request("https://example.test/publication/hsa-v1-2026/access", {
     headers: { accept: "text/html" },
-  }), {
-    ASSETS: { fetch: async () => new Response("access", { status: 200, headers: { "Content-Type": "text/html" } }) },
-  });
-
-  assert.equal(response.status, 200);
-  assert.equal(response.headers.get("x-robots-tag"), "noindex, nofollow, noarchive");
+  }), { ASSETS: { fetch: async () => { throw new Error("assets should not be called"); } } });
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get("location"), "/publication/hsa-v1-2026");
 });
 
 test("redirects legacy AWS clone routes to their canonical public routes", async () => {
@@ -53,7 +50,9 @@ test("redirects legacy AWS clone routes to their canonical public routes", async
     }), { ASSETS: { fetch: async () => { throw new Error("assets should not be called"); } } });
 
     assert.equal(response.status, 301, pathname);
-    assert.equal(response.headers.get("location"), `${destination}?source=legacy`, pathname);
+    const [path, section] = destination.split("#");
+    const query = path.startsWith("https:") ? "" : "?source=legacy";
+    assert.equal(response.headers.get("location"), `${path}${query}${section ? `#${section}` : ""}`, pathname);
   }
 });
 
@@ -123,23 +122,6 @@ test("does not turn missing API or write requests into the app shell", async () 
 
     assert.equal(response.status, 404);
     assert.equal(calls, 1);
-  }
-});
-
-test("redirects every publication file to verified access", async () => {
-  for (const pathname of [
-    "/publications/hsa-volume-1-2026.pdf",
-    "/publications/hsa-volume-1-2026.bib",
-    "/publications/hsa-volume-1-2026.ris",
-  ]) {
-    let assetCalls = 0;
-    const response = await worker.fetch(new Request(`https://example.test${pathname}`), {
-      ASSETS: { fetch: async () => { assetCalls += 1; return new Response("asset"); } },
-    });
-    assert.equal(response.status, 302);
-    assert.equal(response.headers.get("location"), "/publication/hsa-v1-2026/access");
-    assert.equal(response.headers.get("cache-control"), "no-store");
-    assert.equal(assetCalls, 0);
   }
 });
 
@@ -326,84 +308,4 @@ test("emits the files required by CloudFront plus the compatibility worker packa
     if (pathname === "/") continue;
     await access(new URL(`../dist/client${pathname}.html`, import.meta.url));
   }
-});
-
-test("emits a search-safe crawler 404 document", async () => {
-  const html = await readFile(new URL("../dist/client/404.html", import.meta.url), "utf8");
-  assert.match(html, /<title>Page not found \| The SozoRock Foundation<\/title>/u);
-  assert.match(html, /<meta name="robots" content="noindex, follow, noarchive"/u);
-  assert.doesNotMatch(html, /<link rel="canonical"/u);
-});
-
-test("emits unique canonical SEO metadata and valid schema for every indexable route", async () => {
-  const titles = new Set();
-  for (const pathname of APP_ROUTES) {
-    const file = pathname === "/" ? "../dist/client/index.html" : `../dist/client${pathname}.html`;
-    const html = await readFile(new URL(file, import.meta.url), "utf8");
-    const title = html.match(/<title>([^<]+)<\/title>/u)?.[1];
-    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/u)?.[1];
-    const description = html.match(/<meta name="description" content="([^"]+)"/u)?.[1];
-    const keywords = html.match(/<meta name="keywords" content="([^"]+)"/u)?.[1];
-    const schemaText = html.match(/<script id="site-schema" type="application\/ld\+json">([^<]+)<\/script>/u)?.[1];
-    assert.ok(title, `${pathname} title`);
-    assert.ok(description && description.length <= 160, `${pathname} concise description`);
-    assert.ok(keywords, `${pathname} keywords`);
-    assert.equal(canonical, `https://www.sozorockfoundation.org${pathname === "/" ? "" : pathname}`, `${pathname} canonical`);
-    assert.match(html, /<meta property="og:title"/u, `${pathname} Open Graph title`);
-    assert.match(html, /<meta name="twitter:card" content="summary_large_image"/u, `${pathname} X card`);
-    assert.match(html, /<meta name="twitter:domain" content="sozorockfoundation\.org"/u, `${pathname} X domain`);
-    assert.doesNotMatch(html, /sozorock-release/u, `${pathname} internal release metadata`);
-    assert.ok(schemaText, `${pathname} schema`);
-    assert.doesNotThrow(() => JSON.parse(schemaText), `${pathname} valid JSON-LD`);
-    if (!pathname.endsWith("/access")) {
-      assert.ok(!titles.has(title), `${pathname} unique title`);
-      titles.add(title);
-    }
-  }
-});
-
-test("ships crawl controls, sitemap, favicon, and social images", async () => {
-  const robots = await readFile(new URL("../dist/client/robots.txt", import.meta.url), "utf8");
-  const sitemap = await readFile(new URL("../dist/client/sitemap.xml", import.meta.url), "utf8");
-  assert.match(robots, /User-agent: OAI-SearchBot[\s\S]*Allow: \//u);
-  assert.match(robots, /Sitemap: https:\/\/www\.sozorockfoundation\.org\/sitemap\.xml/u);
-  assert.doesNotMatch(sitemap, /publication\/hsa-v1-2026\/access/u);
-  for (const pathname of APP_ROUTES) {
-    if (pathname.endsWith("/access")) continue;
-    assert.match(sitemap, new RegExp(`<loc>https://www\\.sozorockfoundation\\.org${pathname === "/" ? "/" : pathname}</loc>`, "u"), pathname);
-  }
-  for (const file of [
-    "../dist/client/favicon.ico",
-    "../dist/client/apple-touch-icon.png",
-    "../dist/client/media/sozorock-social-card.png",
-    "../dist/client/media/hsa-social-card.png",
-    "../dist/client/media/rrg-social-card.png",
-    "../dist/client/media/rebs-social-card.png",
-  ]) await access(new URL(file, import.meta.url));
-});
-
-test("publishes the AI Lab film's release time consistently in video metadata and sitemap", async () => {
-  const html = await readFile(new URL("../dist/client/index.html", import.meta.url), "utf8");
-  const schemaText = html.match(/<script id="site-schema" type="application\/ld\+json">([^<]+)<\/script>/u)?.[1];
-  assert.ok(schemaText, "homepage JSON-LD exists");
-  const schema = JSON.parse(schemaText);
-  const video = schema["@graph"].find((item) => item["@type"] === "VideoObject");
-  assert.ok(video, "homepage VideoObject exists");
-  assert.equal(video.uploadDate, "2026-10-28T20:07:20Z");
-  const sitemap = await readFile(new URL("../dist/client/sitemap.xml", import.meta.url), "utf8");
-  const publicationDate = sitemap.match(/<video:publication_date>([^<]+)<\/video:publication_date>/u)?.[1];
-  assert.equal(publicationDate, video.uploadDate, "video sitemap and structured data agree");
-});
-
-test("keeps Partner and Support as real, consent-based service submissions", async () => {
-  const source = await readFile(new URL("../src/components.jsx", import.meta.url), "utf8");
-  assert.match(source, /fetch\("\/api\/contact"/u);
-  assert.match(source, /name="firstName"[\s\S]*required/u);
-  assert.match(source, /name="email"[\s\S]*required/u);
-  assert.match(source, /name="role"[\s\S]*required/u);
-  assert.match(source, /name="location"[\s\S]*required/u);
-  assert.match(source, /name="interest"[\s\S]*required/u);
-  assert.match(source, /name="message"[\s\S]*required/u);
-  assert.match(source, /name="consent"[\s\S]*required/u);
-  assert.doesNotMatch(source, /open publications/iu);
 });

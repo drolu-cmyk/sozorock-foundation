@@ -7,7 +7,7 @@ const files = await readdir(new URL("../public/", import.meta.url));
 const keyFile = files.find((name) => /^[0-9a-f]{32}\.txt$/u.test(name));
 if (!keyFile) throw new Error("IndexNow key file is missing from public/.");
 const key = keyFile.slice(0, -4);
-const sitemap = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+const sitemap = await readFile(new URL("../dist/client/sitemap.xml", import.meta.url), "utf8");
 const urlList = [...sitemap.matchAll(/<loc>(https:\/\/www\.sozorockfoundation\.org[^<]*)<\/loc>/gu)].map((match) => match[1]);
 if (!urlList.length) throw new Error("No sitemap URLs found.");
 if (process.argv.includes("--dry-run")) {

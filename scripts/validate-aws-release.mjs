@@ -37,7 +37,7 @@ assert.match(monitorWorkflow, /accept-ch critical-ch server-timing nel report-to
     for (const entry of await readdir(new URL(dir, root), { withFileTypes: true })) {
       const rel = `${dir}${entry.name}${entry.isDirectory() ? "/" : ""}`;
       if (entry.isDirectory()) await scan(rel);
-      else if (/\.(?:jsx?|mjs|json|ya?ml|html|txt|xml)$/u.test(entry.name)) {
+      else if (/\.(?:[jt]sx?|mjs|json|ya?ml|html|txt|xml)$/u.test(entry.name)) {
         for (const match of (await readFile(new URL(rel, root), "utf8")).matchAll(/https:\/\/([a-z0-9-]+)\.sozorockfoundation\.org/gu)) hosts.add(match[1]);
       }
     }
@@ -91,16 +91,13 @@ assert.match(template, /CanonicalBridgeApiId/u);
 assert.match(workflow, /get-domain-name --domain-name "\$CANONICAL_HOST"/u);
 assert.match(workflow, /update-api-mapping/u);
 assert.match(await readFile(new URL("scripts/bootstrap-parent-aws.sh", root), "utf8"), /apigateway:TagResource/u);
-assert.match(workflow, /Three gaps we work to close\./u);
+assert.match(workflow, /rel="canonical" href="https:\/\/www\.sozorockfoundation\.org\/platforms"/u);
 assert.match(workflow, /scripts\/indexnow\.mjs/u);
 assert.match(agentDeployScript, /ThrottlingBurstLimit/u);
 assert.match(agentDeployScript, /ThrottlingRateLimit/u);
 assert.match(agentDeployScript, /FoundationAgentsDeployCanaryInvoke/u);
 assert.match(agentDeployScript, /--principal "\$AWS_ROLE_TO_ASSUME"/u);
 assert.match(agentDeployScript, /canary_permission_added=0/u);
-
-const pages = await readFile(new URL("src/PublicationAccessPage.jsx", root), "utf8");
-assert.match(pages, /body\.accepted !== true \|\| body\.verificationSent !== true/u);
 
 await access(new URL("dist/client/index.html", root));
 await access(new URL("dist/client/404.html", root));
@@ -112,4 +109,7 @@ console.log("AWS release contract is valid.");
 assert.match(workflow, /ref: \$\{\{ github\.sha \}\}/u);
 assert.doesNotMatch(workflow, /google-workspace-auth\.json|Action:"UPSERT"[^\n]*DMARC/u);
 assert.doesNotMatch(workflow, /issues: write|gh issue comment/u);
-assert.doesNotMatch(workflow, /s3 sync dist\/client\/assets\/[^\n]*--delete/u);
+// Hashed files stay in place for visitors who already have a page open, and the pages go up after the files they use.
+assert.doesNotMatch(workflow, /s3 sync dist\/client\/_next\/static\/[^\n]*--delete/u);
+assert.match(workflow, /--delete[^\n]*--exclude '_next\/static\/\*'/u);
+assert.ok(workflow.indexOf("dist/client/_next/static/") < workflow.indexOf('sync dist/client/ "s3'));
